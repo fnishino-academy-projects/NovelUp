@@ -19,9 +19,7 @@ struct ContentView: View {
     var body: some View {
         NavigationView{
                 List {
-                    Button("Nova História"){
-                        addItem()
-                    }
+                    botaoCriarHistoria()
                     ForEach(items) { item in
                         Text("Item at \(item.timestamp!, formatter: itemFormatter)")
                             .onTapGesture(count: /*@START_MENU_TOKEN@*/1/*@END_MENU_TOKEN@*/, perform: {
