@@ -18,10 +18,6 @@ struct ContentView: View {
 
     var body: some View {
         NavigationView{
-            VStack{
-                Button("Nova História"){
-                    addItem()
-                }
                 List {
                     Button("Nova História"){
                         addItem()
@@ -35,9 +31,6 @@ struct ContentView: View {
                     }
                     .onDelete(perform: deleteItems)
                 }
-            
-            }
-            
             .navigationTitle("Histórias")
         }
     }
