@@ -16,9 +16,24 @@ struct botaoCriarHistoria : View {
     private var items: FetchedResults<Item>
     
     var body: some View{
-        Button("Criar nova história"){
-            addItem()
+        HStack{
+            Image(systemName: "plus")
+                .resizable()
+                .frame(width: 25, height: 25, alignment: .center)
+                .foregroundColor(.black)
+                .padding(20)
+                .border(Color.gray, width: 1)
+                
+            
+            Button("Criar nova história"){
+                addItem()
+            }
+            .font(.system(size: 25, weight: .bold, design: .default))
+            .foregroundColor(.black)
+            .padding(15)
         }
+        .padding(15)
+        .border(Color.gray, width: 1)
     }
     
     private func addItem() {
@@ -38,5 +53,11 @@ struct botaoCriarHistoria : View {
             let nsError = error as NSError
             fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
         }
+    }
+}
+
+struct botaoCriarHistoria_Previews: PreviewProvider {
+    static var previews: some View {
+        botaoCriarHistoria().environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
     }
 }
