@@ -23,10 +23,6 @@ struct ContentView: View {
                     ForEach(items) { item in
                         NavigationLink(destination: HistoriaView()){
                             Text("Item at \(item.timestamp!, formatter: itemFormatter)")
-                                .onTapGesture(count: /*@START_MENU_TOKEN@*/1/*@END_MENU_TOKEN@*/, perform: {
-                                    //TODO: Adicionar aqui para ir para a tela da história
-                                    entraHistoria(item)
-                                })
                         }
                         
                     }
@@ -36,10 +32,6 @@ struct ContentView: View {
         }
     }
 
-    private func entraHistoria(_ item:FetchedResults<Item>.Element){
-        print("Tá Clicando")
-        //TODO: Adicionar aqui para ir para a tela da história
-    }
     
     private func deleteItems(offsets: IndexSet) {
         withAnimation {
