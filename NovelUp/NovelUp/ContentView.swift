@@ -21,11 +21,14 @@ struct ContentView: View {
                 List {
                     botaoCriarHistoria()
                     ForEach(items) { item in
-                        Text("Item at \(item.timestamp!, formatter: itemFormatter)")
-                            .onTapGesture(count: /*@START_MENU_TOKEN@*/1/*@END_MENU_TOKEN@*/, perform: {
-                                //TODO: Adicionar aqui para ir para a tela da história
-                                entraHistoria(item)
-                            })
+                        NavigationLink(destination: HistoriaView()){
+                            Text("Item at \(item.timestamp!, formatter: itemFormatter)")
+                                .onTapGesture(count: /*@START_MENU_TOKEN@*/1/*@END_MENU_TOKEN@*/, perform: {
+                                    //TODO: Adicionar aqui para ir para a tela da história
+                                    entraHistoria(item)
+                                })
+                        }
+                        
                     }
                     .onDelete(perform: deleteItems)
                 }

@@ -14,6 +14,7 @@
 		1C17C85425474EC10034B45D /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C17C85325474EC10034B45D /* Persistence.swift */; };
 		1C17C85725474EC10034B45D /* NovelUp.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 1C17C85525474EC10034B45D /* NovelUp.xcdatamodeld */; };
 		1C17C885254899C90034B45D /* botaoCriarHistoria.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C17C884254899C90034B45D /* botaoCriarHistoria.swift */; };
+		1C17C88E2548B4370034B45D /* HistoriaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C17C88D2548B4370034B45D /* HistoriaView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,6 +27,7 @@
 		1C17C85625474EC10034B45D /* NovelUp.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = NovelUp.xcdatamodel; sourceTree = "<group>"; };
 		1C17C85825474EC10034B45D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1C17C884254899C90034B45D /* botaoCriarHistoria.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = botaoCriarHistoria.swift; sourceTree = "<group>"; };
+		1C17C88D2548B4370034B45D /* HistoriaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoriaView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -58,6 +60,7 @@
 		1C17C84925474EC00034B45D /* NovelUp */ = {
 			isa = PBXGroup;
 			children = (
+				1C17C88D2548B4370034B45D /* HistoriaView.swift */,
 				1C17C84A25474EC00034B45D /* NovelUpApp.swift */,
 				1C17C84C25474EC00034B45D /* ContentView.swift */,
 				1C17C884254899C90034B45D /* botaoCriarHistoria.swift */,
@@ -152,6 +155,7 @@
 				1C17C84D25474EC00034B45D /* ContentView.swift in Sources */,
 				1C17C885254899C90034B45D /* botaoCriarHistoria.swift in Sources */,
 				1C17C84B25474EC00034B45D /* NovelUpApp.swift in Sources */,
+				1C17C88E2548B4370034B45D /* HistoriaView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
