@@ -12,17 +12,17 @@ struct ContentView: View {
     @Environment(\.managedObjectContext) private var viewContext
 
     @FetchRequest(
-        sortDescriptors: [NSSortDescriptor(keyPath: \Item.timestamp, ascending: true)],
+        sortDescriptors: [NSSortDescriptor(keyPath: \History.timestamp, ascending: true)],
         animation: .default)
-    private var items: FetchedResults<Item>
+    private var historias: FetchedResults<History>
 
     var body: some View {
         NavigationView{
                 List {
                     botaoCriarHistoria()
-                    ForEach(items) { item in
+                    ForEach(historias) { historia in
                         NavigationLink(destination: HistoriaView()){
-                            Text("Item at \(item.timestamp!, formatter: itemFormatter)")
+                            Text("Item at \(historia.timestamp!, formatter: itemFormatter)")
                         }
                         
                     }
@@ -35,7 +35,7 @@ struct ContentView: View {
     
     private func deleteItems(offsets: IndexSet) {
         withAnimation {
-            offsets.map { items[$0] }.forEach(viewContext.delete)
+            offsets.map { historias[$0] }.forEach(viewContext.delete)
             saveContext()
         }
     }

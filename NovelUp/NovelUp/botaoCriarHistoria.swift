@@ -7,13 +7,16 @@
 
 import SwiftUI
 
+let sizes = [7, 9, 17]
+let Campos = [["Era uma vez...", "Todo dia...", "Até que um dia...", "E por isso...", "E por isso...", "Até que finalmente...", "Desde então..."], ["A abertura", "Estabeleça a cena", "Introduza a personagem", "Uma série de eventos", "Conflitos e obstáculos", "Turning points", "Mudança nas personagens", "Climax", "Resolução"], ["Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça"]]
+
 struct botaoCriarHistoria : View {
     @Environment(\.managedObjectContext) private var viewContext
 
     @FetchRequest(
-        sortDescriptors: [NSSortDescriptor(keyPath: \Item.timestamp, ascending: true)],
+        sortDescriptors: [NSSortDescriptor(keyPath: \History.timestamp, ascending: true)],
         animation: .default)
-    private var items: FetchedResults<Item>
+    private var historias: FetchedResults<History>
     
     var body: some View{
         HStack{
@@ -38,8 +41,21 @@ struct botaoCriarHistoria : View {
     
     private func addItem() {
         withAnimation {
-            let newItem = Item(context: viewContext)
-            newItem.timestamp = Date()
+            let newHistory = History(context: viewContext)
+            newHistory.timestamp = Date()
+            newHistory.name = "História \(historias.count + 1)"
+            newHistory.lastViewedPage = 0
+            for i in 0..<3 {
+                let newPage = Page(context: viewContext)
+                newPage.id = Int16(i)
+                newPage.size = Int16(sizes[i])
+                var textArray = [String]()
+                for j in 0..<newPage.size {
+                    textArray.append("TextBox \(j)")
+                }
+                newPage.texts = textArray
+                newPage.fromHistory = newHistory
+            }
             saveContext()
         }
     }

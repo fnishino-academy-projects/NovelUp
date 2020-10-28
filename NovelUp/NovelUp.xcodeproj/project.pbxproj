@@ -60,6 +60,7 @@
 		1C17C84925474EC00034B45D /* NovelUp */ = {
 			isa = PBXGroup;
 			children = (
+				E2F2C4C3254A0B5000FC32F5 /* Entities */,
 				1C17C88D2548B4370034B45D /* HistoriaView.swift */,
 				1C17C84A25474EC00034B45D /* NovelUpApp.swift */,
 				1C17C84C25474EC00034B45D /* ContentView.swift */,
@@ -79,6 +80,13 @@
 				1C17C85125474EC10034B45D /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		E2F2C4C3254A0B5000FC32F5 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Entities;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
