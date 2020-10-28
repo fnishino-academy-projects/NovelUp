@@ -53,10 +53,14 @@ struct HistoriaView : View {
 
             List{
                 ForEach(fases){ fase in
-                    HStack{
-                        Text("Fase \(fase.id)")
-                        Spacer()
-                        Text("\(fase.etapas) / \(fase.etapasCompletas)")}
+                    NavigationLink(destination: Text("Fase \(fase.id)")){
+                        HStack{
+                            Text("Fase \(fase.id)")
+                            Spacer()
+                            Text("\(fase.etapas) / \(fase.etapasCompletas)")
+                            
+                        }
+                    }
                 }
             }
             
