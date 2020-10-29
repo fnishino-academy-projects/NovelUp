@@ -19,6 +19,8 @@ struct HistoriaView : View {
     @State private var a = "a"
 //    paginas[0].fromHistory!.lastViewedPage
     
+    private var fases: [Fase_] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
+    
     var body: some View {
         ScrollView {
             VStack {
@@ -46,3 +48,15 @@ struct HistoriaView : View {
 
 }
 
+struct Fase_: Identifiable {
+    var id: Int
+    var etapas:Int
+    var etapasCompletas: Int
+    // Colocar a fase do banco de dados salva aqui
+}
+
+struct HistoriaView_Previews: PreviewProvider {
+    static var previews: some View {
+        HistoriaView().environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
+    }
+}
