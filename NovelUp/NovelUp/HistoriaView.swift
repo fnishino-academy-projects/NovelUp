@@ -8,81 +8,42 @@
 import SwiftUI
 
 struct HistoriaView : View {
+    @Environment(\.managedObjectContext) private var viewContext
+
+    @FetchRequest(
+        sortDescriptors: [NSSortDescriptor(keyPath: \Page.id, ascending: true)],
+        animation: .default)
+    
+    private var paginas: FetchedResults<Page>
+    @State private var currentPage : Int = 0
+    @State private var a = "a"
+//    paginas[0].fromHistory!.lastViewedPage
     
     private var fases: [Fase_] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
     var body: some View {
-        
-        VStack{
-        Spacer()
-            VStack(alignment: .center){
-                Text("Título da História")
-                    .font(.title2)
-                    .fontWeight(.regular)
-                    .multilineTextAlignment(.center)
-                Image("Teste")
-                    .resizable()
-                    .frame(width: 100, height: 175, alignment: .center)
-                    .padding(8)
-            }
-            
-            VStack(alignment: .leading){
-                Text("Sinopse")
-                
-                Text("Aqui haverá um texto relativamente grande e tals e coisas mais apenas testando por momento para ver como ficará.")
-                    .frame(height: 80.0)
-                    .multilineTextAlignment(.leading)
-                    .padding(.leading, 8)
-                    .padding(.bottom, 6)
-                    
-                
-                Text("Gênero").padding(.bottom, 8)
-                Text("Aqui haverá um texto relativamente pequeno.")
-                    .multilineTextAlignment(.leading)
-                    .padding(.leading, 8)
-                    .padding(.bottom, 6)
-                
-                Text("Tags").padding(.bottom, 8)
-                Text("Aqui haverá um texto relativamente pequeno.")
-                    .multilineTextAlignment(.leading)
-                    .lineLimit(1)
-                    .padding(.leading, 8)
-                    .padding(.bottom, 6)
-            
-            }.padding(20)
-
-            List{
-                ForEach(fases){ fase in
-                    NavigationLink(destination: Text("Fase \(fase.id)")){
-                        HStack{
-                            Text("Fase \(fase.id)")
-                            Spacer()
-                            Text("\(fase.etapas) / \(fase.etapasCompletas)")
-                            
-                        }
+        ScrollView {
+            VStack {
+                ForEach(0..<sizes[Int(currentPage)], id: \.self) { index in
+                    Text(Campos[currentPage][index])
+                    ZStack {
+                        Rectangle().stroke(Color.red)
+                        TextEditor(text: $a)
                     }
                 }
             }
-            
-            
         }
-        
-            .navigationBarItems(trailing:
-                HStack{
-                    Button(action: {}, label: {
-                        Image(systemName: "square.and.arrow.up")
-                        .renderingMode(.template)
-                        .foregroundColor(.gray)
-                        
-                    })
-                    .padding(12)
-                    Button(action: {}, label: {
-                        Image(systemName: "square.and.pencil")
-                                        .renderingMode(.template)
-                                        .foregroundColor(.gray)
-                    }).padding(12)
-                }
-            )
+        .toolbar(content: {
+            HStack {
+            Button(action: {currentPage -= 1}, label: {
+                Text("Ant")
+            })
+            Button(action: {currentPage += 1}, label: {
+                Text("Prox")
+            })
+            }
+        })
+        .navigationTitle("História \(paginas[0].fromHistory!.name!), Fase \(currentPage + 1) ")
     }
 
 }
