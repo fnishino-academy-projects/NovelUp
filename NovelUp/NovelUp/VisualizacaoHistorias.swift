@@ -93,6 +93,7 @@ struct VisualizacaoHistoria : View {
           
             if dicaExportar{
                 PopUp(mostrar: $dicaExportar, Titulo: "Ops :(", Mensagem: "Ainda estamos trabalhando nessa função.")
+                    .edgesIgnoringSafeArea(.all)
             }
             
         }
