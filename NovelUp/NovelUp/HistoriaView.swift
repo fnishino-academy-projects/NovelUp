@@ -9,7 +9,7 @@ import SwiftUI
 
 struct HistoriaView : View {
     
-    private var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
+    private var fases: [Fase_] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
     var body: some View {
         
@@ -87,7 +87,7 @@ struct HistoriaView : View {
 
 }
 
-struct Fase: Identifiable {
+struct Fase_: Identifiable {
     var id: Int
     var etapas:Int
     var etapasCompletas: Int

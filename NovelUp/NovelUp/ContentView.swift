@@ -21,7 +21,7 @@ struct ContentView: View {
                 List {
                     botaoCriarHistoria()
                     ForEach(items) { item in
-                        NavigationLink(destination: HistoriaView()){
+                        NavigationLink(destination: VisualizacaoHistoria()){
                             Text("Item at \(item.timestamp!, formatter: itemFormatter)")
                         }
                         
