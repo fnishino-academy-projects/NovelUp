@@ -9,7 +9,8 @@ import SwiftUI
 
 struct VisualizacaoHistoria : View {
     
-    @State var dicaExportar:Bool = false
+    @State var editarHistoria:Bool = false
+    @State var compartilharHistoria:Bool = false
     
     private var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
@@ -73,16 +74,19 @@ struct VisualizacaoHistoria : View {
             .navigationBarItems(trailing:
                                     HStack{
                                         Button(action: {
-                                            dicaExportar.toggle()
+                                            compartilharHistoria.toggle()
+                                            //TODO: Colocar a fase três da *história* aqui
+                                            let str = "Test Message"
+                                            let compartilhamentoHistoria = UIActivityViewController(activityItems: [str], applicationActivities: nil)
+                                            UIApplication.shared.windows.first?.rootViewController?.present(compartilhamentoHistoria, animated: true, completion: nil)
                                         }, label: {
                                             Image(systemName: "square.and.arrow.up")
                                                 .renderingMode(.template)
                                                 .foregroundColor(.gray)
-                                            
                                         })
                                         .padding(12)
                                         Button(action: {
-                                            dicaExportar.toggle()
+                                            editarHistoria.toggle()
                                         }, label: {
                                             Image(systemName: "square.and.pencil")
                                                 .renderingMode(.template)
@@ -91,14 +95,20 @@ struct VisualizacaoHistoria : View {
                                     }
             )
           
-            if dicaExportar{
-                PopUp(mostrar: $dicaExportar, Titulo: "Ops :(", Mensagem: "Ainda estamos trabalhando nessa função.")
+            if editarHistoria{
+                PopUp(mostrar: $editarHistoria, Titulo: "Ops :(", Mensagem: "Ainda estamos trabalhando nessa função.")
                     .edgesIgnoringSafeArea(.all)
             }
             
         }
     }
-    
+    func getDocumentsDirectory() -> URL {
+        // find all possible documents directories for this user
+        let paths = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)
+
+        // just send back the first one, which ought to be the only one
+        return paths[0]
+    }
 }
 
 struct Fase: Identifiable {
