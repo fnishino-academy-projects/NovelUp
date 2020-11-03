@@ -9,6 +9,7 @@ import SwiftUI
 
 struct VisualizacaoHistoria : View {
     
+    @State var historia : [Any] = [] //Colocar o tipo para o referente a histórias posteriormente
     @State var editarHistoria:Bool = false
     @State var compartilharHistoria:Bool = false
     
@@ -76,8 +77,9 @@ struct VisualizacaoHistoria : View {
                                         Button(action: {
                                             compartilharHistoria.toggle()
                                             //TODO: Colocar a fase três da *história* aqui
-                                            let str = "Test Message"
-                                            let compartilhamentoHistoria = UIActivityViewController(activityItems: [str], applicationActivities: nil)
+                                            let str = "Historia 1 - Teste"
+                                            let image = UIImage(named: "Teste")!
+                                            let compartilhamentoHistoria = UIActivityViewController(activityItems: [str,image], applicationActivities: nil)
                                             UIApplication.shared.windows.first?.rootViewController?.present(compartilhamentoHistoria, animated: true, completion: nil)
                                         }, label: {
                                             Image(systemName: "square.and.arrow.up")
