@@ -77,10 +77,11 @@ struct VisualizacaoHistoria : View {
                                         Button(action: {
                                             compartilharHistoria.toggle()
                                             //TODO: Colocar a fase três da *história* aqui
-                                            let str = "Historia 1 - Teste"
-                                            let image = UIImage(named: "Teste")!
-                                            let compartilhamentoHistoria = UIActivityViewController(activityItems: [str,image], applicationActivities: nil)
-                                            UIApplication.shared.windows.first?.rootViewController?.present(compartilhamentoHistoria, animated: true, completion: nil)
+                                            historia.removeAll()
+                                            historia.append("Historia 1 - Teste")
+                                            historia.append(UIImage(named: "Teste")!)
+                                            NovelUp.compartilharHistoria(historia)
+                                            
                                         }, label: {
                                             Image(systemName: "square.and.arrow.up")
                                                 .renderingMode(.template)
