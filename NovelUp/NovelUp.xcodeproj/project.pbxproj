@@ -159,6 +159,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"pt-BR",
 			);
 			mainGroup = 1C17C83E25474EC00034B45D;
 			productRefGroup = 1C17C84825474EC00034B45D /* Products */;

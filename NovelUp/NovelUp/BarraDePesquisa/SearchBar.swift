@@ -16,8 +16,8 @@ class SearchBar: NSObject, ObservableObject {
     override init() {
         super.init()
         self.searchController.searchBar.placeholder = "Buscar suas histórias"
-        self.searchController.automaticallyShowsCancelButton = false
         self.searchController.obscuresBackgroundDuringPresentation = false
+        self.searchController.searchBar.setValue("Cancelar", forKey: "cancelButtonText")
         self.searchController.searchResultsUpdater = self
     }
 }
