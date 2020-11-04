@@ -43,7 +43,7 @@ struct HistoriaView : View {
             })
             }
         })
-        .navigationTitle("História \(paginas[0].fromHistory!.name!), Fase \(currentPage + 1) ")
+        .navigationTitle("História \(paginas[0].fromHistory!.title!), Fase \(currentPage + 1) ")
     }
 
 }

@@ -12,7 +12,7 @@ struct ContentView: View {
     @Environment(\.managedObjectContext) private var viewContext
 
     @FetchRequest(
-        sortDescriptors: [NSSortDescriptor(keyPath: \History.timestamp, ascending: true)],
+        sortDescriptors: [NSSortDescriptor(keyPath: \History.creationDate, ascending: true)],
         animation: .default)
     private var historias: FetchedResults<History>
 
@@ -23,6 +23,7 @@ struct ContentView: View {
                     ForEach(historias) { historia in
                         NavigationLink(destination: VisualizacaoHistoria()){
                             Text("Item at \(historia.timestamp!, formatter: itemFormatter)")
+
                         }
                         
                     }

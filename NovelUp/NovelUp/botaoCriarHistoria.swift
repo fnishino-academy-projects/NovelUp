@@ -14,10 +14,10 @@ struct botaoCriarHistoria : View {
     @Environment(\.managedObjectContext) private var viewContext
 
     @FetchRequest(
-        sortDescriptors: [NSSortDescriptor(keyPath: \History.timestamp, ascending: true)],
+        sortDescriptors: [NSSortDescriptor(keyPath: \History.creationDate, ascending: true)],
         animation: .default)
     private var historias: FetchedResults<History>
-    
+
     var body: some View{
         HStack{
             Image(systemName: "plus")
@@ -42,8 +42,8 @@ struct botaoCriarHistoria : View {
     private func addItem() {
         withAnimation {
             let newHistory = History(context: viewContext)
-            newHistory.timestamp = Date()
-            newHistory.name = "História \(historias.count + 1)"
+            newHistory.creationDate = Date()
+            newHistory.title = "História \(historias.count + 1)"
             newHistory.lastViewedPage = 0
             for i in 0..<3 {
                 let newPage = Page(context: viewContext)
