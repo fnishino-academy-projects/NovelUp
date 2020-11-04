@@ -15,14 +15,18 @@ struct ContentView: View {
         sortDescriptors: [NSSortDescriptor(keyPath: \History.creationDate, ascending: true)],
         animation: .default)
     private var historias: FetchedResults<History>
+    
+    @ObservedObject var searchBar: SearchBar = SearchBar()
 
     var body: some View {
         NavigationView{
                 List {
                     botaoCriarHistoria()
-                    ForEach(historias) { historia in
+                    ForEach(historias.filter {
+                        searchBar.text.isEmpty || $0.title!.localizedStandardContains(searchBar.text)
+                    }) { historia in
                         NavigationLink(destination: VisualizacaoHistoria()){
-                            Text("Item at \(historia.timestamp!, formatter: itemFormatter)")
+                            Text("Titulo \(historia.title!)")
 
                         }
                         
@@ -30,6 +34,7 @@ struct ContentView: View {
                     .onDelete(perform: deleteItems)
                 }
             .navigationTitle("Histórias")
+            .add(self.searchBar)
         }
     }
 
