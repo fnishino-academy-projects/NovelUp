@@ -21,17 +21,28 @@ struct ContentView: View {
     var body: some View {
         NavigationView{
                 List {
-                    botaoCriarHistoria()
+                    
+                    botaoCriarHistoria().padding(.leading)
                     ForEach(historias.filter {
                         searchBar.text.isEmpty || $0.title!.localizedStandardContains(searchBar.text)
                     }) { historia in
-                        NavigationLink(destination: VisualizacaoHistoria()){
+                        
+                        ZStack{
+                            
+                            
                             botaoVisualizarHistoria(titulo:historia.title!)
+                            
+                            NavigationLink(destination: VisualizacaoHistoria()){
+                                
 
+                            }
                         }
+                        
+                        
                         
                     }
                     .onDelete(perform: deleteItems)
+                    
                 }
             .navigationTitle("Histórias")
             .add(self.searchBar)
