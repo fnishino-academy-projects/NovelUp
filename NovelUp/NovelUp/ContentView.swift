@@ -26,7 +26,7 @@ struct ContentView: View {
                         searchBar.text.isEmpty || $0.title!.localizedStandardContains(searchBar.text)
                     }) { historia in
                         NavigationLink(destination: VisualizacaoHistoria()){
-                            Text("Titulo \(historia.title!)")
+                            botaoVisualizarHistoria(titulo:historia.title!)
 
                         }
                         
