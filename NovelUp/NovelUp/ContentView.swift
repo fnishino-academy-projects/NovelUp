@@ -30,16 +30,13 @@ struct ContentView: View {
                         ZStack{
                             
                             
-                            botaoVisualizarHistoria(titulo:historia.title!)
+                            botaoVisualizarHistoria(titulo:historia.title!, temFoto: true)
                             
                             NavigationLink(destination: VisualizacaoHistoria()){
                                 
 
                             }
-                        }
-                        
-                        
-                        
+                        }      
                     }
                     .onDelete(perform: deleteItems)
                     

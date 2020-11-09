@@ -10,52 +10,68 @@ import SwiftUI
 struct botaoVisualizarHistoria: View {
     let image:UIImage = UIImage(named: "Teste")!
     let titulo:String
+    let temFoto:Bool
     let numeroPalavras:Int = 33
+    let progresso = ["Fase1":7.0, "Fase2":9.0, "Fase3": 4.0]
     let dataCriacao: Date = Date()
     let progress:String = "Blá"
     let id: UUID = UUID()
     var body: some View {
         HStack{
             Group{
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 50, height: 60, alignment: .center)
-                    .foregroundColor(.black)
-                    .padding(.horizontal,15)
-                    .padding(.vertical,25)
-                    .border(Color.gray, width: 1)
+                if temFoto{
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 45, height: 50, alignment: .center)
+                        .foregroundColor(.black)
+                        .padding(.horizontal,10)
+                        .padding(.vertical,20)
+                        .border(Color.gray, width: 1)
+                }else{
+                    Text("1")
+                        .font(.title)
+                        .fontWeight(.bold)
+                        .frame(width: 45, height: 50, alignment: .center)
+                        .foregroundColor(.black)
+                        .padding(.horizontal,10)
+                        .padding(.vertical,20)
+                        .border(Color.gray, width: 1)
+                }
+                
+                
             }
             .background(Color(red: 0.765, green: 0.812, blue: 0.851))
+            .padding(.leading, 5)
             VStack(alignment: .leading){
                 Text(titulo)
-                    .font(.system(size: 25, weight: .bold, design: .default))
+                    .font(.system(size: 20, weight: .bold, design: .default))
                     .foregroundColor(.black)
-                    .padding(.bottom, 3)
+                    .padding(.bottom, 0.05)
                     .padding(.leading, 15)
                 Text("Nº Palavras: "+String(numeroPalavras))
-                    .font(.system(size: 15, design: .default))
+                    .font(.system(size: 12, design: .default))
                     .foregroundColor(.black)
-                    .padding(.bottom, 1)
+                    .padding(.bottom, 0.05)
                     .padding(.leading, 15)
                 Text("Data de criação \(dataCriacao, formatter: itemFormatter)")
-                    .font(.system(size: 15, design: .default))
+                    .font(.system(size: 12, design: .default))
                     .foregroundColor(.black)
                     .padding(.bottom, 4)
                     .padding(.leading, 15)
                 HStack{
-                    ProgressView(value: 7, total: 7.0)
+                    ProgressView(value: progresso["Fase1"], total: 7.0)
                         .padding(.leading)
                         .accentColor(Color("Background"))
-                    ProgressView(value: 9, total: 9.0)
+                    ProgressView(value: progresso["Fase2"], total: 9.0)
                         .accentColor(Color("Background"))
-                    ProgressView(value: 4.0, total: 13.0)
+                    ProgressView(value: progresso["Fase3"], total: 13.0)
                         .padding(.trailing)
                         .accentColor(Color("Background"))
                 }
             }
         }
-        .padding(8)
+        .padding(5)
         .frame(width: 345)
         .background(Color(red: 0.875, green: 0.902, blue: 0.929))
         .border(Color.gray, width: 1)
@@ -71,6 +87,6 @@ private let itemFormatter: DateFormatter = {
 
 struct botaoVisualizarHistoria_Previews: PreviewProvider {
     static var previews: some View {
-        botaoVisualizarHistoria(titulo: "Minha história")
+        botaoVisualizarHistoria(titulo: "Minha história", temFoto: true)
     }
 }
