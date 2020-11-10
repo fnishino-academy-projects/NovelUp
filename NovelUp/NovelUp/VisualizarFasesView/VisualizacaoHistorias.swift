@@ -88,19 +88,23 @@ struct VisualizacaoHistoria : View {
                                                 .foregroundColor(.gray)
                                         })
                                         .padding(12)
+                                        
                                         Button(action: {
                                             editarHistoria.toggle()
                                         }, label: {
                                             Image(systemName: "square.and.pencil")
                                                 .renderingMode(.template)
                                                 .foregroundColor(.gray)
-                                        }).padding(12)
+                                        })
+                                        
+                                        .padding(12)
                                     }
             )
           
             if editarHistoria{
-                PopUp(mostrar: $editarHistoria, Titulo: "Ops :(", Mensagem: "Ainda estamos trabalhando nessa função.")
-                    .edgesIgnoringSafeArea(.all)
+                EditarHistorias()
+                /*PopUp(mostrar: $editarHistoria, Titulo: "Ops :(", Mensagem: "Ainda estamos trabalhando nessa função.")
+                    .edgesIgnoringSafeArea(.all)*/
             }
             
         }
