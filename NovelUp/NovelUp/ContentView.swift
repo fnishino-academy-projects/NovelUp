@@ -17,12 +17,14 @@ struct ContentView: View {
     private var historias: FetchedResults<History>
     
     @ObservedObject var searchBar: SearchBar = SearchBar()
+    
+    @ObservedObject var viewModel : HistoriaViewModel = HistoriaViewModel()
 
     var body: some View {
         NavigationView{
                 List {
                     
-                    botaoCriarHistoria().padding(.leading)
+                    botaoCriarHistoria(viewModel: viewModel).padding(.leading)
                     ForEach(historias.filter {
                         searchBar.text.isEmpty || $0.title!.localizedStandardContains(searchBar.text)
                     }) { historia in

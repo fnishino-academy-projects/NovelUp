@@ -11,12 +11,14 @@ let sizes = [7, 9, 17]
 let Campos = [["Era uma vez...", "Todo dia...", "Até que um dia...", "E por isso...", "E por isso...", "Até que finalmente...", "Desde então..."], ["A abertura", "Estabeleça a cena", "Introduza a personagem", "Uma série de eventos", "Conflitos e obstáculos", "Turning points", "Mudança nas personagens", "Climax", "Resolução"], ["Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça"]]
 
 struct botaoCriarHistoria : View {
-    @Environment(\.managedObjectContext) private var viewContext
+    @Environment(\.managedObjectContext) private var viewContext //Talvez isso saia daqui quando MVVM estiver integrado
 
     @FetchRequest(
         sortDescriptors: [NSSortDescriptor(keyPath: \History.creationDate, ascending: true)],
         animation: .default)
     private var historias: FetchedResults<History>
+    
+    @ObservedObject var viewModel : HistoriaViewModel
 
     var body: some View{
         HStack{
@@ -73,9 +75,10 @@ struct botaoCriarHistoria : View {
         }
     }
 }
-
+/*
 struct botaoCriarHistoria_Previews: PreviewProvider {
     static var previews: some View {
         botaoCriarHistoria().environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
     }
 }
+*/
