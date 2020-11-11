@@ -86,7 +86,7 @@ struct VisualizacaoHistoria : View {
                                         })
                                         .padding(12)
                                         NavigationLink(
-                                            destination: EditarHistorias(),
+                                            destination: EditarHistorias(editando: true),
                                             label: {
                                                 Image(systemName: "square.and.pencil")
                                                     .renderingMode(.template)

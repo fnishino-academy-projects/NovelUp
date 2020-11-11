@@ -13,6 +13,7 @@ struct EditarHistorias: View {
     @State private var inputImage: UIImage?
     @State private var image: Image?
     @State private var corRetangulo: Color = Color.secondary
+    @State var editando:Bool
     
     @State private var titulo:String = ""
     @State private var sinopse:String = "Uma breve descrição da História"
@@ -91,17 +92,22 @@ struct EditarHistorias: View {
                 }.padding(20)
                 
                 HStack{
-                    ZStack{
-                        RoundedRectangle(cornerRadius: 5.0)
-                            .frame(width: 75.0, height: 35.0)
-                            .foregroundColor(Color("Background"))
-                        Button("Anterior"){
-                            //Voltar para a fase anterior, seja lá como.
+                    if !editando{
+                        ZStack{
+                            RoundedRectangle(cornerRadius: 5.0)
+                                .frame(width: 75.0, height: 35.0)
+                                .foregroundColor(Color("Background"))
+                            Button("Anterior"){
+                                //Voltar para a fase anterior, seja lá como.
+                            }
+                            .foregroundColor(.white)
                         }
-                        .foregroundColor(.white)
+                       .padding(.leading, 25.0)
+                        
+                        Spacer()
                     }
-                   .padding(.leading, 25.0)
-                    Spacer()
+                    
+                    
                     
                     ZStack{
                         RoundedRectangle(cornerRadius: 5.0)
@@ -133,6 +139,6 @@ struct EditarHistorias: View {
 
 struct EditarHistorias_Previews: PreviewProvider {
     static var previews: some View {
-        EditarHistorias()
+        EditarHistorias(editando: true)
     }
 }
