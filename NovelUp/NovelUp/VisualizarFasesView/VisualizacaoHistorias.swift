@@ -10,8 +10,6 @@ import SwiftUI
 struct VisualizacaoHistoria : View {
     
     @State var historia : [Any] = [] //Colocar o tipo para o referente a histórias posteriormente
-    @State var editarHistoria:Bool = false
-    @State var compartilharHistoria:Bool = false
     
     private var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
@@ -75,7 +73,6 @@ struct VisualizacaoHistoria : View {
             .navigationBarItems(trailing:
                                     HStack{
                                         Button(action: {
-                                            compartilharHistoria.toggle()
                                             //TODO: Colocar a fase três da *história* aqui
                                             historia.removeAll()
                                             historia.append("Historia 1 - Teste")
@@ -88,24 +85,15 @@ struct VisualizacaoHistoria : View {
                                                 .foregroundColor(.gray)
                                         })
                                         .padding(12)
-                                        
-                                        Button(action: {
-                                            editarHistoria.toggle()
-                                        }, label: {
-                                            Image(systemName: "square.and.pencil")
-                                                .renderingMode(.template)
-                                                .foregroundColor(.gray)
-                                        })
-                                        
-                                        .padding(12)
-                                    }
-            )
-          
-            if editarHistoria{
-                EditarHistorias()
-                /*PopUp(mostrar: $editarHistoria, Titulo: "Ops :(", Mensagem: "Ainda estamos trabalhando nessa função.")
-                    .edgesIgnoringSafeArea(.all)*/
-            }
+                                        NavigationLink(
+                                            destination: EditarHistorias(),
+                                            label: {
+                                                Image(systemName: "square.and.pencil")
+                                                    .renderingMode(.template)
+                                                    .foregroundColor(.gray)
+                                                    .padding(12)
+                                            })
+                                    })
             
         }
     }

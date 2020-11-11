@@ -32,7 +32,7 @@ struct ContentView: View {
                             
                             botaoVisualizarHistoria(titulo:historia.title!, temFoto: true)
                             
-                            NavigationLink(destination: EditarHistorias()){
+                            NavigationLink(destination: VisualizacaoHistoria()){
                                 
 
                             }
