@@ -42,8 +42,10 @@ struct botaoCriarHistoria : View {
     private func addItem() {
         withAnimation {
             let newHistory = History(context: viewContext)
+            newHistory.id = UUID()
             newHistory.creationDate = Date()
             newHistory.title = "História \(historias.count + 1)"
+            newHistory.historyProgress = .phaseOne
             newHistory.lastViewedPage = 0
             for i in 0..<3 {
                 let newPage = Page(context: viewContext)

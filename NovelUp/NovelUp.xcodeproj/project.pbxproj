@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		000092C5255C7A3C00FA10E8 /* Formatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000092C4255C7A3C00FA10E8 /* Formatter.swift */; };
+		000092CE255C7CE400FA10E8 /* Fases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000092CD255C7CE400FA10E8 /* Fases.swift */; };
 		009925C9254B60350054619E /* History+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009925C7254B60350054619E /* History+CoreDataClass.swift */; };
 		009925CA254B60350054619E /* History+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009925C8254B60350054619E /* History+CoreDataProperties.swift */; };
 		1C17C84B25474EC00034B45D /* NovelUpApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C17C84A25474EC00034B45D /* NovelUpApp.swift */; };
@@ -29,6 +31,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		000092C4255C7A3C00FA10E8 /* Formatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatter.swift; sourceTree = "<group>"; };
+		000092CD255C7CE400FA10E8 /* Fases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fases.swift; sourceTree = "<group>"; };
 		009925C7254B60350054619E /* History+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "History+CoreDataClass.swift"; sourceTree = "<group>"; };
 		009925C8254B60350054619E /* History+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "History+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		1C17C84725474EC00034B45D /* NovelUp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NovelUp.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -93,6 +97,8 @@
 				1C17C84C25474EC00034B45D /* ContentView.swift */,
 				1C17C84E25474EC10034B45D /* Assets.xcassets */,
 				1C17C85325474EC10034B45D /* Persistence.swift */,
+				000092CD255C7CE400FA10E8 /* Fases.swift */,
+				000092C4255C7A3C00FA10E8 /* Formatter.swift */,
 				1C17C85825474EC10034B45D /* Info.plist */,
 				1C17C85525474EC10034B45D /* NovelUp.xcdatamodeld */,
 				1C17C85025474EC10034B45D /* Preview Content */,
@@ -234,8 +240,10 @@
 				1C7801C1254B4BC100426C51 /* PopUp.swift in Sources */,
 				1C17C84D25474EC00034B45D /* ContentView.swift in Sources */,
 				1C7F550425531DD400FAC0C7 /* SearchBar.swift in Sources */,
+				000092CE255C7CE400FA10E8 /* Fases.swift in Sources */,
 				1C17C885254899C90034B45D /* botaoCriarHistoria.swift in Sources */,
 				009925C9254B60350054619E /* History+CoreDataClass.swift in Sources */,
+				000092C5255C7A3C00FA10E8 /* Formatter.swift in Sources */,
 				009925CA254B60350054619E /* History+CoreDataProperties.swift in Sources */,
 				1C17C84B25474EC00034B45D /* NovelUpApp.swift in Sources */,
 				1C7801B9254B368A00426C51 /* VisualizacaoHistorias.swift in Sources */,
