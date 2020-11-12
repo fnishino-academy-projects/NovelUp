@@ -32,6 +32,7 @@ struct botaoCriarHistoria : View {
                 
             
             Button("Criar nova história"){
+                viewModel.objectWillChange.send()
                 viewModel.addItem(context: viewContext)
             }
             .font(.system(size: 25, weight: .bold, design: .default))

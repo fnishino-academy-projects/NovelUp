@@ -30,7 +30,6 @@ class HistoriaViewModel : ObservableObject {
     
     func addItem(context: NSManagedObjectContext) {
         withAnimation {
-            print("Entrou na função")
             let newHistory = History(context: context)
             newHistory.id = UUID()
             newHistory.creationDate = Date()
@@ -38,7 +37,6 @@ class HistoriaViewModel : ObservableObject {
             newHistory.historyProgress = .phaseOne
             newHistory.lastViewedPage = 0
             for i in 0..<3 {
-                print("Entrou no for")
                 let newPage = Page(context: context)
                 newPage.id = Int16(i)
                 newPage.size = Int16(sizes[i])
@@ -50,6 +48,7 @@ class HistoriaViewModel : ObservableObject {
                 newPage.fromHistory = newHistory
             }
             saveContext(context: context)
+            historiaModel.append(newHistory)
         }
     }
     
@@ -62,5 +61,18 @@ class HistoriaViewModel : ObservableObject {
             let nsError = error as NSError
             fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
         }
+    }
+    
+    func deleteItems(context: NSManagedObjectContext, offsets: IndexSet) {
+            for index in offsets {
+
+                let obj = historiaModel[index]
+                context.delete(obj)
+                saveContext(context: context)
+                
+                let index = historiaModel.firstIndex(of: obj)!
+                
+                historiaModel.remove(at: index)
+            }
     }
 }
