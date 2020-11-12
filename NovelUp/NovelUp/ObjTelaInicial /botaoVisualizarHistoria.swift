@@ -54,7 +54,7 @@ struct botaoVisualizarHistoria: View {
                     .foregroundColor(.black)
                     .padding(.bottom, 0.05)
                     .padding(.leading, 15)
-                Text("Data de criação \(dataCriacao, formatter: itemFormatter)")
+                Text("Data de criação \(dataCriacao.formatoData())")
                     .font(.system(size: 12, design: .default))
                     .foregroundColor(.black)
                     .padding(.bottom, 4)
@@ -77,13 +77,6 @@ struct botaoVisualizarHistoria: View {
         .border(Color.gray, width: 1)
     }
 }
-
-private let itemFormatter: DateFormatter = {
-    let formatter = DateFormatter()
-    formatter.dateStyle = .short
-    formatter.timeStyle = .none
-    return formatter
-}()
 
 struct botaoVisualizarHistoria_Previews: PreviewProvider {
     static var previews: some View {
