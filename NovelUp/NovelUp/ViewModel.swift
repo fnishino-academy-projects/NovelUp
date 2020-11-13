@@ -29,7 +29,6 @@ class HistoriaViewModel : ObservableObject {
     
     
     func addItem(context: NSManagedObjectContext) {
-        withAnimation {
             let newHistory = History(context: context)
             newHistory.id = UUID()
             newHistory.creationDate = Date()
@@ -49,7 +48,6 @@ class HistoriaViewModel : ObservableObject {
             }
             saveContext(context: context)
             historiaModel.append(newHistory)
-        }
     }
     
     func saveContext(context: NSManagedObjectContext){
@@ -63,16 +61,43 @@ class HistoriaViewModel : ObservableObject {
         }
     }
     
-    func deleteItems(context: NSManagedObjectContext, offsets: IndexSet) {
-            for index in offsets {
-
-                let obj = historiaModel[index]
-                context.delete(obj)
-                saveContext(context: context)
-                
-                let index = historiaModel.firstIndex(of: obj)!
-                
-                historiaModel.remove(at: index)
-            }
+    func deleteItems(context: NSManagedObjectContext, index: Int) {
+            let historia = historiaModel[index]
+            context.delete(historia)
+            saveContext(context: context)
     }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    func updateTitle(historia: History ) {
+        
+    }
+    
+    
+    
+    
+    
+    
+    
+    
 }
