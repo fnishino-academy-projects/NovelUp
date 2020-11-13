@@ -70,6 +70,7 @@ class HistoriaViewModel : ObservableObject {
         print(historiaModel.description)
     }
     
+
     
     
     
@@ -92,7 +93,8 @@ class HistoriaViewModel : ObservableObject {
     
     
     
-    func updateTitle(historia: History ) {
+    
+    func updateTitle(historia: History, newTitle: String) {
         
     }
     
