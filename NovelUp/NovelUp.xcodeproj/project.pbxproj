@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		000092C5255C7A3C00FA10E8 /* Formatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000092C4255C7A3C00FA10E8 /* Formatter.swift */; };
 		000092CE255C7CE400FA10E8 /* Fases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000092CD255C7CE400FA10E8 /* Fases.swift */; };
+		000092D3255C7FCF00FA10E8 /* HistoriaModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000092D2255C7FCF00FA10E8 /* HistoriaModel.swift */; };
+		000092D6255C802400FA10E8 /* ViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000092D5255C802400FA10E8 /* ViewModel.swift */; };
 		009925C9254B60350054619E /* History+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009925C7254B60350054619E /* History+CoreDataClass.swift */; };
 		009925CA254B60350054619E /* History+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009925C8254B60350054619E /* History+CoreDataProperties.swift */; };
 		1C17C84B25474EC00034B45D /* NovelUpApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C17C84A25474EC00034B45D /* NovelUpApp.swift */; };
@@ -33,6 +35,8 @@
 /* Begin PBXFileReference section */
 		000092C4255C7A3C00FA10E8 /* Formatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatter.swift; sourceTree = "<group>"; };
 		000092CD255C7CE400FA10E8 /* Fases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fases.swift; sourceTree = "<group>"; };
+		000092D2255C7FCF00FA10E8 /* HistoriaModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoriaModel.swift; sourceTree = "<group>"; };
+		000092D5255C802400FA10E8 /* ViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModel.swift; sourceTree = "<group>"; };
 		009925C7254B60350054619E /* History+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "History+CoreDataClass.swift"; sourceTree = "<group>"; };
 		009925C8254B60350054619E /* History+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "History+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		1C17C84725474EC00034B45D /* NovelUp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NovelUp.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -86,6 +90,8 @@
 		1C17C84925474EC00034B45D /* NovelUp */ = {
 			isa = PBXGroup;
 			children = (
+				000092D5255C802400FA10E8 /* ViewModel.swift */,
+				000092D2255C7FCF00FA10E8 /* HistoriaModel.swift */,
 				1CBE1B4D255B127200722951 /* VisualizarFasesView */,
 				1C83E99325548C2700E9BCBA /* ObjTelaInicial  */,
 				1C7F550E255341B600FAC0C7 /* LaunchScreen */,
@@ -236,12 +242,14 @@
 				1CBE1B52255B183400722951 /* ImagePicker.swift in Sources */,
 				1C17C85725474EC10034B45D /* NovelUp.xcdatamodeld in Sources */,
 				1C83E99525548CBF00E9BCBA /* botaoVisualizarHistoria.swift in Sources */,
+				000092D3255C7FCF00FA10E8 /* HistoriaModel.swift in Sources */,
 				1C1C5F082551E062008523CB /* compartilharHistoria.swift in Sources */,
 				1C7801C1254B4BC100426C51 /* PopUp.swift in Sources */,
 				1C17C84D25474EC00034B45D /* ContentView.swift in Sources */,
 				1C7F550425531DD400FAC0C7 /* SearchBar.swift in Sources */,
 				000092CE255C7CE400FA10E8 /* Fases.swift in Sources */,
 				1C17C885254899C90034B45D /* botaoCriarHistoria.swift in Sources */,
+				000092D6255C802400FA10E8 /* ViewModel.swift in Sources */,
 				009925C9254B60350054619E /* History+CoreDataClass.swift in Sources */,
 				000092C5255C7A3C00FA10E8 /* Formatter.swift in Sources */,
 				009925CA254B60350054619E /* History+CoreDataProperties.swift in Sources */,
