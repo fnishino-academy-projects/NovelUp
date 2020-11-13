@@ -9,7 +9,11 @@ import SwiftUI
 
 struct VisualizacaoHistoria : View {
     
-    @State var historia : [Any] = [] //Colocar o tipo para o referente a histórias posteriormente
+    @State var historia : [Any] = []//Colocar o tipo para o referente a histórias posteriormente
+    
+    init(_ hist: History ){
+        historia.append(hist)
+    }
     
     private var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
@@ -112,9 +116,10 @@ struct Fase: Identifiable {
     var etapasCompletas: Int
     // Colocar a fase do banco de dados salva aqui
 }
-
+/*
 struct VisualizacaoHistoria_Previews: PreviewProvider {
     static var previews: some View {
         VisualizacaoHistoria().environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
     }
 }
+*/
