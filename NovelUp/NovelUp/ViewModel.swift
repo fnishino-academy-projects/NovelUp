@@ -10,9 +10,9 @@ import CoreData
 
 class HistoriaViewModel : ObservableObject {
     
-    @Published private var historiaModel : [History] = HistoriaViewModel.initFromFetch()
+    @Published private(set) var historiaModel : [History] = HistoriaViewModel.fetch()
     
-    private static func initFromFetch () -> [History]{
+    private static func fetch () -> [History]{
         let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: History.entity().name!)
         fetchRequest.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
         do {
@@ -27,27 +27,28 @@ class HistoriaViewModel : ObservableObject {
         return [History]()
     }
     
-    
     func addItem(context: NSManagedObjectContext) {
-            let newHistory = History(context: context)
-            newHistory.id = UUID()
-            newHistory.creationDate = Date()
-            newHistory.title = "História viewmodel"
-            newHistory.historyProgress = .phaseOne
-            newHistory.lastViewedPage = 0
-            for i in 0..<3 {
-                let newPage = Page(context: context)
-                newPage.id = Int16(i)
-                newPage.size = Int16(sizes[i])
-                var textArray = [String]()
-                for j in 0..<newPage.size {
-                    textArray.append("TextBox \(j)")
-                }
-                newPage.texts = textArray
-                newPage.fromHistory = newHistory
+        let newHistory = History(context: context)
+        newHistory.id = UUID()
+        newHistory.creationDate = Date()
+        newHistory.title = "História \(historiaModel.count)"
+        newHistory.historyProgress = .phaseOne
+        newHistory.lastViewedPage = 0
+        for i in 0..<3 {
+            let newPage = Page(context: context)
+            newPage.id = Int16(i)
+            newPage.size = Int16(sizes[i])
+            var textArray = [String]()
+            for j in 0..<newPage.size {
+                textArray.append("TextBox \(j)")
             }
-            saveContext(context: context)
-            historiaModel.append(newHistory)
+            newPage.texts = textArray
+            newPage.fromHistory = newHistory
+            newHistory.pages?.adding(newPage)
+        }
+        saveContext(context: context)
+        historiaModel.append(newHistory)
+        print(historiaModel.description)
     }
     
     func saveContext(context: NSManagedObjectContext){
@@ -62,9 +63,11 @@ class HistoriaViewModel : ObservableObject {
     }
     
     func deleteItems(context: NSManagedObjectContext, index: Int) {
-            let historia = historiaModel[index]
-            context.delete(historia)
-            saveContext(context: context)
+        let historia = historiaModel[index]
+        context.delete(historia)
+        historiaModel.remove(at: index)
+        saveContext(context: context)
+        print(historiaModel.description)
     }
     
     

@@ -15,7 +15,7 @@ struct ContentView: View {
         sortDescriptors: [NSSortDescriptor(keyPath: \History.creationDate, ascending: true)],
         animation: .default)
     private var historias: FetchedResults<History>
-    
+
     @ObservedObject var searchBar: SearchBar = SearchBar()
     
     @ObservedObject var viewModel : HistoriaViewModel = HistoriaViewModel()
