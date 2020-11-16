@@ -16,6 +16,7 @@ struct EditarHistorias: View {
     
     let generos = ["Ação", "Romance", "Terror", "Suspense"]
     
+    @State private var generosIndex = 1
     @State private var adicionarImagem:Bool = false
     @State private var inputImage: UIImage?
     @State private var image: Image?
@@ -78,8 +79,7 @@ struct EditarHistorias: View {
                     
                     Text("Gênero")
                         padding(.bottom, 8)
-                    
-                    Picker(selection: <#T##Binding<_>#>, label: <#T##_#>, content: <#T##() -> _#>)
+                    Picker
                     
                         .padding(.leading, 8)
                         .multilineTextAlignment(.leading)
