@@ -6,24 +6,22 @@
 //
 
 import SwiftUI
+import CoreData
 
-struct VisualizacaoHistoria : View {
+public struct VisualizacaoHistoria : View {
     
-    @State var historia : [Any] = []//Colocar o tipo para o referente a histórias posteriormente
+    @State var compartilhaHistoria : [Any] = []//Colocar o tipo para o referente a histórias posteriormente
+    @State var hist:History
     
-    init(_ hist: History ){
-        historia.append(hist)
-    }
+    var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
-    private var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
-    
-    var body: some View {
+    public var body: some View {
         
         ZStack{
             VStack{
                 Spacer()
                 VStack(alignment: .center){
-                    Text("Título da História - Teste")
+                    Text(hist.title!)
                         .font(.title2)
                         .fontWeight(.regular)
                         .multilineTextAlignment(.center)
@@ -78,10 +76,10 @@ struct VisualizacaoHistoria : View {
                                     HStack{
                                         Button(action: {
                                             //TODO: Colocar a fase três da *história* aqui
-                                            historia.removeAll()
-                                            historia.append("Historia 1 - Teste")
-                                            historia.append(UIImage(named: "Teste")!)
-                                            NovelUp.compartilharHistoria(historia)
+                                            compartilhaHistoria.removeAll()
+                                            compartilhaHistoria.append("Historia 1 - Teste")
+                                            compartilhaHistoria.append(UIImage(named: "Teste")!)
+                                            NovelUp.compartilharHistoria(compartilhaHistoria)
                                             
                                         }, label: {
                                             Image(systemName: "square.and.arrow.up")
