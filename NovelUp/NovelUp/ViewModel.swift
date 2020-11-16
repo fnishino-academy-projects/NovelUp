@@ -33,6 +33,9 @@ class HistoriaViewModel : ObservableObject {
         newHistory.creationDate = Date()
         newHistory.title = "História \(historiaModel.count)"
         newHistory.historyProgress = .phaseOne
+        newHistory.synopsis = nil
+        newHistory.genre = nil
+        newHistory.tags = nil
         newHistory.lastViewedPage = 0
         for i in 0..<3 {
             let newPage = Page(context: context)

@@ -22,6 +22,9 @@ extension History {
     @NSManaged public var title: String?
     @NSManaged public var progress: String
     @NSManaged public var pages: NSSet?
+    @NSManaged public var synopsis: String?
+    @NSManaged public var genre: String?
+    @NSManaged public var tags: String?
     
     var historyProgress: Progress {
         set {

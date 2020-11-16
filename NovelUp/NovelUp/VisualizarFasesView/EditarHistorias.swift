@@ -8,7 +8,13 @@
 import SwiftUI
 
 struct EditarHistorias: View {
-    @State var historia : [Any] = [] //Colocar o tipo para o referente a histórias posteriormente
+    @Environment(\.managedObjectContext) private var viewContext
+        
+    @ObservedObject var historia : History
+        
+        
+    private let generos = ["Ação", "Romance", "Terror", "Suspense"]
+    
     @State private var adicionarImagem:Bool = false
     @State private var inputImage: UIImage?
     @State private var image: Image?
@@ -76,8 +82,11 @@ struct EditarHistorias: View {
                         }
                     
                     
-                    Text("Gênero").padding(.bottom, 8)
-                    TextField("Colocar a seleção aqui", text: $genero)
+                    Text("Gênero")
+                        padding(.bottom, 8)
+                    
+                    Picker(selection: <#T##Binding<_>#>, label: <#T##_#>, content: <#T##() -> _#>)
+                    
                         .padding(.leading, 8)
                         .multilineTextAlignment(.leading)
                         .padding(.bottom, 6)
