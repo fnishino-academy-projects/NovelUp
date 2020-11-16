@@ -9,9 +9,9 @@ import SwiftUI
 
 struct VisualizacaoHistoria : View {
     
-    @State var historia : [Any] = [] //Colocar o tipo para o referente a histórias posteriormente
+    @ObservedObject var historia : History
     
-    private var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
+    var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
     var body: some View {
         
@@ -19,7 +19,7 @@ struct VisualizacaoHistoria : View {
             VStack{
                 Spacer()
                 VStack(alignment: .center){
-                    Text("Título da História - Teste")
+                    Text(historia.title!)
                         .font(.title2)
                         .fontWeight(.regular)
                         .multilineTextAlignment(.center)
@@ -28,25 +28,24 @@ struct VisualizacaoHistoria : View {
                         .frame(width: 100, height: 175, alignment: .center)
                         .padding(8)
                 }
-                
+        
                 VStack(alignment: .leading){
                     Text("Sinopse")
                     
-                    Text("Aqui haverá um texto relativamente grande e tals e coisas mais apenas testando por momento para ver como ficará.")
+                    Text(historia.synopsis ?? "A sinopse ainda não foi escrita")
                         .frame(height: 80.0)
                         .multilineTextAlignment(.leading)
                         .padding(.leading, 8)
                         .padding(.bottom, 6)
                     
-                    
                     Text("Gênero").padding(.bottom, 8)
-                    Text("Aqui haverá um texto relativamente pequeno.")
+                    Text(historia.genre ?? "Gênero ainda não definido")
                         .multilineTextAlignment(.leading)
                         .padding(.leading, 8)
                         .padding(.bottom, 6)
                     
                     Text("Tags").padding(.bottom, 8)
-                    Text("Aqui haverá um texto relativamente pequeno.")
+                    Text(historia.tags ?? "Nenhuma tag definida")
                         .multilineTextAlignment(.leading)
                         .lineLimit(1)
                         .padding(.leading, 8)
@@ -66,18 +65,12 @@ struct VisualizacaoHistoria : View {
                         }
                     }
                 }
-                
-                
             }
-            
             .navigationBarItems(trailing:
                                     HStack{
                                         Button(action: {
-                                            //TODO: Colocar a fase três da *história* aqui
-                                            historia.removeAll()
-                                            historia.append("Historia 1 - Teste")
-                                            historia.append(UIImage(named: "Teste")!)
-                                            NovelUp.compartilharHistoria(historia)
+                                            // MARK: TODO
+                                            //NovelUp.compartilharHistoria()
                                             
                                         }, label: {
                                             Image(systemName: "square.and.arrow.up")
@@ -86,7 +79,7 @@ struct VisualizacaoHistoria : View {
                                         })
                                         .padding(12)
                                         NavigationLink(
-                                            destination: EditarHistorias(editando: true),
+                                            destination: EditarHistorias(historia: historia, editando: true),
                                             label: {
                                                 Image(systemName: "square.and.pencil")
                                                     .renderingMode(.template)
@@ -100,7 +93,7 @@ struct VisualizacaoHistoria : View {
     func getDocumentsDirectory() -> URL {
         // find all possible documents directories for this user
         let paths = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)
-
+        
         // just send back the first one, which ought to be the only one
         return paths[0]
     }
@@ -112,9 +105,10 @@ struct Fase: Identifiable {
     var etapasCompletas: Int
     // Colocar a fase do banco de dados salva aqui
 }
-
+/*
 struct VisualizacaoHistoria_Previews: PreviewProvider {
     static var previews: some View {
-        VisualizacaoHistoria().environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
+        VisualizacaoHistoria(historia: History).environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
     }
 }
+*/

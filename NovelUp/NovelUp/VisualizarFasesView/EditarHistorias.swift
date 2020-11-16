@@ -8,34 +8,36 @@
 import SwiftUI
 
 struct EditarHistorias: View {
+    
     @Environment(\.managedObjectContext) private var viewContext
-        
+    
     @ObservedObject var historia : History
-        
-        
-    private let generos = ["Ação", "Romance", "Terror", "Suspense"]
+    
+    
+    let generos = ["Ação", "Romance", "Terror", "Suspense"]
     
     @State private var adicionarImagem:Bool = false
     @State private var inputImage: UIImage?
     @State private var image: Image?
-    @State private var corRetangulo: Color = Color.secondary
     @State var editando:Bool
     
-    @State private var titulo:String = ""
+    @State private var titulo : String = ""
     @State private var sinopse:String = "Uma breve descrição da História"
-    @State private var genero:String = ""
     @State private var tags:[String] = [""]
     
     var body: some View {
         
-        ZStack{
-            VStack{
+        ZStack {
+            
+            VStack {
                 //Spacer()
-                VStack(alignment: .center){
-                    ZStack{
-                        Rectangle()
-                            .fill(corRetangulo)
-                            .frame(width: 175, height: 175, alignment: .center)
+                VStack(alignment: .center) {
+                    
+                    VStack {
+                        
+                        Image(systemName: "photo")
+                            .resizable()
+                            .frame(width: 200, height: 200, alignment: .center)
                             .padding(8)
                         if image != nil{
                             image?
@@ -44,22 +46,14 @@ struct EditarHistorias: View {
                                 .frame(width: 175, height: 175, alignment: .center)
                                 .padding(8)
                         }else{
-                            HStack{
-                                Image(systemName: "plus.circle.fill")
-                                Text("Adicionar imagem")
-                                
-                            }
-                            .frame(width: 175, height: 175, alignment: .center)
-                            .padding(8)
-                            .foregroundColor(.white)
+                            Button(action: {print("Em implementação")},
+                                   label: {
+                                    Image(systemName: "plus.circle")
+                                    Text("Adicionar Imagem")
+                            })
                         }
                         
                     }
-                    .onTapGesture{
-                        adicionarImagem = true
-                        corRetangulo = Color.white
-                    }
-                    
                 }
                 
                 VStack(alignment: .leading){
@@ -68,7 +62,7 @@ struct EditarHistorias: View {
                         .multilineTextAlignment(.center)
                         .padding(.bottom,5)
                     
-                    TextField("Pegar o OUaT", text: $titulo)
+                    TextField(historia.title!, text: $titulo)
                         .padding(.leading, 8)
                     
                     Text("Sinopse")
@@ -145,9 +139,10 @@ struct EditarHistorias: View {
 
 }
 
-
+/*
 struct EditarHistorias_Previews: PreviewProvider {
     static var previews: some View {
-        EditarHistorias(editando: true)
+        EditarHistorias(historia: History,editando: true)
     }
 }
+*/
