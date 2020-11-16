@@ -15,7 +15,7 @@ struct ContentView: View {
         sortDescriptors: [NSSortDescriptor(keyPath: \History.creationDate, ascending: true)],
         animation: .default)
     private var historias: FetchedResults<History>
-
+    
     @ObservedObject var searchBar: SearchBar = SearchBar()
     
     @ObservedObject var viewModel : HistoriaViewModel = HistoriaViewModel()
@@ -23,20 +23,14 @@ struct ContentView: View {
     var body: some View {
         NavigationView{
             List {
-                
                 botaoCriarHistoria(viewModel: viewModel).environment(\.managedObjectContext, viewContext).padding(.leading)
                 ForEach(historias.filter {
                     searchBar.text.isEmpty || $0.title!.localizedStandardContains(searchBar.text)
                 }) { historia in
-                    
-                    ZStack{
-                        
-                        
+                    ZStack {
                         botaoVisualizarHistoria(titulo:historia.title!, temFoto: true)
-                        
-                        NavigationLink(destination: VisualizacaoHistoria()){
-                            
-                            
+                        //                        NavigationLink(destination: VisualizacaoHistoria()){
+                        NavigationLink(destination: HistoriaView(predicate: historia.id!, viewModel: viewModel)){
                         }
                     }
                 }
@@ -52,8 +46,8 @@ struct ContentView: View {
     }
 }
 
-    struct ContentView_Previews: PreviewProvider {
-        static var previews: some View {
-            ContentView().environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
-        }
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView().environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
     }
+}

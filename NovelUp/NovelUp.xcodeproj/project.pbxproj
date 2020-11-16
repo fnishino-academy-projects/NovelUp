@@ -30,6 +30,7 @@
 		1C83E99525548CBF00E9BCBA /* botaoVisualizarHistoria.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C83E99425548CBF00E9BCBA /* botaoVisualizarHistoria.swift */; };
 		1CBE1B4F255B140300722951 /* EditarHistorias.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CBE1B4E255B140300722951 /* EditarHistorias.swift */; };
 		1CBE1B52255B183400722951 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CBE1B51255B183400722951 /* ImagePicker.swift */; };
+		E22D19F8256303220012D5DC /* Binding+Optional.swift in Sources */ = {isa = PBXBuildFile; fileRef = E22D19F7256303220012D5DC /* Binding+Optional.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -58,6 +59,7 @@
 		1C83E99425548CBF00E9BCBA /* botaoVisualizarHistoria.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = botaoVisualizarHistoria.swift; sourceTree = "<group>"; };
 		1CBE1B4E255B140300722951 /* EditarHistorias.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditarHistorias.swift; sourceTree = "<group>"; };
 		1CBE1B51255B183400722951 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
+		E22D19F7256303220012D5DC /* Binding+Optional.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Binding+Optional.swift"; path = "Entities/Binding+Optional.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -90,6 +92,7 @@
 		1C17C84925474EC00034B45D /* NovelUp */ = {
 			isa = PBXGroup;
 			children = (
+				E22D19F7256303220012D5DC /* Binding+Optional.swift */,
 				000092D5255C802400FA10E8 /* ViewModel.swift */,
 				000092D2255C7FCF00FA10E8 /* HistoriaModel.swift */,
 				1CBE1B4D255B127200722951 /* VisualizarFasesView */,
@@ -241,6 +244,7 @@
 				1C17C85425474EC10034B45D /* Persistence.swift in Sources */,
 				1CBE1B52255B183400722951 /* ImagePicker.swift in Sources */,
 				1C17C85725474EC10034B45D /* NovelUp.xcdatamodeld in Sources */,
+				E22D19F8256303220012D5DC /* Binding+Optional.swift in Sources */,
 				1C83E99525548CBF00E9BCBA /* botaoVisualizarHistoria.swift in Sources */,
 				000092D3255C7FCF00FA10E8 /* HistoriaModel.swift in Sources */,
 				1C1C5F082551E062008523CB /* compartilharHistoria.swift in Sources */,

@@ -10,8 +10,10 @@ import CoreData
 
 class HistoriaViewModel : ObservableObject {
     
+    @Environment(\.managedObjectContext) private var viewContext //Talvez isso saia daqui quando MVVM estiver integrado\
+
     @Published private(set) var historiaModel : [History] = HistoriaViewModel.fetch()
-    
+
     private static func fetch () -> [History]{
         let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: History.entity().name!)
         fetchRequest.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
@@ -33,22 +35,48 @@ class HistoriaViewModel : ObservableObject {
         newHistory.creationDate = Date()
         newHistory.title = "História \(historiaModel.count)"
         newHistory.historyProgress = .phaseOne
-        newHistory.lastViewedPage = 0
-        for i in 0..<3 {
+        newHistory.lastViewedPage = 1
+        for i in 1...9 {
             let newPage = Page(context: context)
             newPage.id = Int16(i)
-            newPage.size = Int16(sizes[i])
-            var textArray = [String]()
-            for j in 0..<newPage.size {
-                textArray.append("TextBox \(j)")
+            newPage.size = Int16(sizes[(i-1)/sizes.count])
+            print(newPage.size)
+            for j in 1...newPage.size {
+                let newCell = TextCell(context: context)
+                newCell.content = "TextBox \(j)"
+                newCell.isFinished = false
+                newCell.id = j
+                newCell.label = getDictValue(fase: newPage.id, cell: j, info: .descricao)
+                newCell.tip = getDictValue(fase: newPage.id, cell: j, info: .dica)
+                newCell.fromPage = newPage
+                newPage.cells?.adding(newCell)
             }
-            newPage.texts = textArray
+            
             newPage.fromHistory = newHistory
             newHistory.pages?.adding(newPage)
         }
         saveContext(context: context)
         historiaModel.append(newHistory)
         print(historiaModel.description)
+    }
+    
+    func getDictValue(fase: Int16, cell: Int16, info: Fases.Info) -> String {
+        let infoFases = Fases()
+        let key = String((fase + 2)/3) + String(cell)
+        return infoFases.descricaoDica[key]![info.rawValue]
+    }
+    
+    func getCell(inPage page: Page, cell index: Int) -> TextCell {
+        let celula = page.cells!.first(where: { cell in (cell as! TextCell).id == index + 1 }) as! TextCell
+        return celula
+    }
+    
+    func getPage(paginas: [Page], paginaAtual: Int) -> Page {
+        return paginas.first(where: {page in page.id == paginaAtual})!
+    }
+    
+    func changePage(next: Bool) -> Page {
+        return Page()
     }
     
     func saveContext(context: NSManagedObjectContext){
