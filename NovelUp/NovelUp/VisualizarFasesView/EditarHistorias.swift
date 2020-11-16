@@ -79,8 +79,11 @@ struct EditarHistorias: View {
                     
                     Text("Gênero")
                         padding(.bottom, 8)
-                    Picker
-                    
+                    Picker(selection: $generosIndex, label: Text("Gêneros")) {
+                        ForEach(0 ..< generos.count) {
+                            Text(self.generos[$0])
+                        }
+                    }
                         .padding(.leading, 8)
                         .multilineTextAlignment(.leading)
                         .padding(.bottom, 6)
