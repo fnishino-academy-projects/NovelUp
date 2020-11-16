@@ -77,7 +77,7 @@ struct VisualizacaoHistoria : View {
                                         Button(action: {
                                             //TODO: Colocar a fase três da *história* aqui
                                             compartilhaHistoria.removeAll()
-                                            compartilhaHistoria.append("Historia 1 - Teste")
+                                            compartilhaHistoria.append(hist.title ?? "Sem título :(")
                                             compartilhaHistoria.append(UIImage(named: "Teste")!)
                                             NovelUp.compartilharHistoria(compartilhaHistoria)
                                             
