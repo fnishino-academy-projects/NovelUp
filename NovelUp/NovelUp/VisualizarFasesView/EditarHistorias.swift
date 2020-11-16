@@ -51,7 +51,7 @@ struct EditarHistorias: View {
                                    label: {
                                     Image(systemName: "plus.circle")
                                     Text("Adicionar Imagem")
-                            })
+                                   })
                         }
                         
                     }
@@ -78,15 +78,15 @@ struct EditarHistorias: View {
                     
                     
                     Text("Gênero")
-                        padding(.bottom, 8)
+                        .padding(.bottom, 8)
                     Picker(selection: $generosIndex, label: Text("Gêneros")) {
                         ForEach(0 ..< generos.count) {
                             Text(self.generos[$0])
                         }
                     }
-                        .padding(.leading, 8)
-                        .multilineTextAlignment(.leading)
-                        .padding(.bottom, 6)
+                    .padding(.leading, 8)
+                    .multilineTextAlignment(.leading)
+                    .padding(.bottom, 6)
                     
                     Text("Tags")
                         .padding(.bottom, 8)
@@ -108,7 +108,7 @@ struct EditarHistorias: View {
                             }
                             .foregroundColor(.white)
                         }
-                       .padding(.leading, 25.0)
+                        .padding(.leading, 25.0)
                         
                         Spacer()
                     }
@@ -139,13 +139,13 @@ struct EditarHistorias: View {
         guard let inputImage = inputImage else { return }
         image = Image(uiImage: inputImage)
     }
-
+    
 }
 
 /*
-struct EditarHistorias_Previews: PreviewProvider {
-    static var previews: some View {
-        EditarHistorias(historia: History,editando: true)
-    }
-}
-*/
+ struct EditarHistorias_Previews: PreviewProvider {
+ static var previews: some View {
+ EditarHistorias(historia: History,editando: true)
+ }
+ }
+ */
