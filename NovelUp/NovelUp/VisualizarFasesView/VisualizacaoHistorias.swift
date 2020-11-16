@@ -8,14 +8,14 @@
 import SwiftUI
 import CoreData
 
-public struct VisualizacaoHistoria : View {
+struct VisualizacaoHistoria : View {
     
     @State var compartilhaHistoria : [Any] = []//Colocar o tipo para o referente a histórias posteriormente
     @State var hist:History
     
     var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
-    public var body: some View {
+    var body: some View {
         
         ZStack{
             VStack{
