@@ -12,19 +12,21 @@ struct EditarHistorias: View {
     @Environment(\.managedObjectContext) private var viewContext
     
     @ObservedObject var historia : History
+    @ObservedObject var viewModel : HistoriaViewModel = HistoriaViewModel()
     
     
     let generos = ["Ação", "Romance", "Terror", "Suspense"]
     
-    @State private var generosIndex = 1
+    @State private var generosIndex = 0
     @State private var adicionarImagem:Bool = false
     @State private var inputImage: UIImage?
     @State private var image: Image?
+    @State private var imagem: Data = .init(count: 0)
     @State var editando:Bool
     
     @State private var titulo : String = ""
-    @State private var sinopse:String = "Uma breve descrição da História"
-    @State private var tags:[String] = [""]
+    @State private var sinopse : String = ""
+    @State private var tags : [String] = [""]
     
     var body: some View {
         
@@ -36,24 +38,25 @@ struct EditarHistorias: View {
                     
                     VStack {
                         
-                        Image(systemName: "photo")
-                            .resizable()
-                            .frame(width: 200, height: 200, alignment: .center)
-                            .padding(8)
                         if image != nil{
                             image?
                                 .resizable()
                                 .scaledToFit()
                                 .frame(width: 175, height: 175, alignment: .center)
                                 .padding(8)
-                        }else{
-                            Button(action: {print("Em implementação")},
-                                   label: {
-                                    Image(systemName: "plus.circle")
-                                    Text("Adicionar Imagem")
-                                   })
+                        } else {
+                            Image(systemName: "photo")
+                                .resizable()
+                                .frame(width: 175, height: 175, alignment: .center)
+                                .padding(8)
                         }
-                        
+                        Button(action: {
+                            adicionarImagem.toggle()
+                        },
+                        label: {
+                            Image(systemName: "plus.circle")
+                            Text("Adicionar Imagem")
+                        })
                     }
                 }
                 
@@ -65,27 +68,25 @@ struct EditarHistorias: View {
                     
                     TextField(historia.title!, text: $titulo)
                         .padding(.leading, 8)
+                        .textFieldStyle(RoundedBorderTextFieldStyle())
                     
                     Text("Sinopse")
                     TextEditor(text: $sinopse)
-                        .frame(height: 80.0)
+                        .frame(height: 60.0)
                         .multilineTextAlignment(.leading)
                         .padding(.bottom, 6)
                         .padding(.leading, 8)
-                        .onTapGesture {
-                            sinopse = ""
-                        }
-                    
+                        .textFieldStyle(RoundedBorderTextFieldStyle())
                     
                     Text("Gênero")
                         .padding(.bottom, 8)
-                    Picker(selection: $generosIndex, label: Text("Gêneros")) {
+                    Picker(selection: $generosIndex, label: Text("Gênero")) {
                         ForEach(0 ..< generos.count) {
                             Text(self.generos[$0])
                         }
                     }
+                    .frame(width: 100, height: 100)
                     .padding(.leading, 8)
-                    .multilineTextAlignment(.leading)
                     .padding(.bottom, 6)
                     
                     Text("Tags")
@@ -121,7 +122,10 @@ struct EditarHistorias: View {
                             .foregroundColor(Color("Background"))
                         Button("Finalizar história"){
                             //TODO: Adicionar o viewModel para poder salvar a história
-                            //ViewModel.salvarhistória()
+                            viewModel.updateTitle(historia: historia, title: titulo)
+                            viewModel.updateSinopse(historia: historia, sinopse: sinopse)
+                            viewModel.updateGenre(historia: historia, genero: generos[generosIndex])
+                            viewModel.saveContext(context: viewContext)
                         }
                         .foregroundColor(.white)
                     }

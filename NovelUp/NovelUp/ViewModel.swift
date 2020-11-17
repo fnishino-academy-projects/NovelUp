@@ -28,6 +28,7 @@ class HistoriaViewModel : ObservableObject {
     }
     
     func addItem(context: NSManagedObjectContext) {
+        //let imageData : Data = UIImage.jpegData(UIImage(named: "Teste")!)
         let newHistory = History(context: context)
         newHistory.id = UUID()
         newHistory.creationDate = Date()
@@ -36,6 +37,7 @@ class HistoriaViewModel : ObservableObject {
         newHistory.synopsis = nil
         newHistory.genre = nil
         newHistory.tags = nil
+        //newHistory.image = imageData
         newHistory.lastViewedPage = 0
         for i in 0..<3 {
             let newPage = Page(context: context)
@@ -97,8 +99,24 @@ class HistoriaViewModel : ObservableObject {
     
     
     
-    func updateTitle(historia: History, newTitle: String) {
-        
+    func updateTitle(historia: History, title: String) {
+        if title == ""{
+            return
+        } else {
+            historia.title = title
+        }
+    }
+    
+    func updateSinopse(historia: History, sinopse: String) {
+        if sinopse == ""{
+            return      
+        } else {
+            historia.synopsis = sinopse
+        }
+    }
+    
+    func updateGenre(historia: History, genero: String) {
+        historia.genre = genero
     }
     
     

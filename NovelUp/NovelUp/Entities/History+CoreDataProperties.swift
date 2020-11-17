@@ -25,6 +25,7 @@ extension History {
     @NSManaged public var synopsis: String?
     @NSManaged public var genre: String?
     @NSManaged public var tags: String?
+    @NSManaged public var image: Data?
     
     var historyProgress: Progress {
         set {
