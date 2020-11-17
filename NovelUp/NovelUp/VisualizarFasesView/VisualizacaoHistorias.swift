@@ -73,13 +73,12 @@ struct VisualizacaoHistoria : View {
             .navigationBarItems(trailing:
                                     HStack{
                                         Button(action: {
-/*
                                             //TODO: Colocar a fase três da *história* aqui
+                                            var compartilhaHistoria:[Any] = []
                                             compartilhaHistoria.removeAll()
-                                            compartilhaHistoria.append(hist.title ?? "Sem título :(")
+                                            compartilhaHistoria.append(historia.title ?? "Sem título :(")
                                             compartilhaHistoria.append(UIImage(named: "Teste")!)
                                             NovelUp.compartilharHistoria(compartilhaHistoria)
-*/
                                             
                                         }, label: {
                                             Image(systemName: "square.and.arrow.up")
