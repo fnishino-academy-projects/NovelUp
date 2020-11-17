@@ -33,9 +33,8 @@ struct ContentView: View {
                     ZStack{
                         
                         
-                        botaoVisualizarHistoria(historia)
-                        
-                        NavigationLink(destination: VisualizacaoHistoria(hist: historia)){
+                        botaoVisualizarHistoria(titulo:historia.title!, temFoto: true)
+                        NavigationLink(destination: VisualizacaoHistoria(historia: historia)){
                             
                             
                         }

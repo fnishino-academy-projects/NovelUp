@@ -2,9 +2,13 @@
 <model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="17511" systemVersion="19H15" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
     <entity name="History" representedClassName="History" syncable="YES">
         <attribute name="creationDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="genre" optional="YES" attributeType="String"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="image" optional="YES" attributeType="Binary"/>
         <attribute name="lastViewedPage" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="progress" optional="YES" attributeType="String"/>
+        <attribute name="synopsis" optional="YES" attributeType="String"/>
+        <attribute name="tags" optional="YES" attributeType="String"/>
         <attribute name="title" optional="YES" attributeType="String"/>
         <relationship name="pages" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Page" inverseName="fromHistory" inverseEntity="Page"/>
     </entity>
@@ -15,7 +19,7 @@
         <relationship name="fromHistory" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="History" inverseName="pages" inverseEntity="History"/>
     </entity>
     <elements>
-        <element name="History" positionX="0" positionY="45" width="128" height="133"/>
+        <element name="History" positionX="0" positionY="45" width="128" height="193"/>
         <element name="Page" positionX="-27" positionY="18" width="128" height="103"/>
     </elements>
 </model>
