@@ -15,7 +15,7 @@ struct EditarHistorias: View {
     @ObservedObject var viewModel : HistoriaViewModel = HistoriaViewModel()
     
     
-    let generos = ["Ação", "Romance", "Terror", "Suspense"]
+    let generos = ["Ação", "Aventura", "Comédia", "Drama", "Fantasia", "Ficção", "Ficção Científica", "Mistério", "Poesia", "Policial", "Romance", "Suspense", "Terror", "Tragédia"]
     
     @State private var generosIndex = 0
     @State private var adicionarImagem:Bool = false
@@ -45,7 +45,7 @@ struct EditarHistorias: View {
                                 .frame(width: 175, height: 175, alignment: .center)
                                 .padding(8)
                         } else {
-                            Image(systemName: "photo")
+                            Image(uiImage: UIImage(data: historia.image!)!)
                                 .resizable()
                                 .frame(width: 175, height: 175, alignment: .center)
                                 .padding(8)
@@ -55,7 +55,7 @@ struct EditarHistorias: View {
                         },
                         label: {
                             Image(systemName: "plus.circle")
-                            Text("Adicionar Imagem")
+                            Text("Alterar Imagem")
                         })
                     }
                 }
@@ -121,7 +121,6 @@ struct EditarHistorias: View {
                             .frame(width: 135.0, height: 35.0)
                             .foregroundColor(Color("Background"))
                         Button("Finalizar história"){
-                            //TODO: Adicionar o viewModel para poder salvar a história
                             viewModel.updateTitle(historia: historia, title: titulo)
                             viewModel.updateSinopse(historia: historia, sinopse: sinopse)
                             viewModel.updateGenre(historia: historia, genero: generos[generosIndex])
@@ -141,6 +140,7 @@ struct EditarHistorias: View {
     
     func loadImage() {
         guard let inputImage = inputImage else { return }
+        viewModel.updateImage(historia: historia, imagem: inputImage)
         image = Image(uiImage: inputImage)
     }
     

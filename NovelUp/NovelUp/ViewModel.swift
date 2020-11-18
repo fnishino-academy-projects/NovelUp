@@ -75,6 +75,10 @@ class HistoriaViewModel : ObservableObject {
         print(historiaModel.description)
     }
     
+    func updateImage(historia: History, imagem: UIImage) {
+        let imageData = imagem.pngData()
+        historia.image = imageData
+    }
 
     
     
