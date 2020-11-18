@@ -33,7 +33,7 @@ struct EditarHistorias: View {
         ZStack {
             
             VStack {
-                //Spacer()
+            
                 VStack(alignment: .center) {
                     
                     VStack {
@@ -76,18 +76,14 @@ struct EditarHistorias: View {
                         .multilineTextAlignment(.leading)
                         .padding(.bottom, 6)
                         .padding(.leading, 8)
-                        .textFieldStyle(RoundedBorderTextFieldStyle())
+                        .border(Color.gray)
                     
-                    Text("Gênero")
-                        .padding(.bottom, 8)
                     Picker(selection: $generosIndex, label: Text("Gênero")) {
                         ForEach(0 ..< generos.count) {
                             Text(self.generos[$0])
                         }
                     }
-                    .frame(width: 100, height: 100)
-                    .padding(.leading, 8)
-                    .padding(.bottom, 6)
+                    .pickerStyle(MenuPickerStyle())
                     
                     Text("Tags")
                         .padding(.bottom, 8)
@@ -134,7 +130,9 @@ struct EditarHistorias: View {
                 .sheet(isPresented: $adicionarImagem, onDismiss: loadImage) {
                     ImagePicker(image: self.$inputImage)
                 }
+                .border(Color.blue)
             }
+            .border(Color.red)
         }
     }
     
@@ -146,10 +144,13 @@ struct EditarHistorias: View {
     
 }
 
-/*
- struct EditarHistorias_Previews: PreviewProvider {
- static var previews: some View {
- EditarHistorias(historia: History,editando: true)
- }
- }
- */
+
+struct EditarHistorias_Previews: PreviewProvider {
+    static var previews: some View {
+        let historia : History
+        historia.title = "Teste"
+        
+        EditarHistorias(historia: historia,editando: true)
+    }
+}
+
