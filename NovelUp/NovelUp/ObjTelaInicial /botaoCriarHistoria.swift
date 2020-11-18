@@ -26,7 +26,7 @@ struct botaoCriarHistoria : View {
             Image(systemName: "plus")
                 .resizable()
                 .frame(width: 25, height: 25, alignment: .center)
-                .foregroundColor(.black)
+                .foregroundColor(Color("TextColor"))
                 .padding(20)
                 .border(Color.gray, width: 1)
                 
@@ -36,7 +36,7 @@ struct botaoCriarHistoria : View {
                 viewModel.addItem(context: viewContext)
             }
             .font(.system(size: 25, weight: .bold, design: .default))
-            .foregroundColor(.black)
+            .foregroundColor(Color("TextColor"))
             .padding(15)
         }
         .padding(15)
