@@ -28,7 +28,7 @@ class HistoriaViewModel : ObservableObject {
     }
     
     func addItem(context: NSManagedObjectContext) {
-        //let imageData : Data = UIImage.jpegData(UIImage(named: "Teste")!)
+        let imageData = UIImage.pngData(UIImage(named: "NPreto")!)
         let newHistory = History(context: context)
         newHistory.id = UUID()
         newHistory.creationDate = Date()
@@ -37,7 +37,7 @@ class HistoriaViewModel : ObservableObject {
         newHistory.synopsis = nil
         newHistory.genre = nil
         newHistory.tags = nil
-        //newHistory.image = imageData
+        newHistory.image = imageData()
         newHistory.lastViewedPage = 0
         for i in 0..<3 {
             let newPage = Page(context: context)

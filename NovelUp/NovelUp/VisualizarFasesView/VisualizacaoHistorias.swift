@@ -23,7 +23,7 @@ struct VisualizacaoHistoria : View {
                         .font(.title2)
                         .fontWeight(.regular)
                         .multilineTextAlignment(.center)
-                    Image("Teste")
+                    Image(uiImage: UIImage(data: historia.image!)!)
                         .resizable()
                         .frame(width: 100, height: 175, alignment: .center)
                         .padding(8)
