@@ -26,114 +26,110 @@ struct EditarHistorias: View {
     
     @State private var titulo : String = ""
     @State private var sinopse : String = ""
-    @State private var tags : [String] = [""]
+    @State private var tags : String = ""
     
     var body: some View {
         
-        ZStack {
+        VStack {
             
             VStack {
+                
+                if image != nil{
+                    image?
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 175, height: 175, alignment: .center)
+                        .padding(.bottom ,3)
+                } else {
+                    Image(uiImage: UIImage(data: historia.image!)!)
+                        .resizable()
+                        .frame(width: 175, height: 175, alignment: .center)
+                        .padding(.bottom ,3)
+                }
+                Button(action: {
+                    adicionarImagem.toggle()
+                },
+                label: {
+                    Image(systemName: "plus.circle")
+                    Text("Alterar Imagem")
+                })
+            }
             
-                VStack(alignment: .center) {
-                    
-                    VStack {
-                        
-                        if image != nil{
-                            image?
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 175, height: 175, alignment: .center)
-                                .padding(8)
-                        } else {
-                            Image(uiImage: UIImage(data: historia.image!)!)
-                                .resizable()
-                                .frame(width: 175, height: 175, alignment: .center)
-                                .padding(8)
-                        }
-                        Button(action: {
-                            adicionarImagem.toggle()
-                        },
-                        label: {
-                            Image(systemName: "plus.circle")
-                            Text("Alterar Imagem")
-                        })
+            VStack(alignment: .leading){
+                
+                Text("Título")
+                    .multilineTextAlignment(.center)
+                    .padding(.bottom,5)
+                
+                TextField(historia.title!, text: $titulo)
+                    .frame(width: 400, height: 30)
+                    .padding(.leading, 8)
+                    .border(Color.gray)
+                Text("Sinopse")
+                TextEditor(text: $sinopse)
+                    .frame(height: 60.0)
+                    .multilineTextAlignment(.leading)
+                    .padding(.bottom, 5)
+                    .padding(.leading, 8)
+                    .border(Color.gray)
+                
+                Text("Gênero:")
+                
+                Picker(selection: $generosIndex, label: Text("Gênero")) {
+                    ForEach(0 ..< generos.count) {
+                        Text(self.generos[$0])
                     }
                 }
+                .frame(width: 400, height: /*@START_MENU_TOKEN@*/100/*@END_MENU_TOKEN@*/, alignment: /*@START_MENU_TOKEN@*/.center/*@END_MENU_TOKEN@*/)
                 
-                VStack(alignment: .leading){
-                    
-                    Text("Título")
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom,5)
-                    
-                    TextField(historia.title!, text: $titulo)
-                        .padding(.leading, 8)
-                        .textFieldStyle(RoundedBorderTextFieldStyle())
-                    
-                    Text("Sinopse")
-                    TextEditor(text: $sinopse)
-                        .frame(height: 60.0)
-                        .multilineTextAlignment(.leading)
-                        .padding(.bottom, 6)
-                        .padding(.leading, 8)
-                        .border(Color.gray)
-                    
-                    Picker(selection: $generosIndex, label: Text("Gênero")) {
-                        ForEach(0 ..< generos.count) {
-                            Text(self.generos[$0])
-                        }
-                    }
-                    .pickerStyle(MenuPickerStyle())
-                    
-                    Text("Tags")
-                        .padding(.bottom, 8)
-                    TextField("Tags", text: $tags[tags.endIndex - 1])
-                        .padding(.leading, 8)
-                        .multilineTextAlignment(.leading)
-                        .padding(.bottom, 6)
-                    
-                }.padding(20)
                 
-                HStack{
-                    if !editando{
-                        ZStack{
-                            RoundedRectangle(cornerRadius: 5.0)
-                                .frame(width: 75.0, height: 35.0)
-                                .foregroundColor(Color("Background"))
-                            Button("Anterior"){
-                                //Voltar para a fase anterior, seja lá como.
-                            }
-                            .foregroundColor(.white)
-                        }
-                        .padding(.leading, 25.0)
-                        
-                        Spacer()
-                    }
-                    
-                    
-                    
+                Text("Tags")
+                    .padding(.bottom, 5)
+                TextField("Tag1, Tag2, Tag3, ...", text: $tags)
+                    .padding(.leading, 8)
+                    .multilineTextAlignment(.leading)
+                    .padding(.bottom, 5)
+                
+            }
+                .padding(20)
+            
+            HStack{
+                if !editando {
                     ZStack{
                         RoundedRectangle(cornerRadius: 5.0)
-                            .frame(width: 135.0, height: 35.0)
+                            .frame(width: 75.0, height: 35.0)
                             .foregroundColor(Color("Background"))
-                        Button("Finalizar história"){
-                            viewModel.updateTitle(historia: historia, title: titulo)
-                            viewModel.updateSinopse(historia: historia, sinopse: sinopse)
-                            viewModel.updateGenre(historia: historia, genero: generos[generosIndex])
-                            viewModel.saveContext(context: viewContext)
+                        Button("Anterior"){
+                            //Voltar para a fase anterior, seja lá como.
                         }
                         .foregroundColor(.white)
                     }
-                    .padding(.trailing, 25.0)
+                    .padding(.leading, 25.0)
+                    
+                    Spacer()
+                } else{
+                    Button("Salvar Alterações"){
+                        viewModel.updateTitle(historia: historia, title: titulo)
+                        viewModel.updateSinopse(historia: historia, sinopse: sinopse)
+                        viewModel.updateGenre(historia: historia, genero: generos[generosIndex])
+                        viewModel.updateTags(historia: historia, tags: tags)
+                        viewModel.saveContext(context: viewContext)
+                    }
+                    .frame(width: 200, height: 40)
+                    .buttonStyle(PlainButtonStyle())
+                    .foregroundColor(.white)
+                    .background(Color.black)
+                    .cornerRadius(5)
                 }
-                
-                .sheet(isPresented: $adicionarImagem, onDismiss: loadImage) {
-                    ImagePicker(image: self.$inputImage)
-                }
-                .border(Color.blue)
             }
-            .border(Color.red)
+            
+            .sheet(isPresented: $adicionarImagem, onDismiss: loadImage) {
+                ImagePicker(image: self.$inputImage)
+            }
+            Spacer()
         }
+        .border(Color.red)
+        .navigationTitle("Editar História")
     }
     
     func loadImage() {
@@ -144,13 +140,14 @@ struct EditarHistorias: View {
     
 }
 
-
+/*
 struct EditarHistorias_Previews: PreviewProvider {
     static var previews: some View {
-        let historia : History
+        let historia : History()
         historia.title = "Teste"
+        historia.synopsis = "Teste Teste"
         
         EditarHistorias(historia: historia,editando: true)
     }
 }
-
+*/

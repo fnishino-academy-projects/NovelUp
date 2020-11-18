@@ -79,29 +79,6 @@ class HistoriaViewModel : ObservableObject {
         let imageData = imagem.pngData()
         historia.image = imageData
     }
-
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
     
     func updateTitle(historia: History, title: String) {
         if title == ""{
@@ -119,15 +96,16 @@ class HistoriaViewModel : ObservableObject {
         }
     }
     
+    func updateTags(historia: History, tags: String) {
+        if tags == ""{
+            return
+        } else {
+            historia.tags = tags
+        }
+    }
+    
     func updateGenre(historia: History, genero: String) {
         historia.genre = genero
     }
-    
-    
-    
-    
-    
-    
-    
-    
+
 }
