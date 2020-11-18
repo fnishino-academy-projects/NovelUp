@@ -9,86 +9,75 @@ import SwiftUI
 
 struct HistoriaView : View {
     @Environment(\.managedObjectContext) private var viewContext
-    
-    //    @FetchRequest(
-    //        sortDescriptors: [NSSortDescriptor(keyPath: \Page.id, ascending: true)],
-    //        predicate: NSPredicate(format: "fromHistory = %@", parentHistoryId),
-    //        animation: .default
-    //    )
-    
-    
-    @State private var a = "a"
+    @ObservedObject var viewModel : HistoriaViewModel
     
     var predicate: UUID
-    var fetchRequest: FetchRequest<Page>
-    
-    var paginas: [Page] {
-        return fetchRequest.wrappedValue.compactMap({$0})
-    }
+//    var paginas: [Page]
     
     private var currentPage : Int {
-        Int(paginas.first!.fromHistory!.lastViewedPage)
-    }
-    
-    private var paginaAtual : Page {
-        viewModel.getPage(paginas: paginas, paginaAtual: currentPage)
+        Int(viewModel.paginas.first!.fromHistory!.lastViewedPage)
     }
     
     init(predicate: UUID, viewModel: HistoriaViewModel) {
         self.predicate = predicate
-        self.fetchRequest = FetchRequest<Page>(
-            sortDescriptors: [NSSortDescriptor(keyPath: \Page.id, ascending: true)],
-            predicate: NSPredicate(format: "fromHistory.id == %@", predicate as CVarArg),
-            //predicate: NSPredicate(format: "%K == %@", #keyPath(fromHistory.id), predicate as CVarArg),
-            animation: .default
-        )
+        
         self.viewModel = viewModel
+        
+//        self.paginas = viewModel.fetchPages(fromHistoryWithId: predicate)
+//        self.viewModel.loadPages()
+        self.viewModel.fetchPages(fromHistoryWithId: predicate)
+        self.viewModel.getPage(paginas: viewModel.paginas, paginaAtual: currentPage)
     }
-    
-    @ObservedObject var viewModel : HistoriaViewModel
-    
-    //    paginas[0].fromHistory!.lastViewedPage
     
     //    private var fases: [Fase_] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
     var body: some View {
-        ScrollView {
-            VStack {
-                ForEach(0..<sizes[Int(currentPage-1)], id: \.self) { index in
-                    CellView(pagina: paginaAtual, index: index, viewModel: viewModel)
+        VStack {
+            ScrollView {
+                VStack {
+                    ForEach(viewModel.paginaAtual.cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell], id: \.self) { cell in
+//                        CellView(pagina: viewModel.paginaAtual, index: index, viewModel: viewModel)
+                        CellView(pagina: viewModel.paginaAtual, cell: cell, viewModel: viewModel)
+                    }
                 }
-                HStack {
-                    Button(action: {print("ant")}, label: {
-                        Text("Ant")
-                    })
-                    Spacer()
-                    Button(action: {print("prox")}, label: {
-                        Text("Prox")
-                    })
+//                .padding(20)
+            }
+            HStack {
+                Button("Anterior") {
+                    DispatchQueue.global(qos: .userInteractive).async {
+                        viewModel.changePage(next: false)
+                    }
+                }
+                Spacer()
+                Button("Próxima") {
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        viewModel.changePage(next: true)
+                    }
                 }
             }
-            .padding(20)
         }
-        .navigationTitle("\(paginas[0].fromHistory!.title!), Fase \(currentPage + 1) ")
+        .padding(20)
+        .navigationTitle("\(viewModel.paginas[0].fromHistory!.title!), Fase \(viewModel.paginaAtual.id) ")
         .onDisappear {
             viewModel.saveContext(context: viewContext)
         }
     }
-    
 }
 
 struct CellView: View {
     private var pagina : Page
-    private var index : Int
+//    private var index : Int
     private var viewModel : HistoriaViewModel
     
     @State private var cell : TextCell
     
-    init(pagina: Page, index: Int, viewModel: HistoriaViewModel) {
+    // https://stackoverflow.com/questions/56691630/swiftui-state-var-initialization-issue
+    init(pagina: Page, cell: TextCell, viewModel: HistoriaViewModel) {
         self.pagina = pagina
-        self.index = index
+//        self.index = index
         self.viewModel = viewModel
-        _cell = State(initialValue: viewModel.getCell(inPage: pagina, cell: index))
+//        _cell = State(initialValue: viewModel.getCell(inPage: pagina, cell: index))
+        _cell = State(initialValue: cell)
     }
     
     //    @ViewBuilder
@@ -97,7 +86,7 @@ struct CellView: View {
             HStack {
                 Text(cell.label!)
                 Spacer()
-                Button(action: { print("Dica \(index)" )}) {
+                Button(action: { print("Dica \(cell.id)" )}) {
                     Image(systemName: "questionmark.circle")
                 }
             }
@@ -116,7 +105,7 @@ struct CellView: View {
     
     // MARK: - Drawing Constants
 }
-
+// https://stackoverflow.com/questions/57021722/swiftui-optional-textfield
 func ??<T>(lhs: Binding<Optional<T>>, rhs: T) -> Binding<T> {
     Binding(
         get: { lhs.wrappedValue ?? rhs },

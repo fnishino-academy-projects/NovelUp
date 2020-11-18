@@ -11,9 +11,13 @@ import CoreData
 class HistoriaViewModel : ObservableObject {
     
     @Environment(\.managedObjectContext) private var viewContext //Talvez isso saia daqui quando MVVM estiver integrado\
-
+    
     @Published private(set) var historiaModel : [History] = HistoriaViewModel.fetch()
-
+    
+    private(set) var paginas : [Page] = [Page]()
+    
+    private(set) var paginaAtual : Page = Page()
+    
     private static func fetch () -> [History]{
         let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: History.entity().name!)
         fetchRequest.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
@@ -36,11 +40,10 @@ class HistoriaViewModel : ObservableObject {
         newHistory.title = "História \(historiaModel.count)"
         newHistory.historyProgress = .phaseOne
         newHistory.lastViewedPage = 1
-        for i in 1...9 {
+        for i in 1...3 {
             let newPage = Page(context: context)
             newPage.id = Int16(i)
-            newPage.size = Int16(sizes[(i-1)/sizes.count])
-            print(newPage.size)
+            newPage.size = Int16(sizes[i-1])
             for j in 1...newPage.size {
                 let newCell = TextCell(context: context)
                 newCell.content = "TextBox \(j)"
@@ -57,13 +60,11 @@ class HistoriaViewModel : ObservableObject {
         }
         saveContext(context: context)
         historiaModel.append(newHistory)
-        print(historiaModel.description)
     }
     
     func getDictValue(fase: Int16, cell: Int16, info: Fases.Info) -> String {
-        let infoFases = Fases()
-        let key = String((fase + 2)/3) + String(cell)
-        return infoFases.descricaoDica[key]![info.rawValue]
+        let key = String(fase) + String(cell)
+        return Fases.descricaoDica[key]![info.rawValue]
     }
     
     func getCell(inPage page: Page, cell index: Int) -> TextCell {
@@ -71,12 +72,66 @@ class HistoriaViewModel : ObservableObject {
         return celula
     }
     
-    func getPage(paginas: [Page], paginaAtual: Int) -> Page {
-        return paginas.first(where: {page in page.id == paginaAtual})!
+    func loadPages() {
+        
     }
     
-    func changePage(next: Bool) -> Page {
-        return Page()
+    func getPage(paginas: [Page], paginaAtual: Int) {
+        self.paginaAtual = paginas.first(where: {page in page.id == paginaAtual})!
+    }
+    
+    func changePage(next: Bool) {
+        print("id antes da execução: \(paginaAtual.id)")
+        if next && paginaAtual.id <= 2 {
+            DispatchQueue.main.sync { [self] in
+                objectWillChange.send()
+                paginaAtual.fromHistory?.lastViewedPage = paginaAtual.id + 1
+                paginaAtual = paginas[Int(paginaAtual.id)]
+                
+                print("id na main thread: \(paginaAtual.id)")
+            }
+            
+            print("proxima pagina", paginaAtual.id)
+            return
+        }
+        if !next && paginaAtual.id >= 2 {
+            DispatchQueue.main.sync { [self] in
+                objectWillChange.send()
+                paginaAtual.fromHistory?.lastViewedPage = paginaAtual.id - 1
+                paginaAtual = paginas[Int(paginaAtual.id) - 2]
+                print("id na main thread: \(paginaAtual.id)")
+            }
+            print("pagina anterior", paginaAtual.id)
+            
+            return
+        }
+        print("sem mudança", paginaAtual.id)
+    }
+    
+    func fetchPages(fromHistoryWithId predicate: UUID) {
+        
+        let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Page")
+        fetchRequest.sortDescriptors = [NSSortDescriptor(keyPath: \Page.id, ascending: true)]
+        fetchRequest.predicate = NSPredicate(format: "fromHistory.id == %@", predicate as CVarArg)
+        do {
+            let coreDataItems = try PersistenceController.shared.container.viewContext.fetch(fetchRequest) as? [Page]
+            if let coreDataItems = coreDataItems {
+                if coreDataItems.count != 0 { self.paginas = coreDataItems }
+            }
+        }
+        catch {
+            print("Error: Couldn't load [Item] from Core Data Store")
+        }
+//        return [Page]()
+        
+        //        let fetchRequest = FetchRequest<Page>(
+        //            sortDescriptors: [NSSortDescriptor(keyPath: \Page.id, ascending: true)],
+        //            predicate: NSPredicate(format: "fromHistory.id == %@", predicate as CVarArg),
+        //            //predicate: NSPredicate(format: "%K == %@", #keyPath(fromHistory.id), predicate as CVarArg),
+        //            animation: .default
+        //        )
+        
+        //        return fetchRequest.wrappedValue.compactMap({$0})
     }
     
     func saveContext(context: NSManagedObjectContext){
@@ -95,7 +150,6 @@ class HistoriaViewModel : ObservableObject {
         context.delete(historia)
         historiaModel.remove(at: index)
         saveContext(context: context)
-        print(historiaModel.description)
     }
     
     

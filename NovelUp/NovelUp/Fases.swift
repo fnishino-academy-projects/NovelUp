@@ -13,7 +13,7 @@ struct Fases {
         case dica
     }
     
-    let explicacaoFase = [
+    static let explicacaoFase = [
     """
         Esta fase é baseada  no método Story Spine, muito utilizado pela Pixar. Ele foi desenvolvido por Kenn Adams e permite que você crie uma história completa com algumas poucas frases. É um ótimo primeiro passo para que você consiga criar e visualizar pontos chave da sua narrativa. Vamos tentar?
     """,
@@ -59,7 +59,7 @@ struct Fases {
 //        "O final da jornada" : "O que foi conquistado ao final? Como seu personagem está agora?",
 //        "As consequências" : "Aproveite para fechar todos os pontos da história que você deixou em aberto. Mostre como essa jornada afetou o mundo em volta do personagem."
 //        ]
-    let descricaoDica = [
+    static let descricaoDica = [
         //Fase 1
         "11" : [ "Era uma vez…" , "Introduza seu personagem e cenário. Explique sobre quem e onde a história se passa." ],
         "12" : [ "E todo dia…" , "Conte como é a rotina do seu personagem" ],
