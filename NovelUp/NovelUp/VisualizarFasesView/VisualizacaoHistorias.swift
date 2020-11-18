@@ -6,9 +6,11 @@
 //
 
 import SwiftUI
+import CoreData
 
 struct VisualizacaoHistoria : View {
     
+
     @ObservedObject var historia : History
     
     var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
@@ -19,7 +21,9 @@ struct VisualizacaoHistoria : View {
             VStack{
                 Spacer()
                 VStack(alignment: .center){
+
                     Text(historia.title!)
+
                         .font(.title2)
                         .fontWeight(.regular)
                         .multilineTextAlignment(.center)
@@ -69,8 +73,12 @@ struct VisualizacaoHistoria : View {
             .navigationBarItems(trailing:
                                     HStack{
                                         Button(action: {
-                                            // MARK: TODO
-                                            //NovelUp.compartilharHistoria()
+                                            //TODO: Colocar a fase três da *história* aqui
+                                            var compartilhaHistoria:[Any] = []
+                                            compartilhaHistoria.removeAll()
+                                            compartilhaHistoria.append(historia.title ?? "Sem título :(")
+                                            compartilhaHistoria.append(UIImage(named: "Teste")!)
+                                            NovelUp.compartilharHistoria(compartilhaHistoria)
                                             
                                         }, label: {
                                             Image(systemName: "square.and.arrow.up")
@@ -89,13 +97,6 @@ struct VisualizacaoHistoria : View {
                                     })
             
         }
-    }
-    func getDocumentsDirectory() -> URL {
-        // find all possible documents directories for this user
-        let paths = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)
-        
-        // just send back the first one, which ought to be the only one
-        return paths[0]
     }
 }
 

@@ -16,9 +16,10 @@ struct ContentView: View {
         animation: .default)
     private var historias: FetchedResults<History>
 
-    @ObservedObject var searchBar: SearchBar = SearchBar()
+    
     
     @ObservedObject var viewModel : HistoriaViewModel = HistoriaViewModel()
+    @ObservedObject var searchBar: SearchBar = SearchBar()
     
     var body: some View {
         NavigationView{
@@ -32,7 +33,7 @@ struct ContentView: View {
                     ZStack{
                         
                         
-                        botaoVisualizarHistoria(titulo:historia.title!, temFoto: true)
+                        botaoVisualizarHistoria(historia)
                         NavigationLink(destination: VisualizacaoHistoria(historia: historia)){
                             
                             
@@ -44,9 +45,10 @@ struct ContentView: View {
                         viewModel.deleteItems(context: viewContext, index: index)
                     }
                 }
-                .navigationTitle("Histórias")
-                .add(self.searchBar)
+                
             }
+            .navigationTitle("Histórias")
+            .add(self.searchBar)
         }
     }
 }

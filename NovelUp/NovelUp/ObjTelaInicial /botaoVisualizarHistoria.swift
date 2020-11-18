@@ -7,15 +7,27 @@
 
 import SwiftUI
 
+//MARK:#Passar um History para fazer um init com os dados da história#
+
+
 struct botaoVisualizarHistoria: View {
     let image:UIImage = UIImage(named: "Teste")!
     let titulo:String
     let temFoto:Bool
-    let numeroPalavras:Int = 33
+    let numeroPalavras = "??" //Adicionar um atributo a History informado a quantidade de palavras, sendo inicializado como um opcional
     let progresso = ["Fase1":7.0, "Fase2":9.0, "Fase3": 4.0]
-    let dataCriacao: Date = Date()
+    let dataCriacao: Date
     let progress:String = "Blá"
     let id: UUID = UUID()
+    
+    init(_ hist: History) {
+        titulo = hist.title!
+        dataCriacao = hist.creationDate!
+        //progresso = hist.historyProgress  Verificar pq Progress é do tipo String
+        temFoto = true //Adicionar um atributo a History informando se tem ou não foto. default: false.
+    }
+    
+    
     var body: some View {
         HStack{
             Group{
@@ -29,7 +41,7 @@ struct botaoVisualizarHistoria: View {
                         .padding(.vertical,20)
                         .border(Color.gray, width: 1)
                 }else{
-                    Text("1")
+                    Text("1") //Formatar a String do título para informar o número correto.
                         .font(.title)
                         .fontWeight(.bold)
                         .frame(width: 45, height: 50, alignment: .center)
@@ -78,8 +90,10 @@ struct botaoVisualizarHistoria: View {
     }
 }
 
+/*
 struct botaoVisualizarHistoria_Previews: PreviewProvider {
     static var previews: some View {
         botaoVisualizarHistoria(titulo: "Minha história", temFoto: true)
     }
 }
+*/
