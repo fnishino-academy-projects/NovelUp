@@ -11,7 +11,7 @@ struct HistoriaView : View {
     @Environment(\.managedObjectContext) private var viewContext
     @ObservedObject var viewModel : HistoriaViewModel
 
-    private var historia : History
+    var historia : History
     
     //    private var fases: [Fase_] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
