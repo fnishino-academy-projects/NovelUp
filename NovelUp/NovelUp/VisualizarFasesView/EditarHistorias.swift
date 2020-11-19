@@ -9,7 +9,9 @@ import SwiftUI
 
 struct EditarHistorias: View {
     
+    @Environment(\.presentationMode) var presentationMode
     @Environment(\.managedObjectContext) private var viewContext
+    
     
     @ObservedObject var historia : History
     @ObservedObject var viewModel : HistoriaViewModel = HistoriaViewModel()
@@ -114,6 +116,7 @@ struct EditarHistorias: View {
                         viewModel.updateGenre(historia: historia, genero: generos[generosIndex])
                         viewModel.updateTags(historia: historia, tags: tags)
                         viewModel.saveContext(context: viewContext)
+                        self.presentationMode.wrappedValue.dismiss()
                     }
                     .frame(width: 200, height: 40)
                     .buttonStyle(PlainButtonStyle())
