@@ -40,7 +40,7 @@ struct botaoVisualizarHistoria: View {
                         .foregroundColor(.black)
                         .padding(.horizontal,10)
                         .padding(.vertical,20)
-                        .border(Color.gray, width: 1)
+                        .border(Color("BorderPhoto"), width: 1)
                 }else{
                     Text("1") //Formatar a String do título para informar o número correto.
                         .font(.title)
@@ -49,27 +49,27 @@ struct botaoVisualizarHistoria: View {
                         .foregroundColor(.black)
                         .padding(.horizontal,10)
                         .padding(.vertical,20)
-                        .border(Color.gray, width: 1)
+                        .border(Color("BorderPhoto"), width: 1)
                 }
                 
                 
             }
-            .background(Color(red: 0.765, green: 0.812, blue: 0.851))
+            .background(Color("BackgroundPhoto"))
             .padding(.leading, 5)
             VStack(alignment: .leading){
                 Text(titulo)
                     .font(.system(size: 20, weight: .bold, design: .default))
-                    .foregroundColor(.black)
+                    .foregroundColor(Color("TextColor"))
                     .padding(.bottom, 0.05)
                     .padding(.leading, 15)
                 Text("Nº Palavras: "+String(numeroPalavras))
                     .font(.system(size: 12, design: .default))
-                    .foregroundColor(.black)
+                    .foregroundColor(Color("TextColor"))
                     .padding(.bottom, 0.05)
                     .padding(.leading, 15)
                 Text("Data de criação \(dataCriacao.formatoData())")
                     .font(.system(size: 12, design: .default))
-                    .foregroundColor(.black)
+                    .foregroundColor(Color("TextColor"))
                     .padding(.bottom, 4)
                     .padding(.leading, 15)
                 HStack{
@@ -86,8 +86,8 @@ struct botaoVisualizarHistoria: View {
         }
         .padding(5)
         .frame(width: 345)
-        .background(Color(red: 0.875, green: 0.902, blue: 0.929))
-        .border(Color.gray, width: 1)
+        .background(Color("BackgroundView"))
+        .border(Color("BorderButton"), width: 1)
     }
 }
 
