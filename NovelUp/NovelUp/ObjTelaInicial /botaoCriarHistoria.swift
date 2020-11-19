@@ -28,7 +28,8 @@ struct botaoCriarHistoria : View {
                 .frame(width: 25, height: 25, alignment: .center)
                 .foregroundColor(Color("TextColor"))
                 .padding(20)
-                .border(Color.gray, width: 1)
+                .background(Color("BackgroundPhoto"))
+                .border(Color("BorderPhoto"), width: 1)
                 
             
             Button("Criar nova história"){
@@ -40,6 +41,7 @@ struct botaoCriarHistoria : View {
             .padding(15)
         }
         .padding(15)
-        .border(Color.gray, width: 1)
+        .background(Color("BackgroundView"))
+        .border(Color("BorderButton"), width: 1)
     }
 }
