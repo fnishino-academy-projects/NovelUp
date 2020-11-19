@@ -10,24 +10,8 @@ import SwiftUI
 struct HistoriaView : View {
     @Environment(\.managedObjectContext) private var viewContext
     @ObservedObject var viewModel : HistoriaViewModel
-    
-    var predicate: UUID
-//    var paginas: [Page]
-    
-    private var currentPage : Int {
-        Int(viewModel.paginas.first!.fromHistory!.lastViewedPage)
-    }
-    
-    init(predicate: UUID, viewModel: HistoriaViewModel) {
-        self.predicate = predicate
-        
-        self.viewModel = viewModel
-        
-//        self.paginas = viewModel.fetchPages(fromHistoryWithId: predicate)
-//        self.viewModel.loadPages()
-        self.viewModel.fetchPages(fromHistoryWithId: predicate)
-        self.viewModel.getPage(paginas: viewModel.paginas, paginaAtual: currentPage)
-    }
+
+    private var historia : History
     
     //    private var fases: [Fase_] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
@@ -35,29 +19,27 @@ struct HistoriaView : View {
         VStack {
             ScrollView {
                 VStack {
-                    ForEach(viewModel.paginaAtual.cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell], id: \.self) { cell in
-//                        CellView(pagina: viewModel.paginaAtual, index: index, viewModel: viewModel)
-                        CellView(pagina: viewModel.paginaAtual, cell: cell, viewModel: viewModel)
+                    ForEach((historia.pages?.filter({($0 as! Page).id == historia.lastViewedPage}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell], id: \.self) { cell in
+                        CellView(cell: cell)
                     }
                 }
-//                .padding(20)
             }
             HStack {
                 Button("Anterior") {
                     DispatchQueue.global(qos: .userInteractive).async {
-                        viewModel.changePage(next: false)
+                        historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: false))
                     }
                 }
                 Spacer()
                 Button("Próxima") {
                     DispatchQueue.global(qos: .userInitiated).async {
-                        viewModel.changePage(next: true)
+                        historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: true))
                     }
                 }
             }
         }
         .padding(20)
-        .navigationTitle("\(viewModel.paginas[0].fromHistory!.title!), Fase \(viewModel.paginaAtual.id) ")
+        .navigationTitle("\(historia.title!), Fase \(historia.lastViewedPage) ")
         .onDisappear {
             viewModel.saveContext(context: viewContext)
         }
@@ -65,22 +47,13 @@ struct HistoriaView : View {
 }
 
 struct CellView: View {
-    private var pagina : Page
-//    private var index : Int
-    private var viewModel : HistoriaViewModel
-    
     @State private var cell : TextCell
     
     // https://stackoverflow.com/questions/56691630/swiftui-state-var-initialization-issue
-    init(pagina: Page, cell: TextCell, viewModel: HistoriaViewModel) {
-        self.pagina = pagina
-//        self.index = index
-        self.viewModel = viewModel
-//        _cell = State(initialValue: viewModel.getCell(inPage: pagina, cell: index))
+    init(cell: TextCell) {
         _cell = State(initialValue: cell)
     }
     
-    //    @ViewBuilder
     var body : some View {
         VStack {
             HStack {

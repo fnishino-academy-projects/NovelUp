@@ -16,6 +16,7 @@ struct botaoVisualizarHistoria: View {
     let dataCriacao: Date = Date()
     let progress:String = "Blá"
     let id: UUID = UUID()
+    
     var body: some View {
         HStack{
             Group{

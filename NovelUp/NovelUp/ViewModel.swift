@@ -14,9 +14,9 @@ class HistoriaViewModel : ObservableObject {
     
     @Published private(set) var historiaModel : [History] = HistoriaViewModel.fetch()
     
-    private(set) var paginas : [Page] = [Page]()
+//    private(set) var paginas : [Page] = [Page]()
     
-    private(set) var paginaAtual : Page = Page()
+//    private(set) var paginaAtual : Page = Page()
     
     private static func fetch () -> [History]{
         let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: History.entity().name!)
@@ -67,71 +67,77 @@ class HistoriaViewModel : ObservableObject {
         return Fases.descricaoDica[key]![info.rawValue]
     }
     
+    func verifyHistory(id: UUID) {
+        print("historia \(id)")
+    }
+    
     func getCell(inPage page: Page, cell index: Int) -> TextCell {
         let celula = page.cells!.first(where: { cell in (cell as! TextCell).id == index + 1 }) as! TextCell
         return celula
     }
     
     func loadPages() {
+    }
+    
+//    func getPage(paginaAtual: Int) {
+//        self.paginaAtual = self.paginas.first(where: {page in page.id == paginaAtual})!
+//    }
+    
+    func changePage(paginaAtual: Int16, next: Bool) -> Int {
+        var novaPagina : Int = 0
         
-    }
-    
-    func getPage(paginas: [Page], paginaAtual: Int) {
-        self.paginaAtual = paginas.first(where: {page in page.id == paginaAtual})!
-    }
-    
-    func changePage(next: Bool) {
-        print("id antes da execução: \(paginaAtual.id)")
-        if next && paginaAtual.id <= 2 {
+        print("id antes da execução: \(paginaAtual)")
+        if next && paginaAtual <= 2 {
             DispatchQueue.main.sync { [self] in
                 objectWillChange.send()
-                paginaAtual.fromHistory?.lastViewedPage = paginaAtual.id + 1
-                paginaAtual = paginas[Int(paginaAtual.id)]
-                
-                print("id na main thread: \(paginaAtual.id)")
+                novaPagina = Int(paginaAtual + 1)
             }
             
-            print("proxima pagina", paginaAtual.id)
-            return
+            print("proxima pagina", novaPagina)
+            return novaPagina
         }
-        if !next && paginaAtual.id >= 2 {
+        if !next && paginaAtual >= 2 {
             DispatchQueue.main.sync { [self] in
                 objectWillChange.send()
-                paginaAtual.fromHistory?.lastViewedPage = paginaAtual.id - 1
-                paginaAtual = paginas[Int(paginaAtual.id) - 2]
-                print("id na main thread: \(paginaAtual.id)")
+                novaPagina = Int(paginaAtual - 1)
+                print("id na main thread: \(paginaAtual)")
             }
-            print("pagina anterior", paginaAtual.id)
+            print("pagina anterior", paginaAtual)
             
-            return
+            return novaPagina
         }
-        print("sem mudança", paginaAtual.id)
+        print("sem mudança", paginaAtual)
+        return Int(paginaAtual)
     }
     
-    func fetchPages(fromHistoryWithId predicate: UUID) {
-        
+    func fetchPages(fromHistoryWithId predicate: UUID) -> [Page] {
         let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Page")
         fetchRequest.sortDescriptors = [NSSortDescriptor(keyPath: \Page.id, ascending: true)]
-        fetchRequest.predicate = NSPredicate(format: "fromHistory.id == %@", predicate as CVarArg)
+//        fetchRequest.predicate = NSPredicate(format: "fromHistory.id == %@", predicate as CVarArg)
+//        print("fetching with predicate: \(predicate)")
+        fetchRequest.predicate = NSPredicate(format: "%K.id == %@", #keyPath(Page.fromHistory), predicate as CVarArg)
         do {
             let coreDataItems = try PersistenceController.shared.container.viewContext.fetch(fetchRequest) as? [Page]
             if let coreDataItems = coreDataItems {
-                if coreDataItems.count != 0 { self.paginas = coreDataItems }
+                if coreDataItems.count != 0 { return coreDataItems }
             }
         }
         catch {
             print("Error: Couldn't load [Item] from Core Data Store")
         }
+        
+//        paginas.forEach({pagina in print("fetched pages history id: \(pagina.fromHistory?.id), predicate id: \(predicate)")})
 //        return [Page]()
-        
-        //        let fetchRequest = FetchRequest<Page>(
-        //            sortDescriptors: [NSSortDescriptor(keyPath: \Page.id, ascending: true)],
-        //            predicate: NSPredicate(format: "fromHistory.id == %@", predicate as CVarArg),
-        //            //predicate: NSPredicate(format: "%K == %@", #keyPath(fromHistory.id), predicate as CVarArg),
-        //            animation: .default
-        //        )
-        
-        //        return fetchRequest.wrappedValue.compactMap({$0})
+//
+//                let fetchRequest = FetchRequest<Page>(
+//                    sortDescriptors: [NSSortDescriptor(keyPath: \Page.id, ascending: true)],
+//                    predicate: NSPredicate(format: "fromHistory.id == %@", predicate as CVarArg),
+//                    //predicate: NSPredicate(format: "%K == %@", #keyPath(fromHistory.id), predicate as CVarArg),
+//                    animation: .default
+//                )
+//
+//                return fetchRequest.wrappedValue.compactMap({$0})
+        return [Page]()
     }
     
     func saveContext(context: NSManagedObjectContext){
