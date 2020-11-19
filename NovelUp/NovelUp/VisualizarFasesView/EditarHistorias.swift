@@ -14,7 +14,6 @@ struct EditarHistorias: View {
     @ObservedObject var historia : History
     @ObservedObject var viewModel : HistoriaViewModel = HistoriaViewModel()
     
-    
     let generos = ["Ação", "Aventura", "Comédia", "Drama", "Fantasia", "Ficção", "Ficção Científica", "Mistério", "Poesia", "Policial", "Romance", "Suspense", "Terror", "Tragédia"]
     
     @State private var generosIndex = 0
@@ -75,13 +74,13 @@ struct EditarHistorias: View {
                 
                 Text("Gênero:")
                 
-                Picker(selection: $generosIndex, label: Text("Gênero")) {
+                Picker(selection: $generosIndex, label: Text("Selecionar gênero")) {
                     ForEach(0 ..< generos.count) {
                         Text(self.generos[$0])
                     }
                 }
-                .frame(width: 400, height: /*@START_MENU_TOKEN@*/100/*@END_MENU_TOKEN@*/, alignment: /*@START_MENU_TOKEN@*/.center/*@END_MENU_TOKEN@*/)
-                
+                .frame(width: 400, height: 50, alignment: /*@START_MENU_TOKEN@*/.center/*@END_MENU_TOKEN@*/)
+                .pickerStyle(MenuPickerStyle())
                 
                 Text("Tags")
                     .padding(.bottom, 5)
@@ -89,6 +88,7 @@ struct EditarHistorias: View {
                     .padding(.leading, 8)
                     .multilineTextAlignment(.leading)
                     .padding(.bottom, 5)
+                    .border(Color.gray)
                 
             }
                 .padding(20)
@@ -118,7 +118,7 @@ struct EditarHistorias: View {
                     .frame(width: 200, height: 40)
                     .buttonStyle(PlainButtonStyle())
                     .foregroundColor(.white)
-                    .background(Color.black)
+                    .background(Color("Background"))
                     .cornerRadius(5)
                 }
             }
@@ -128,7 +128,7 @@ struct EditarHistorias: View {
             }
             Spacer()
         }
-        .border(Color.red)
+
         .navigationTitle("Editar História")
     }
     
