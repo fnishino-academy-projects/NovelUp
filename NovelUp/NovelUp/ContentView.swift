@@ -27,10 +27,10 @@ struct ContentView: View {
                 ForEach(historias.filter {
                     searchBar.text.isEmpty || $0.title!.localizedStandardContains(searchBar.text)
                 }) { historia in
-                    //                        NavigationLink(destination: VisualizacaoHistoria()){
                     ZStack {
                         botaoVisualizarHistoria(titulo:historia.title!, temFoto: true)
-                        NavigationLink(destination: HistoriaView(viewModel: viewModel, historia: historia)){
+//                        NavigationLink(destination: HistoriaView(viewModel: viewModel, historia: historia)){
+                        NavigationLink(destination: VisualizacaoHistoria()){
                         }
                     }
                 }
