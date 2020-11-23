@@ -42,7 +42,7 @@ struct EditarHistorias: View {
                         .frame(width: 175, height: 175, alignment: .center)
                         .padding(.bottom ,3)
                 } else {
-                    Image(uiImage: UIImage(data: historia.image!)!)
+                    Image.init(data: historia.image, placeholder: "NVerde")
                         .resizable()
                         .frame(width: 175, height: 175, alignment: .center)
                         .padding(.bottom ,3)
@@ -62,7 +62,7 @@ struct EditarHistorias: View {
                     .multilineTextAlignment(.center)
                     .padding(.bottom,5)
                 
-                TextField(historia.title!, text: $titulo)
+                TextField(historia.title ?? "Escreva um título", text: $titulo)
                     .frame(width: 400, height: 30)
                     .padding(.leading, 8)
                     .border(Color.gray)
@@ -111,14 +111,10 @@ struct EditarHistorias: View {
                     Spacer()
                 } else{
                     Button("Salvar Alterações"){
-                        /*
-                        viewModel.updateTitle(historia: historia, title: titulo)
-                        viewModel.updateSinopse(historia: historia, sinopse: sinopse)
-                        viewModel.updateGenre(historia: historia, genero: generos[generosIndex])
-                        viewModel.updateTags(historia: historia, tags: tags)
-                        viewModel.saveContext(context: viewContext)
-                        */
-                        historia.title = titulo
+                        historia.updateTitle(title: titulo)
+                        historia.updateSinopse(sinopse: sinopse)
+                        historia.updateGenre(genero: generos[generosIndex])
+                        historia.updateTags(tags: tags)
                         try? viewContext.save()
                         self.presentationMode.wrappedValue.dismiss()
                     }
@@ -141,7 +137,7 @@ struct EditarHistorias: View {
     
     func loadImage() {
         guard let inputImage = inputImage else { return }
-        //viewModel.updateImage(historia: historia, imagem: inputImage)
+        historia.updateImage(imagem: inputImage)
         image = Image(uiImage: inputImage)
     }
     

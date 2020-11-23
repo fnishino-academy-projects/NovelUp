@@ -13,6 +13,7 @@
 		000092D6255C802400FA10E8 /* ViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000092D5255C802400FA10E8 /* ViewModel.swift */; };
 		009925C9254B60350054619E /* History+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009925C7254B60350054619E /* History+CoreDataClass.swift */; };
 		009925CA254B60350054619E /* History+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009925C8254B60350054619E /* History+CoreDataProperties.swift */; };
+		009E7BE4256C2B7F005DC586 /* Image.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009E7BE3256C2B7F005DC586 /* Image.swift */; };
 		1C17C84B25474EC00034B45D /* NovelUpApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C17C84A25474EC00034B45D /* NovelUpApp.swift */; };
 		1C17C84D25474EC00034B45D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C17C84C25474EC00034B45D /* ContentView.swift */; };
 		1C17C84F25474EC10034B45D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1C17C84E25474EC10034B45D /* Assets.xcassets */; };
@@ -39,6 +40,7 @@
 		000092D5255C802400FA10E8 /* ViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModel.swift; sourceTree = "<group>"; };
 		009925C7254B60350054619E /* History+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "History+CoreDataClass.swift"; sourceTree = "<group>"; };
 		009925C8254B60350054619E /* History+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "History+CoreDataProperties.swift"; sourceTree = "<group>"; };
+		009E7BE3256C2B7F005DC586 /* Image.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Image.swift; sourceTree = "<group>"; };
 		1C17C84725474EC00034B45D /* NovelUp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NovelUp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1C17C84A25474EC00034B45D /* NovelUpApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NovelUpApp.swift; sourceTree = "<group>"; };
 		1C17C84C25474EC00034B45D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -98,6 +100,7 @@
 				1C7F550225531D6800FAC0C7 /* BarraDePesquisa */,
 				E2F2C4C3254A0B5000FC32F5 /* Entities */,
 				1C17C84A25474EC00034B45D /* NovelUpApp.swift */,
+				009E7BE3256C2B7F005DC586 /* Image.swift */,
 				1C17C88D2548B4370034B45D /* HistoriaView.swift */,
 				1C7801C0254B4BC100426C51 /* PopUp.swift */,
 				1C17C84C25474EC00034B45D /* ContentView.swift */,
@@ -245,6 +248,7 @@
 				000092D3255C7FCF00FA10E8 /* HistoriaModel.swift in Sources */,
 				1C1C5F082551E062008523CB /* compartilharHistoria.swift in Sources */,
 				1C7801C1254B4BC100426C51 /* PopUp.swift in Sources */,
+				009E7BE4256C2B7F005DC586 /* Image.swift in Sources */,
 				1C17C84D25474EC00034B45D /* ContentView.swift in Sources */,
 				1C7F550425531DD400FAC0C7 /* SearchBar.swift in Sources */,
 				000092CE255C7CE400FA10E8 /* Fases.swift in Sources */,

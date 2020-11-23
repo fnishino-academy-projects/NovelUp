@@ -5,9 +5,41 @@
 //  Created by Rodrigo Carvalho on 11/11/20.
 //
 
-import Foundation
+import SwiftUI
 
 extension History {
     
-    //funções do modelo
+    func updateImage(imagem: UIImage) {
+        let imageData = imagem.pngData()
+        self.image = imageData
+    }
+    
+    func updateTitle(title: String) {
+        if title == ""{
+            return
+        } else {
+            self.title = title
+        }
+    }
+    
+    func updateSinopse(sinopse: String) {
+        if sinopse == ""{
+            return
+        } else {
+            self.synopsis = sinopse
+        }
+    }
+    
+    func updateTags(tags: String) {
+        if tags == ""{
+            return
+        } else {
+            self.tags = tags
+        }
+    }
+    
+    func updateGenre(genero: String) {
+        self.genre = genero
+    }
+
 }

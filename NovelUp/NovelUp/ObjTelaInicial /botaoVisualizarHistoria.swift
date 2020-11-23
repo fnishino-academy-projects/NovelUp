@@ -11,7 +11,7 @@ import SwiftUI
 
 
 struct botaoVisualizarHistoria: View {
-    var image:UIImage = UIImage(named: "Teste")!
+    var image:Image
     let titulo:String
     let temFoto:Bool
     let numeroPalavras = "??" //Adicionar um atributo a History informado a quantidade de palavras, sendo inicializado como um opcional
@@ -21,11 +21,11 @@ struct botaoVisualizarHistoria: View {
     let id: UUID = UUID()
     
     init(_ hist: History) {
-        titulo = hist.title!
+        titulo = hist.title ?? "Sem título"
         dataCriacao = hist.creationDate!
         //progresso = hist.historyProgress  Verificar pq Progress é do tipo String
         temFoto = true //Adicionar um atributo a History informando se tem ou não foto. default: false.
-        image = UIImage(data: hist.image!)!
+        image = Image.init(data: hist.image, placeholder: "NVerde")
     }
     
     
@@ -33,7 +33,7 @@ struct botaoVisualizarHistoria: View {
         HStack{
             Group{
                 if temFoto{
-                    Image(uiImage: image)
+                    image
                         .resizable()
                         .scaledToFill()
                         .frame(width: 45, height: 50, alignment: .center)
