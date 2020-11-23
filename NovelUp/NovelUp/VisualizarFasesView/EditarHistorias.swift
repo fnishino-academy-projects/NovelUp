@@ -22,9 +22,7 @@ struct EditarHistorias: View {
     @State private var adicionarImagem:Bool = false
     @State private var inputImage: UIImage?
     @State private var image: Image?
-    @State private var imagem: Data = .init(count: 0)
     @State var editando:Bool
-    
     @State private var titulo : String = ""
     @State private var sinopse : String = ""
     @State private var tags : String = ""
@@ -35,7 +33,7 @@ struct EditarHistorias: View {
             
             VStack {
                 
-                if image != nil{
+                if image != nil {
                     image?
                         .resizable()
                         .scaledToFit()
@@ -115,6 +113,7 @@ struct EditarHistorias: View {
                         historia.updateSinopse(sinopse: sinopse)
                         historia.updateGenre(genero: generos[generosIndex])
                         historia.updateTags(tags: tags)
+                        historia.updateImage(imagem: inputImage)
                         try? viewContext.save()
                         self.presentationMode.wrappedValue.dismiss()
                     }
@@ -137,7 +136,6 @@ struct EditarHistorias: View {
     
     func loadImage() {
         guard let inputImage = inputImage else { return }
-        historia.updateImage(imagem: inputImage)
         image = Image(uiImage: inputImage)
     }
     

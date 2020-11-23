@@ -9,9 +9,13 @@ import SwiftUI
 
 extension History {
     
-    func updateImage(imagem: UIImage) {
-        let imageData = imagem.pngData()
+    func updateImage(imagem: UIImage?) {
+        if imagem == nil {
+            return
+        } else {
+        let imageData = imagem!.pngData()
         self.image = imageData
+        }
     }
     
     func updateTitle(title: String) {

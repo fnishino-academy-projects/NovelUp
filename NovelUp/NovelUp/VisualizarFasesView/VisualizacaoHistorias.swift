@@ -21,15 +21,6 @@ struct VisualizacaoHistoria : View {
             VStack{
                 Spacer()
                 VStack(alignment: .center){
-
-                    NavigationLink(
-                        destination: EditarHistorias(historia: historia, editando: true),
-                        label: {
-                            Image(systemName: "square.and.pencil")
-                                .renderingMode(.template)
-                                .foregroundColor(.gray)
-                                .padding(12)
-                        })
                     Text(historia.title ?? "Sem título")
 
                         .font(.title2)
