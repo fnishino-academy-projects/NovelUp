@@ -53,7 +53,7 @@ class HistoriaViewModel : ObservableObject {
         }
         saveContext(context: context)
         historiaModel.append(newHistory)
-        print(historiaModel.description)
+        //print(historiaModel.description)
     }
     
     func saveContext(context: NSManagedObjectContext){
@@ -72,7 +72,8 @@ class HistoriaViewModel : ObservableObject {
         context.delete(historia)
         historiaModel.remove(at: index)
         saveContext(context: context)
-        print(historiaModel.description)
+        //historiaModel = HistoriaViewModel.fetch()
+        //print(historiaModel.description)
     }
     
     func updateImage(historia: History, imagem: UIImage) {

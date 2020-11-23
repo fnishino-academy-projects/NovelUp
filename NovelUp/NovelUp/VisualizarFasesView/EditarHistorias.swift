@@ -13,8 +13,8 @@ struct EditarHistorias: View {
     @Environment(\.managedObjectContext) private var viewContext
     
     
-    @ObservedObject var historia : History
-    @ObservedObject var viewModel : HistoriaViewModel = HistoriaViewModel()
+    var historia : History
+    //var viewModel : HistoriaViewModel
     
     let generos = ["Tragédia", "Terror", "Suspense", "Romance", "Policial", "Poesia", "Mistério", "Ficção Científica", "Ficção", "Fantasia", "Drama", "Comédia", "Aventura", "Ação"]
     
@@ -111,11 +111,15 @@ struct EditarHistorias: View {
                     Spacer()
                 } else{
                     Button("Salvar Alterações"){
+                        /*
                         viewModel.updateTitle(historia: historia, title: titulo)
                         viewModel.updateSinopse(historia: historia, sinopse: sinopse)
                         viewModel.updateGenre(historia: historia, genero: generos[generosIndex])
                         viewModel.updateTags(historia: historia, tags: tags)
                         viewModel.saveContext(context: viewContext)
+                        */
+                        historia.title = titulo
+                        try? viewContext.save()
                         self.presentationMode.wrappedValue.dismiss()
                     }
                     .frame(width: 200, height: 40)
@@ -137,7 +141,7 @@ struct EditarHistorias: View {
     
     func loadImage() {
         guard let inputImage = inputImage else { return }
-        viewModel.updateImage(historia: historia, imagem: inputImage)
+        //viewModel.updateImage(historia: historia, imagem: inputImage)
         image = Image(uiImage: inputImage)
     }
     

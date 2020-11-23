@@ -11,10 +11,10 @@ import CoreData
 struct VisualizacaoHistoria : View {
     
 
-    @ObservedObject var historia : History
+    var historia : History
     
     var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
-    
+
     var body: some View {
         
         ZStack{
@@ -22,7 +22,15 @@ struct VisualizacaoHistoria : View {
                 Spacer()
                 VStack(alignment: .center){
 
-                    Text(historia.title!)
+                    NavigationLink(
+                        destination: EditarHistorias(historia: historia, editando: true),
+                        label: {
+                            Image(systemName: "square.and.pencil")
+                                .renderingMode(.template)
+                                .foregroundColor(.gray)
+                                .padding(12)
+                        })
+                    Text(historia.title ?? "Título não encontrado")
 
                         .font(.title2)
                         .fontWeight(.regular)
