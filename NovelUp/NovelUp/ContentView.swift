@@ -17,27 +17,20 @@ struct ContentView: View {
         animation: .default)
     private var historias: FetchedResults<History>
     
-    
-    
     @ObservedObject var viewModel : HistoriaViewModel = HistoriaViewModel()
     @ObservedObject var searchBar: SearchBar = SearchBar()
     
     var body: some View {
         NavigationView{
             List {
-                
                 botaoCriarHistoria(viewModel: viewModel).environment(\.managedObjectContext, viewContext).padding(.leading)
                 ForEach(historias.filter {
                     searchBar.text.isEmpty || $0.title!.localizedStandardContains(searchBar.text)
                 }) { historia in
-                    
-                    ZStack{
-                        
-                        
+                    ZStack {
                         botaoVisualizarHistoria(historia)
                         NavigationLink(destination: VisualizacaoHistoria(historia: historia)){
-                            
-                            
+//                        NavigationLink(destination: HistoriaView(viewModel: viewModel, historia: historia)){
                         }
                     }
                 }
@@ -46,7 +39,6 @@ struct ContentView: View {
                         viewModel.deleteItems(context: viewContext, index: index)
                     }
                 }
-                
             }
             .navigationTitle("Histórias")
             .add(self.searchBar)
@@ -59,4 +51,3 @@ struct ContentView_Previews: PreviewProvider {
         ContentView().environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
     }
 }
-

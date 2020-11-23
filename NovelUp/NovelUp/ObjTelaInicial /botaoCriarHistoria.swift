@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-let sizes = [7, 9, 17]
+let sizes = [8, 9, 12]
 let Campos = [["Era uma vez...", "Todo dia...", "Até que um dia...", "E por isso...", "E por isso...", "Até que finalmente...", "Desde então..."], ["A abertura", "Estabeleça a cena", "Introduza a personagem", "Uma série de eventos", "Conflitos e obstáculos", "Turning points", "Mudança nas personagens", "Climax", "Resolução"], ["Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça"]]
 
 struct botaoCriarHistoria : View {

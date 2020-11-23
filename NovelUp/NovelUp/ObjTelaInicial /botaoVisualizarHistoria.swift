@@ -27,8 +27,7 @@ struct botaoVisualizarHistoria: View {
         temFoto = true //Adicionar um atributo a History informando se tem ou não foto. default: false.
         image = Image.init(data: hist.image, placeholder: "NVerde")
     }
-    
-    
+
     var body: some View {
         HStack{
             Group{
