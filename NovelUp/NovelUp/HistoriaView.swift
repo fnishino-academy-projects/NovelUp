@@ -9,7 +9,7 @@ import SwiftUI
 
 struct HistoriaView : View {
     @Environment(\.managedObjectContext) private var viewContext
-    @ObservedObject var viewModel : HistoriaViewModel
+    var viewModel : HistoriaViewModel
 
     var historia : History
     
