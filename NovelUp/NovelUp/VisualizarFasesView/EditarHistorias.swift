@@ -79,8 +79,8 @@ struct EditarHistorias: View {
                         Text(self.generos[$0])
                     }
                 }
-                .frame(width: 400, height: 50, alignment: /*@START_MENU_TOKEN@*/.center/*@END_MENU_TOKEN@*/)
-                .pickerStyle(MenuPickerStyle())
+                .frame(width: 400, height: 150, alignment: /*@START_MENU_TOKEN@*/.center/*@END_MENU_TOKEN@*/)
+                //.pickerStyle(MenuPickerStyle())
                 
                 Text("Tags")
                     .padding(.bottom, 5)
@@ -131,7 +131,7 @@ struct EditarHistorias: View {
             //Spacer()
         }
         
-        .navigationTitle("Editar História")
+        //.navigationTitle("Editar História")
         .navigationBarItems(trailing:
             Button("Cancelar"){
                 presentationMode.wrappedValue.dismiss()
