@@ -39,7 +39,7 @@ class HistoriaViewModel : ObservableObject {
         newHistory.synopsis = nil
         newHistory.genre = nil
         newHistory.tags = nil
-        newHistory.image = nil//imageData()
+        newHistory.image = imageData()
         newHistory.lastViewedPage = 1
         for i in 1...3 {
 
