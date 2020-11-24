@@ -10,7 +10,7 @@ import CoreData
 
 struct VisualizacaoHistoria : View {
     
-
+    @State var editarTela = false
     var historia : History
     
     var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
@@ -69,6 +69,9 @@ struct VisualizacaoHistoria : View {
                     }
                 }
             }
+            .fullScreenCover(isPresented: $editarTela, content:{
+                EditarHistorias(historia: historia, editando: true)
+            })
             .navigationBarItems(trailing:
                                     HStack{
                                         Button(action: {
@@ -85,14 +88,16 @@ struct VisualizacaoHistoria : View {
                                                 .foregroundColor(.gray)
                                         })
                                         .padding(12)
-                                        NavigationLink(
-                                            destination: EditarHistorias(historia: historia, editando: true),
-                                            label: {
-                                                Image(systemName: "square.and.pencil")
-                                                    .renderingMode(.template)
-                                                    .foregroundColor(.gray)
-                                                    .padding(12)
-                                            })
+                                        Button(action: {
+                                            editarTela.toggle()
+                                            
+                                        }, label: {
+                                            Image(systemName: "square.and.pencil")
+                                                .renderingMode(.template)
+                                                .foregroundColor(.gray)
+                                        })
+                                        
+
                                     })
             
         }
@@ -104,6 +109,16 @@ struct Fase: Identifiable {
     var etapas:Int
     var etapasCompletas: Int
     // Colocar a fase do banco de dados salva aqui
+}
+
+struct teste:View {
+    @Environment(\.presentationMode) var presentationMode
+    var body: some View{
+        Text("Oi")
+            .onTapGesture {
+                presentationMode.wrappedValue.dismiss()
+            }
+    }
 }
 /*
 struct VisualizacaoHistoria_Previews: PreviewProvider {

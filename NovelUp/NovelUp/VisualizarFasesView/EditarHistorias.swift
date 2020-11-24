@@ -128,9 +128,10 @@ struct EditarHistorias: View {
             .sheet(isPresented: $adicionarImagem, onDismiss: loadImage) {
                 ImagePicker(image: self.$inputImage)
             }
-            Spacer()
+            //Spacer()
         }
-
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .edgesIgnoringSafeArea(.all)
         .navigationTitle("Editar História")
     }
     
