@@ -28,7 +28,7 @@ struct EditarHistorias: View {
     @State private var tags : String = ""
     
     var body: some View {
-        
+        NavigationView{
         VStack {
             
             VStack {
@@ -130,9 +130,16 @@ struct EditarHistorias: View {
             }
             //Spacer()
         }
+        
+        .navigationTitle("Editar História")
+        .navigationBarItems(trailing:
+            Button("Cancelar"){
+                presentationMode.wrappedValue.dismiss()
+            })
+    }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .edgesIgnoringSafeArea(.all)
-        .navigationTitle("Editar História")
+        
     }
     
     func loadImage() {
