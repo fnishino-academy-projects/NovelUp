@@ -13,7 +13,7 @@ struct NovelUpApp: App {
 
     var body: some Scene {
         WindowGroup {
-            LaunchScreen()
+            ContentView()
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
         }
     }

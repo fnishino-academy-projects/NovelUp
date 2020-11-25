@@ -25,11 +25,11 @@ struct botaoCriarHistoria : View {
         HStack{
             Image(systemName: "plus")
                 .resizable()
-                .frame(width: 25, height: 25, alignment: .center)
+                .frame(width: 30, height: 30, alignment: .center)
                 .foregroundColor(Color("TextColor"))
                 .padding(20)
                 .background(Color("BackgroundPhoto"))
-                .border(Color("BorderPhoto"), width: 1)
+                //.border(Color("BorderPhoto"), width: 1)
                 
             
             Button("Criar nova história"){
@@ -42,6 +42,12 @@ struct botaoCriarHistoria : View {
         }
         .padding(15)
         .background(Color("BackgroundView"))
-        .border(Color("BorderButton"), width: 1)
+        //.border(Color("BorderButton"), width: 1)
+    }
+}
+
+struct BB: PreviewProvider {
+    static var previews: some View {
+        botaoCriarHistoria(viewModel: HistoriaViewModel()).environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
     }
 }
