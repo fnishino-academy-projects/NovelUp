@@ -1,0 +1,22 @@
+/* 
+  Localizable.strings
+  NovelUp
+
+  Created by Rodrigo Carvalho on 25/11/20.
+  
+*/
+"Histórias"           = "Historys";
+"Criar nova história" = "Create New History";
+"Nº Palavras: "       = "Number of words: ";
+"Data de criação: "   = "Creation date: ";
+"Sinopse:"            = "Synopsis";
+"Gênero:"             = "Genre:";
+"Fase 1"              = "Phase 1";
+"Fase 2"              = "Phase 2";
+"Fase 3"              = "Phase 3";
+"Cancelar"            = "Cancel";
+"Título"              = "Title";
+"Tags"                = "Tags";
+"Alterar Imagem"      = "Change Image";
+"Ação"                = "Action";
+
