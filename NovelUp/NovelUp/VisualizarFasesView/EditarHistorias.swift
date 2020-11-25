@@ -90,9 +90,9 @@ struct EditarHistorias: View {
                     .border(Color.gray)
                 
             }
-                .padding(20)
+            .padding(20)
             
-            HStack{
+            HStack {
                 if !editando {
                     ZStack{
                         RoundedRectangle(cornerRadius: 5.0)
@@ -149,13 +149,13 @@ struct EditarHistorias: View {
 }
 
 /*
-struct EditarHistorias_Previews: PreviewProvider {
-    static var previews: some View {
-        let historia : History()
-        historia.title = "Teste"
-        historia.synopsis = "Teste Teste"
-        
-        EditarHistorias(historia: historia,editando: true)
-    }
-}
-*/
+ struct EditarHistorias_Previews: PreviewProvider {
+ static var previews: some View {
+ let historia : History()
+ historia.title = "Teste"
+ historia.synopsis = "Teste Teste"
+ 
+ EditarHistorias(historia: historia,editando: true)
+ }
+ }
+ */

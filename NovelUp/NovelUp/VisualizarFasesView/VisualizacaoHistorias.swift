@@ -12,6 +12,7 @@ struct VisualizacaoHistoria : View {
     
     @State var editarTela = false
     var historia : History
+    var viewModel : HistoriaViewModel
     
     var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 4)]
 
@@ -81,14 +82,19 @@ struct VisualizacaoHistoria : View {
                                     .frame(width:100)
                                     .padding(.trailing, 18)
                                 
+
                             }
                         
                     }
+                }
+                NavigationLink(destination: HistoriaView(viewModel: viewModel, historia: historia)) {
+                Text("Teste")
                 }
             }
             .fullScreenCover(isPresented: $editarTela, content:{
                 EditarHistorias(historia: historia, editando: true)
             })
+            .navigationBarTitleDisplayMode(.inline)
             .navigationBarItems(trailing:
                                     HStack{
                                         Button(action: {

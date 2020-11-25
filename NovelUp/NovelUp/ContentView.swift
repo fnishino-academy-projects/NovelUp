@@ -18,19 +18,24 @@ struct ContentView: View {
     private var historias: FetchedResults<History>
     
     @ObservedObject var viewModel : HistoriaViewModel = HistoriaViewModel()
-    @ObservedObject var searchBar: SearchBar = SearchBar()
+    @ObservedObject var searchBar : SearchBar = SearchBar()
+    @State var escrever : Bool = false
     
     var body: some View {
         NavigationView{
             List {
-                botaoCriarHistoria(viewModel: viewModel).environment(\.managedObjectContext, viewContext).padding(.leading)
+                botaoCriarHistoria(viewModel: viewModel, function: {
+                    viewModel.objectWillChange.send()
+                    viewModel.addItem(context: viewContext)
+                    escrever.toggle()
+                })
+                /*.environment(\.managedObjectContext, viewContext)*/
                 ForEach(historias.filter {
                     searchBar.text.isEmpty || $0.title!.localizedStandardContains(searchBar.text)
                 }) { historia in
                     ZStack {
-                        botaoVisualizarHistoria(historia).padding(.leading)
-                        NavigationLink(destination: VisualizacaoHistoria(historia: historia)){
-//                        NavigationLink(destination: HistoriaView(viewModel: viewModel, historia: historia)){
+                        botaoVisualizarHistoria(historia)
+                        NavigationLink(destination: VisualizacaoHistoria(historia: historia, viewModel: viewModel)){
                         }
                     }
                 }
@@ -40,6 +45,9 @@ struct ContentView: View {
                     }
                 }
             }
+            .fullScreenCover(isPresented: $escrever, content:{
+                HistoriaView(viewModel: viewModel, historia: viewModel.historiaModel.last!)
+            })
             .navigationTitle("Histórias")
             .add(self.searchBar)
         }
