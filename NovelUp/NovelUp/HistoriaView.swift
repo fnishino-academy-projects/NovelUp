@@ -28,8 +28,7 @@ struct HistoriaView : View {
             if (self.rawValue == 0 && prev && fase == 1) || (self.rawValue == 2 && !prev && fase == 3) {
                 return false
             }
-            //            let newSection = abs((self.rawValue + powInt(num: -1, power: prev.numericValue)) % 3)
-            //            let newSection = mod(a:(self.rawValue + powInt(num: -1, power: prev.numericValue)), b: 3)
+            
             let newSection = abs((self.rawValue + powInt(num: -1, power: prev.numericValue)) %% 3)
             
             print("newSection \(newSection)")
@@ -49,11 +48,12 @@ struct HistoriaView : View {
         }
     }
     
-    
+    @Environment(\.presentationMode) var presentationMode
     @Environment(\.managedObjectContext) private var viewContext
     @State var section : Section
     var viewModel : HistoriaViewModel
     var historia : History
+    @State var fimHistoria : Bool = false
     
     init(viewModel: HistoriaViewModel, historia: History) {
         self.viewModel = viewModel
@@ -64,54 +64,72 @@ struct HistoriaView : View {
     //    private var fases: [Fase_] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
     var body: some View {
-        VStack {
-            switch section {
-            case .description:
-                Text(Fases.explicacaoFase[Int(historia.lastViewedPage) - 1])
-            case .write:
-                ScrollView {
-                    VStack {
-                        ForEach((historia.pages?.filter({($0 as! Page).id == historia.lastViewedPage}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell], id: \.self) { cell in
-                            CellView(cell: cell)
+        NavigationView {
+            if !fimHistoria {
+                VStack {
+                    switch section {
+                    case .description:
+                        Text(Fases.explicacaoFase[Int(historia.lastViewedPage) - 1])
+                    case .write:
+                        ScrollView {
+                            VStack {
+                                ForEach((historia.pages?.filter({($0 as! Page).id == historia.lastViewedPage}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell], id: \.self) { cell in
+                                    CellView(cell: cell)
+                                }
+                            }
+                        }
+                    case .read:
+                        ScrollView {
+                            VStack {
+                                ForEach((historia.pages?.filter({($0 as! Page).id == historia.lastViewedPage}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell], id: \.self) { cell in
+                                    Text(cell.content!)
+                                }
+                            }
                         }
                     }
-                }
-            case .read:
-                ScrollView {
-                    VStack {
-                        ForEach((historia.pages?.filter({($0 as! Page).id == historia.lastViewedPage}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell], id: \.self) { cell in
-                            Text(cell.content!)
+                    HStack {
+                        Button("Anterior") {
+                            viewModel.saveContext(context: viewContext)
+                            if section.changeSection(prev: true, fase: Int(historia.lastViewedPage)) {
+                                DispatchQueue.global(qos: .userInteractive).async {
+                                    historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: false))
+                                }
+                            }
+                        }
+                        Spacer()
+                        Button((historia.lastViewedPage == 3 && section == .read ? "Finalizar" : "Próxima")) {
+                            viewModel.saveContext(context: viewContext)
+                            fimHistoria = historia.lastViewedPage == 3 && section == .read
+                            if section.changeSection(prev: false, fase: Int(historia.lastViewedPage)) {
+                                DispatchQueue.global(qos: .userInitiated).async {
+                                    historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: true))
+                                }
+                            }
                         }
                     }
+                    //                .edgesIgnoringSafeArea(.all)
                 }
+                .frame(maxWidth: UIScreen.main.bounds.size.width, maxHeight: UIScreen.main.bounds.size.height)
+                .navigationTitle("Fase \(historia.lastViewedPage)")
+                .navigationBarTitleDisplayMode(.inline)
+                .navigationBarItems(trailing: Button("Cancelar"){
+                                        viewModel.saveContext(context: viewContext)
+                                        presentationMode.wrappedValue.dismiss() })
+                .padding(20)
+            } else {
+                EditarHistorias(historia: historia, editando: false)
+                    .navigationTitle("\(historia.title!)")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .navigationBarItems(trailing: Button("Salvar"){
+                                            viewModel.saveContext(context: viewContext)
+                                            presentationMode.wrappedValue.dismiss() })
             }
-            HStack {
-                Button("Anterior") {
-                    if section.changeSection(prev: true, fase: Int(historia.lastViewedPage)) {
-                        DispatchQueue.global(qos: .userInteractive).async {
-                            historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: false))
-                        }
-                    }
-                }
-                Spacer()
-                Button("Próxima") {
-                    if section.changeSection(prev: false, fase: Int(historia.lastViewedPage)) {
-                        DispatchQueue.global(qos: .userInitiated).async {
-                            historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: true))
-                        }
-                    }
-                }
-            }
-        }
-        .padding(20)
-        .navigationTitle("\(historia.title!), Fase \(historia.lastViewedPage) ")
-        .onDisappear {
-            viewModel.saveContext(context: viewContext)
         }
     }
 }
 
 struct CellView: View {
+    @Environment(\.managedObjectContext) private var viewContext
     @State private var cell : TextCell
     
     // https://stackoverflow.com/questions/56691630/swiftui-state-var-initialization-issue
@@ -133,10 +151,15 @@ struct CellView: View {
                 RoundedRectangle(cornerRadius: 25.0).stroke(Color.black, lineWidth: 1.0)
                 TextEditor(text: $cell.content ?? "default value")
             }
+            
             HStack {
                 Spacer()
-                Toggle("Finalizado", isOn: $cell.isFinished)
+                Toggle("Finalizado", isOn: $cell.isFinished).onChange(of: cell.isFinished, perform: {_ in
+                    print("salvou no toggle")
+                    try? viewContext.save()
+                })
             }
+            
         }.padding(.bottom, 30)
         
     }

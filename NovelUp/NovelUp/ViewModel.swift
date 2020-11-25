@@ -74,9 +74,6 @@ class HistoriaViewModel : ObservableObject {
         return celula
     }
     
-    func loadPages() {
-    }
-    
 //    func getPage(paginaAtual: Int) {
 //        self.paginaAtual = self.paginas.first(where: {page in page.id == paginaAtual})!
 //    }
