@@ -8,7 +8,6 @@
 import SwiftUI
 
 let sizes = [8, 9, 12]
-let Campos = [["Era uma vez...", "Todo dia...", "Até que um dia...", "E por isso...", "E por isso...", "Até que finalmente...", "Desde então..."], ["A abertura", "Estabeleça a cena", "Introduza a personagem", "Uma série de eventos", "Conflitos e obstáculos", "Turning points", "Mudança nas personagens", "Climax", "Resolução"], ["Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça", "Preguiça"]]
 
 struct botaoCriarHistoria : View {
     @Environment(\.managedObjectContext) private var viewContext //Talvez isso saia daqui quando MVVM estiver integrado\
@@ -32,7 +31,7 @@ struct botaoCriarHistoria : View {
                 .border(Color("BorderPhoto"), width: 1)
                 
             
-            Button("Criar nova história"){
+            Button(LocalizedStringKey("Criar nova história")){
                 viewModel.objectWillChange.send()
                 viewModel.addItem(context: viewContext)
             }

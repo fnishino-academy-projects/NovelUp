@@ -33,7 +33,7 @@ struct VisualizacaoHistoria : View {
                 }
         
                 VStack(alignment: .leading){
-                    Text("Sinopse")
+                    Text(LocalizedStringKey("Sinopse:"))
                     
                     Text(historia.synopsis ?? "A sinopse ainda não foi escrita")
                         .frame(height: 80.0)
@@ -41,13 +41,13 @@ struct VisualizacaoHistoria : View {
                         .padding(.leading, 8)
                         .padding(.bottom, 6)
                     
-                    Text("Gênero").padding(.bottom, 8)
+                    Text(LocalizedStringKey("Gênero:")).padding(.bottom, 8)
                     Text(historia.genre ?? "Gênero ainda não definido")
                         .multilineTextAlignment(.leading)
                         .padding(.leading, 8)
                         .padding(.bottom, 6)
                     
-                    Text("Tags").padding(.bottom, 8)
+                    Text(LocalizedStringKey("Tags:")).padding(.bottom, 8)
                     Text(historia.tags ?? "Nenhuma tag definida")
                         .multilineTextAlignment(.leading)
                         .lineLimit(1)

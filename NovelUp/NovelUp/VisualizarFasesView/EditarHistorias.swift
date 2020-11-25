@@ -49,13 +49,13 @@ struct EditarHistorias: View {
                 },
                 label: {
                     Image(systemName: "plus.circle")
-                    Text("Alterar Imagem")
+                    Text(LocalizedStringKey("Alterar Imagem"))
                 })
             }
             
             VStack(alignment: .leading){
                 
-                Text("Título")
+                Text(LocalizedStringKey("Título:"))
                     .multilineTextAlignment(.center)
                     .padding(.bottom,5)
                 
@@ -63,7 +63,7 @@ struct EditarHistorias: View {
                     .frame(width: 400, height: 30)
                     .padding(.leading, 8)
                     .border(Color.gray)
-                Text("Sinopse")
+                Text(LocalizedStringKey("Sinopse:"))
                 TextEditor(text: $sinopse)
                     .frame(height: 60.0)
                     .multilineTextAlignment(.leading)
@@ -71,7 +71,7 @@ struct EditarHistorias: View {
                     .padding(.leading, 8)
                     .border(Color.gray)
                 
-                Text("Gênero:")
+                Text(LocalizedStringKey("Gênero:"))
                 
                 Picker(selection: $generosIndex, label: Text("Selecionar gênero")) {
                     ForEach(0 ..< generos.count) {
@@ -81,7 +81,7 @@ struct EditarHistorias: View {
                 .frame(width: 400, height: 150, alignment: /*@START_MENU_TOKEN@*/.center/*@END_MENU_TOKEN@*/)
                 //.pickerStyle(MenuPickerStyle())
                 
-                Text("Tags")
+                Text(LocalizedStringKey("Tags:"))
                     .padding(.bottom, 5)
                 TextField("Tag1, Tag2, Tag3, ...", text: $tags)
                     .padding(.leading, 8)
@@ -107,7 +107,7 @@ struct EditarHistorias: View {
                     
                     Spacer()
                 } else{
-                    Button("Salvar Alterações"){
+                    Button(LocalizedStringKey("Salvar Alterações")){
                         historia.updateTitle(title: titulo)
                         historia.updateSinopse(sinopse: sinopse)
                         historia.updateGenre(genero: generos[generosIndex])
