@@ -93,7 +93,7 @@ struct EditarHistorias: View {
             }
                 .padding(20)
             
-            HStack{
+            HStack {
                 if !editando {
                     ZStack{
                         RoundedRectangle(cornerRadius: 5.0)

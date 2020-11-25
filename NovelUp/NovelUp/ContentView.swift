@@ -29,8 +29,8 @@ struct ContentView: View {
                 }) { historia in
                     ZStack {
                         botaoVisualizarHistoria(historia)
-                        NavigationLink(destination: VisualizacaoHistoria(historia: historia)){
-//                        NavigationLink(destination: HistoriaView(viewModel: viewModel, historia: historia)){
+//                        NavigationLink(destination: VisualizacaoHistoria(historia: historia)){
+                        NavigationLink(destination: HistoriaView(viewModel: viewModel, historia: historia)){
                         }
                     }
                 }

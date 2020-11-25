@@ -69,10 +69,6 @@ class HistoriaViewModel : ObservableObject {
         return Fases.descricaoDica[key]![info.rawValue]
     }
     
-    func verifyHistory(id: UUID) {
-        print("historia \(id)")
-    }
-    
     func getCell(inPage page: Page, cell index: Int) -> TextCell {
         let celula = page.cells!.first(where: { cell in (cell as! TextCell).id == index + 1 }) as! TextCell
         return celula
@@ -88,27 +84,27 @@ class HistoriaViewModel : ObservableObject {
     func changePage(paginaAtual: Int16, next: Bool) -> Int {
         var novaPagina : Int = 0
         
-        print("id antes da execução: \(paginaAtual)")
+//        print("id antes da execução: \(paginaAtual)")
         if next && paginaAtual <= 2 {
             DispatchQueue.main.sync { [self] in
                 objectWillChange.send()
                 novaPagina = Int(paginaAtual + 1)
             }
             
-            print("proxima pagina", novaPagina)
+//            print("proxima pagina", novaPagina)
             return novaPagina
         }
         if !next && paginaAtual >= 2 {
             DispatchQueue.main.sync { [self] in
                 objectWillChange.send()
                 novaPagina = Int(paginaAtual - 1)
-                print("id na main thread: \(paginaAtual)")
+//                print("id na main thread: \(paginaAtual)")
             }
-            print("pagina anterior", paginaAtual)
+//            print("pagina anterior", paginaAtual)
             
             return novaPagina
         }
-        print("sem mudança", paginaAtual)
+//        print("sem mudança", paginaAtual)
         return Int(paginaAtual)
     }
     

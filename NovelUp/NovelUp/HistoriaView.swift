@@ -8,32 +8,97 @@
 import SwiftUI
 
 struct HistoriaView : View {
+    enum Section : Int {
+        case description = 0
+        case write
+        case read
+        
+        init(index: Int16) {
+            switch index {
+            case 0:
+                self = .description
+            case 1:
+                self = .write
+            default:
+                self = .read
+            }
+        }
+        
+        mutating func changeSection(prev: Bool, fase: Int) -> Bool {
+            if (self.rawValue == 0 && prev && fase == 1) || (self.rawValue == 2 && !prev && fase == 3) {
+                return false
+            }
+            //            let newSection = abs((self.rawValue + powInt(num: -1, power: prev.numericValue)) % 3)
+            //            let newSection = mod(a:(self.rawValue + powInt(num: -1, power: prev.numericValue)), b: 3)
+            let newSection = abs((self.rawValue + powInt(num: -1, power: prev.numericValue)) %% 3)
+            
+            print("newSection \(newSection)")
+            switch newSection {
+            case 0:
+                self = .description
+                return !prev
+            case 1:
+                self = .write
+            case 2:
+                self = .read
+                return prev
+            default:
+                print("abacaxi")
+            }
+            return false
+        }
+    }
+    
+    
     @Environment(\.managedObjectContext) private var viewContext
+    @State var section : Section
     var viewModel : HistoriaViewModel
-
     var historia : History
+    
+    init(viewModel: HistoriaViewModel, historia: History) {
+        self.viewModel = viewModel
+        self.historia = historia
+        _section = State(initialValue:Section(index: 1))
+    }
     
     //    private var fases: [Fase_] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
     var body: some View {
         VStack {
-            ScrollView {
-                VStack {
-                    ForEach((historia.pages?.filter({($0 as! Page).id == historia.lastViewedPage}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell], id: \.self) { cell in
-                        CellView(cell: cell)
+            switch section {
+            case .description:
+                Text(Fases.explicacaoFase[Int(historia.lastViewedPage) - 1])
+            case .write:
+                ScrollView {
+                    VStack {
+                        ForEach((historia.pages?.filter({($0 as! Page).id == historia.lastViewedPage}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell], id: \.self) { cell in
+                            CellView(cell: cell)
+                        }
+                    }
+                }
+            case .read:
+                ScrollView {
+                    VStack {
+                        ForEach((historia.pages?.filter({($0 as! Page).id == historia.lastViewedPage}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell], id: \.self) { cell in
+                            Text(cell.content!)
+                        }
                     }
                 }
             }
             HStack {
                 Button("Anterior") {
-                    DispatchQueue.global(qos: .userInteractive).async {
-                        historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: false))
+                    if section.changeSection(prev: true, fase: Int(historia.lastViewedPage)) {
+                        DispatchQueue.global(qos: .userInteractive).async {
+                            historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: false))
+                        }
                     }
                 }
                 Spacer()
                 Button("Próxima") {
-                    DispatchQueue.global(qos: .userInitiated).async {
-                        historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: true))
+                    if section.changeSection(prev: false, fase: Int(historia.lastViewedPage)) {
+                        DispatchQueue.global(qos: .userInitiated).async {
+                            historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: true))
+                        }
                     }
                 }
             }
