@@ -14,9 +14,8 @@ struct EditarHistorias: View {
     
     
     var historia : History
-    //var viewModel : HistoriaViewModel
     
-    let generos = ["Tragédia", "Terror", "Suspense", "Romance", "Policial", "Poesia", "Mistério", "Ficção Científica", "Ficção", "Fantasia", "Drama", "Comédia", "Aventura", "Ação"]
+    let generos = ["","Ação", "Aventura", "Comédia", "Drama", "Fantasia", "Ficção", "Ficção Científica", "Mistério", "Poesia", "Policial", "Romance", "Suspense", "Terror", "Tragédia"]
     
     @State private var generosIndex = 0
     @State private var adicionarImagem:Bool = false

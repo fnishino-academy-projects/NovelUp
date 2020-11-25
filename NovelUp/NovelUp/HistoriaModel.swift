@@ -43,7 +43,10 @@ extension History {
     }
     
     func updateGenre(genero: String) {
-        self.genre = genero
+        if genero == ""{
+            return
+        }else {
+            self.genre = genero
+        }
     }
-
 }
