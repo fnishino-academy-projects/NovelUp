@@ -90,6 +90,7 @@ struct botaoVisualizarHistoria: View {
     }
 }
 
+
 /*
 struct botaoVisualizarHistoria_Previews: PreviewProvider {
     static var previews: some View {

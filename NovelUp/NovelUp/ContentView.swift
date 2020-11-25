@@ -24,6 +24,7 @@ struct ContentView: View {
         NavigationView{
             List {
                 botaoCriarHistoria(viewModel: viewModel).environment(\.managedObjectContext, viewContext).padding(.leading)
+                    .accessibility(label: Text("CRIAR NOVA HISTÓRIA"))
                 ForEach(historias.filter {
                     searchBar.text.isEmpty || $0.title!.localizedStandardContains(searchBar.text)
                 }) { historia in
