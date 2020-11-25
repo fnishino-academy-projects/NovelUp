@@ -30,7 +30,7 @@
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
-		<string>Background</string>
+		<string>launch</string>
 		<key>UIImageName</key>
 		<string>logoTEMP</string>
 	</dict>

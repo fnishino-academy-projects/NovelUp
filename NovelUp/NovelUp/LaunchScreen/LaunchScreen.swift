@@ -15,7 +15,7 @@ struct LaunchScreen: View {
                 ContentView()
             } else {
                 ZStack{
-                    Color("Background")
+                    Color("launch")
                         .edgesIgnoringSafeArea(.all)
                     Image("logoTEMP")
                         .resizable()

@@ -28,7 +28,7 @@ struct ContentView: View {
                     searchBar.text.isEmpty || $0.title!.localizedStandardContains(searchBar.text)
                 }) { historia in
                     ZStack {
-                        botaoVisualizarHistoria(historia)
+                        botaoVisualizarHistoria(historia).padding(.leading)
                         NavigationLink(destination: VisualizacaoHistoria(historia: historia)){
 //                        NavigationLink(destination: HistoriaView(viewModel: viewModel, historia: historia)){
                         }
