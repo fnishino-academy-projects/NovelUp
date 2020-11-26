@@ -24,7 +24,7 @@ struct VisualizacaoHistoria : View {
                 Spacer()
                 VStack(alignment: .center){
                     Text(historia.title ?? "Sem título")
-
+                        
                         .font(.title2)
                         .fontWeight(.regular)
                         .multilineTextAlignment(.center)
@@ -33,30 +33,35 @@ struct VisualizacaoHistoria : View {
                         .frame(width: 100, height: 175, alignment: .center)
                         .padding(8)
                 }
-        
+                
                 VStack(alignment: .leading){
-                    Text(LocalizedStringKey("Sinopse:"))
+                    Text(LocalizedStringKey("Sinopse:")) //Label Sinopse localizada, sem modifiers
                     
-                    Text(historia.synopsis ?? NSLocalizedString(mensagemSinopse, comment: ""))
+                    Text(historia.synopsis ?? NSLocalizedString(mensagemSinopse, comment: ""))//Sinopse com mensagem localizada
                         .frame(height: 80.0)
                         .multilineTextAlignment(.leading)
                         .padding(.leading, 8)
                         .padding(.bottom, 6)
+                    //Acaba aqui a sinopse
                     
-                    Text(LocalizedStringKey("Gênero:")).padding(.bottom, 8)
-                    Text(historia.genre ?? NSLocalizedString(mensagemGenero, comment: ""))
+                    Text(LocalizedStringKey("Gênero:")).padding(.bottom, 8) //Gênero localizado com um padding
+                    
+                    Text(historia.genre ?? NSLocalizedString(mensagemGenero, comment: ""))//Gênero com mensagem localizada
                         .multilineTextAlignment(.leading)
                         .padding(.leading, 8)
                         .padding(.bottom, 6)
+                    //Acaba aqui o gênero
                     
-                    Text(LocalizedStringKey("Tags:")).padding(.bottom, 8)
-                    Text(historia.tags ?? NSLocalizedString(mensagemTag, comment: ""))
+                    Text(LocalizedStringKey("Tags:")).padding(.bottom, 8) // Tag localizada com padding
+                    
+                    Text(historia.tags ?? NSLocalizedString(mensagemTag, comment: ""))//Tags com mensagem localizada
                         .multilineTextAlignment(.leading)
                         .lineLimit(1)
                         .padding(.leading, 8)
                         .padding(.bottom, 6)
+                    //Acaba aqui a tag
                     
-                }.padding(20)
+                }.padding(20) //Acaba a Vstack com as infos
                 
                 List{
                     ForEach(fases){ fase in
@@ -69,8 +74,8 @@ struct VisualizacaoHistoria : View {
                             }
                         }
                     }
-                }
-            }
+                } //Acaba a lista
+            } //Acaba a VStack superior
             .fullScreenCover(isPresented: $editarTela, content:{
                 EditarHistorias(historia: historia, editando: true)
             })
@@ -99,10 +104,10 @@ struct VisualizacaoHistoria : View {
                                                 .foregroundColor(.gray)
                                         })
                                         
-
-                                    })
+                                        
+                                    })//Acaba o navigation
             
-        }
+        }//Acaba a Zstack
     }
 }
 
@@ -123,9 +128,9 @@ struct teste:View {
     }
 }
 /*
-struct VisualizacaoHistoria_Previews: PreviewProvider {
-    static var previews: some View {
-        VisualizacaoHistoria(historia: History).environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
-    }
-}
-*/
+ struct VisualizacaoHistoria_Previews: PreviewProvider {
+ static var previews: some View {
+ VisualizacaoHistoria(historia: History).environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
+ }
+ }
+ */
