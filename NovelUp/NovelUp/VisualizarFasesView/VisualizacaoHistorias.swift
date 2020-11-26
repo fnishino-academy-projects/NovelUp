@@ -14,8 +14,14 @@ struct VisualizacaoHistoria : View {
     @State var escreverTela = false
     var historia : History
     var viewModel : HistoriaViewModel
+    var fases: [Fase]
     
-    var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 4)]
+    init(historia: History, viewModel: HistoriaViewModel) {
+        self.historia = historia
+        self.viewModel = viewModel
+        let temp = VisualizacaoHistoria.verificarProgresso(historia)
+        fases = [.init(id: 1, etapas: 7, etapasCompletas: temp["Fase1"]!), .init(id: 2, etapas: 9, etapasCompletas: temp["Fase2"]!), .init(id: 3, etapas: 13, etapasCompletas: temp["Fase3"]!)]
+    }
     
     var body: some View {
         
@@ -132,6 +138,21 @@ struct VisualizacaoHistoria : View {
             
             
         }
+    static private func verificarProgresso(_ historia:History)->[String:Float]{
+        var count:Float = 0
+        var fase:[Int:Float] = [1:0.0,2:0.0,3:0.0]
+        
+        for n in 1...3{
+            for cell in ((historia.pages?.filter({($0 as! Page).id == n}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell]) {
+                count = cell.isFinished ? count + 1.0 : count
+            }
+            fase[n] = count
+            count = 0
+        }
+        
+        return ["Fase1": fase[1]!, "Fase2": fase[2]!, "Fase3": fase[3]!]
+    }
+    
     }
     
     struct Fase: Identifiable {
