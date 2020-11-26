@@ -24,36 +24,51 @@ struct HistoriaView : View {
             }
         }
         
-        mutating func changeSection(prev: Bool, fase: Int) -> Bool {
+        mutating func changeSection(prev: Bool, fase: Int, showDescription: Bool) -> Bool {
             if (self.rawValue == 0 && prev && fase == 1) || (self.rawValue == 2 && !prev && fase == 3) {
                 return false
             }
-            
+            var didChangePage = false
+                
+            let oldSection = self.rawValue
             let newSection = abs((self.rawValue + powInt(num: -1, power: prev.numericValue)) %% 3)
             
-            print("newSection \(newSection)")
+            didChangePage = (newSection == 0 && oldSection == 2) || (newSection == 2 && oldSection == 0)
+            
+            let visibilityControl : Bool = SettingsBundle.getOrSetValue(forKey: fase + (didChangePage ? 1 : 0)) ?? true
+            if !visibilityControl {
+                didChangePage = (newSection == 0 && oldSection == 1) ? true : didChangePage
+            }
+            
+            if oldSection == 0 && visibilityControl != showDescription {
+                UserDefaults.getOrSetValue(value: showDescription, forKey: fase)
+            }
+            
+            if fase == 1 && oldSection == 1 && newSection == 0 && !visibilityControl {
+                return false
+            }
+            
             switch newSection {
             case 0:
-                self = .description
-                return !prev
+                self = visibilityControl ? .description : (oldSection == 1 ? .read : .write)
             case 1:
                 self = .write
             case 2:
                 self = .read
-                return prev
             default:
                 print("abacaxi")
             }
-            return false
+            return didChangePage
         }
     }
-    
+    // TODO: Carregar os valores do dicionário assincronamente, atualmente trava a UI.
     @Environment(\.presentationMode) var presentationMode
     @Environment(\.managedObjectContext) private var viewContext
     @State var section : Section
+    @State var fimHistoria : Bool = false
+    @State var toggleExplicacao : Bool = false
     var viewModel : HistoriaViewModel
     var historia : History
-    @State var fimHistoria : Bool = false
     
     init(viewModel: HistoriaViewModel, historia: History) {
         self.viewModel = viewModel
@@ -70,6 +85,7 @@ struct HistoriaView : View {
                     switch section {
                     case .description:
                         Text(Fases.explicacaoFase[Int(historia.lastViewedPage) - 1])
+                        Toggle("Não mostrar novamente", isOn: $toggleExplicacao)
                     case .write:
                         ScrollView {
                             VStack {
@@ -90,21 +106,23 @@ struct HistoriaView : View {
                     HStack {
                         Button("Anterior") {
                             viewModel.saveContext(context: viewContext)
-                            if section.changeSection(prev: true, fase: Int(historia.lastViewedPage)) {
+                            if section.changeSection(prev: true, fase: Int(historia.lastViewedPage), showDescription: !toggleExplicacao) {
                                 DispatchQueue.global(qos: .userInteractive).async {
                                     historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: false))
                                 }
                             }
+                            toggleExplicacao = false
                         }
                         Spacer()
                         Button((historia.lastViewedPage == 3 && section == .read ? "Finalizar" : "Próxima")) {
                             viewModel.saveContext(context: viewContext)
                             fimHistoria = historia.lastViewedPage == 3 && section == .read
-                            if section.changeSection(prev: false, fase: Int(historia.lastViewedPage)) {
+                            if section.changeSection(prev: false, fase: Int(historia.lastViewedPage), showDescription: !toggleExplicacao) {
                                 DispatchQueue.global(qos: .userInitiated).async {
                                     historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: true))
                                 }
                             }
+                            toggleExplicacao = false
                         }
                     }
                     //                .edgesIgnoringSafeArea(.all)
