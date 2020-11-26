@@ -100,6 +100,7 @@ struct VisualizacaoHistoria : View {
 //                HistoriaView(viewModel: viewModel, historia: historia)
 //            })
 //
+        .padding(.top, 15)
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarItems(trailing:
                                     HStack{

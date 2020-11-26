@@ -70,6 +70,9 @@ struct HistoriaView : View {
                     switch section {
                     case .description:
                         Text(Fases.explicacaoFase[Int(historia.lastViewedPage) - 1])
+                            .multilineTextAlignment(.leading)
+                            .padding(.top, 20)
+                        Spacer()
                     case .write:
                         ScrollView {
                             VStack {
@@ -95,7 +98,7 @@ struct HistoriaView : View {
                                     historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: false))
                                 }
                             }
-                        }
+                        }.frame(width: 85.0, height:40.0).greenify()
                         Spacer()
                         Button((historia.lastViewedPage == 3 && section == .read ? "Finalizar" : "Próxima")) {
                             viewModel.saveContext(context: viewContext)
@@ -105,10 +108,11 @@ struct HistoriaView : View {
                                     historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: true))
                                 }
                             }
-                        }
+                        }.frame(width: 85.0, height: 40.0).greenify()
                     }
                     //                .edgesIgnoringSafeArea(.all)
                 }
+                
                 .frame(maxWidth: UIScreen.main.bounds.size.width, maxHeight: UIScreen.main.bounds.size.height)
                 .navigationTitle("Fase \(historia.lastViewedPage)")
                 .navigationBarTitleDisplayMode(.inline)
@@ -144,6 +148,8 @@ struct CellView: View {
                 Spacer()
                 Button(action: { print("Dica \(cell.id)" )}) {
                     Image(systemName: "questionmark.circle")
+                        .renderingMode(.template)
+                        .foregroundColor(.black)
                 }
             }
             

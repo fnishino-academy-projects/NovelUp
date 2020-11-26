@@ -95,26 +95,19 @@ struct EditarHistorias: View {
                 
                 HStack {
                     if !editando {
-                        ZStack{
-                            RoundedRectangle(cornerRadius: 5.0)
-                                .frame(width: 75.0, height: 35.0)
-                                .foregroundColor(Color("Background"))
-                            Button("Anterior", action: function)
-                                .foregroundColor(.white)
-                        }
-                        .padding(.leading, 25.0)
+                        Button("Anterior", action: function)
+                            .frame(width: 75.0, height: 35.0)
+                            .greenify()
+                            .padding(.leading, 25.0)
                         
                         Spacer()
-                    } else{
+                    } else {
                         Button("Salvar Alterações"){
                             save()
                             self.presentationMode.wrappedValue.dismiss()
                         }
                         .frame(width: 200, height: 40)
-                        .buttonStyle(PlainButtonStyle())
-                        .foregroundColor(.white)
-                        .background(Color("Background"))
-                        .cornerRadius(5)
+                        .greenify()
                     }
                 }
                 .onDisappear() {
@@ -123,16 +116,15 @@ struct EditarHistorias: View {
                 .sheet(isPresented: $adicionarImagem, onDismiss: loadImage) {
                     ImagePicker(image: self.$inputImage)
                 }
-                //Spacer()
             }
             
             //.navigationTitle("Editar História")
             // TODO: Arranjar um jeito de esconder quando esse botao quando necessario
             if editando {
-            self.navigationBarItems(trailing:
-                                    Button("Cancelar"){
-                                        presentationMode.wrappedValue.dismiss()
-                                    })
+                self.navigationBarItems(trailing:
+                                            Button("Cancelar"){
+                                                presentationMode.wrappedValue.dismiss()
+                                            })
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

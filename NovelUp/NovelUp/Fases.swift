@@ -15,13 +15,27 @@ struct Fases {
     
     static let explicacaoFase = [
     """
-        Esta fase é baseada  no método Story Spine, muito utilizado pela Pixar. Ele foi desenvolvido por Kenn Adams e permite que você crie uma história completa com algumas poucas frases. É um ótimo primeiro passo para que você consiga criar e visualizar pontos chave da sua narrativa. Vamos tentar?
+        Esta fase é baseada  no método Story Spine, muito utilizado pela Pixar. Ele foi desenvolvido por Kenn Adams e permite que você crie uma história completa com algumas poucas frases.
+
+        É um ótimo primeiro passo para que você consiga criar e visualizar pontos chave da sua narrativa.
+
+        Vamos tentar?
     """,
     """
-        Uhuuuu! Você chegou na fase 2!! Muito Bom!! A partir daqui, você vai desenvolver um pouco mais a narrativa da história que você criou na fase 1. Essa fase foi pensada para que você pegue os elementos chave da sua história e incremente eles um pouco mais. Essa história vai ficar incrível!!
+        Uhuuuu! Você chegou na fase 2!! Muito Bom!!
+
+        A partir daqui, você vai desenvolver um pouco mais a narrativa da história que você criou na fase 1.
+
+        Essa fase foi pensada para que você pegue os elementos chave da sua história e incremente eles um pouco mais.
+
+        Essa história vai ficar incrível!!
     """,
     """
-        Ebaaaaa!! Tá quase acabando! Essa vai ser a melhor história de todas! Você escreve muito bem sabia? Parabéns por chegar na fase 3. Estamos na reta final. Agora é hora de dar vida a esse universo maravilhoso  que você tem desenvolvido. É nessa fase que você vai descrever detalhadamente o seu personagem principal, o mundo em que ele vive, seus amigos, e também como ele encontrou e resolveu todos os problemas e desafios que você tinha criado nas fases anteriores. Ela é a versão final da sua história. Já posso sentir o cheirinho de história boa saindo do forno!! Manda bala!
+        Ebaaaaa!! Tá quase acabando! Essa vai ser a melhor história de todas! Você escreve muito bem sabia? Parabéns por chegar na fase 3.
+
+        Estamos na reta final. Agora é hora de dar vida a esse universo maravilhoso  que você tem desenvolvido. É nessa fase que você vai descrever detalhadamente o seu personagem principal, o mundo em que ele vive, seus amigos, e também como ele encontrou e resolveu todos os problemas e desafios que você tinha criado nas fases anteriores. Ela é a versão final da sua história.
+
+        Já posso sentir o cheirinho de história boa saindo do forno!! Manda bala!
     """
     ]
     
