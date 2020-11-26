@@ -24,11 +24,17 @@ struct ContentView: View {
     var body: some View {
         NavigationView{
             List {
-                botaoCriarHistoria(viewModel: viewModel, function: {
-                    viewModel.objectWillChange.send()
-                    viewModel.addItem(context: viewContext)
-                    escrever.toggle()
-                })
+                ZStack{
+                    botaoCriarHistoria(viewModel: viewModel, function: {
+                        viewModel.objectWillChange.send()
+                        viewModel.addItem(context: viewContext)
+                        escrever.toggle()
+                    })
+                    NavigationLink(destination: LaunchScreen()){
+                    }.disabled(true)
+                }
+                
+                
                 /*.environment(\.managedObjectContext, viewContext)*/
                 ForEach(historias.filter {
                     searchBar.text.isEmpty || $0.title!.localizedStandardContains(searchBar.text)
@@ -45,12 +51,12 @@ struct ContentView: View {
                     }
                 }
             }
-            .fullScreenCover(isPresented: $escrever, content:{
-                HistoriaView(viewModel: viewModel, historia: viewModel.historiaModel.last!)
-            })
             .navigationTitle("Histórias")
             .add(self.searchBar)
         }
+        .fullScreenCover(isPresented: $escrever, content:{
+            HistoriaView(viewModel: viewModel, historia: viewModel.historiaModel.last!)
+        })
     }
 }
 
