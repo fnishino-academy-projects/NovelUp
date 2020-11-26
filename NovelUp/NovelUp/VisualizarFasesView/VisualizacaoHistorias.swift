@@ -14,7 +14,9 @@ struct VisualizacaoHistoria : View {
     var historia : History
     
     var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
-
+    let  mensagemSinopse = "A sinopse ainda não foi escrita"
+    let  mensagemGenero = "Gênero ainda não definido"
+    let  mensagemTag = "Nenhuma tag definida"
     var body: some View {
         
         ZStack{
@@ -35,20 +37,20 @@ struct VisualizacaoHistoria : View {
                 VStack(alignment: .leading){
                     Text(LocalizedStringKey("Sinopse:"))
                     
-                    Text(historia.synopsis ?? "A sinopse ainda não foi escrita")
+                    Text(historia.synopsis ?? NSLocalizedString(mensagemSinopse, comment: ""))
                         .frame(height: 80.0)
                         .multilineTextAlignment(.leading)
                         .padding(.leading, 8)
                         .padding(.bottom, 6)
                     
                     Text(LocalizedStringKey("Gênero:")).padding(.bottom, 8)
-                    Text(historia.genre ?? "Gênero ainda não definido")
+                    Text(historia.genre ?? NSLocalizedString(mensagemGenero, comment: ""))
                         .multilineTextAlignment(.leading)
                         .padding(.leading, 8)
                         .padding(.bottom, 6)
                     
                     Text(LocalizedStringKey("Tags:")).padding(.bottom, 8)
-                    Text(historia.tags ?? "Nenhuma tag definida")
+                    Text(historia.tags ?? NSLocalizedString(mensagemTag, comment: ""))
                         .multilineTextAlignment(.leading)
                         .lineLimit(1)
                         .padding(.leading, 8)

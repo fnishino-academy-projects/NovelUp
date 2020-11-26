@@ -16,13 +16,13 @@ struct botaoVisualizarHistoria: View {
     let temFoto:Bool
     let numeroPalavras = "??" //Adicionar um atributo a History informado a quantidade de palavras, sendo inicializado como um opcional
     let progresso = ["Fase1":7.0, "Fase2":9.0, "Fase3": 4.0]
-    let dataCriacao: Date
+    let dataCriacao: String
     let progress:String = "Blá"
     let id: UUID = UUID()
     
     init(_ hist: History) {
         titulo = hist.title ?? "Sem título"
-        dataCriacao = hist.creationDate!
+        dataCriacao = hist.creationDate!.formatoData()
         //progresso = hist.historyProgress  Verificar pq Progress é do tipo String
         temFoto = true //Adicionar um atributo a History informando se tem ou não foto. default: false.
         image = Image.init(data: hist.image, placeholder: "NVerde")
@@ -66,7 +66,7 @@ struct botaoVisualizarHistoria: View {
                     .foregroundColor(Color("TextColor"))
                     .padding(.bottom, 0.05)
                     .padding(.leading, 15)
-                Text("Data de criação: \(dataCriacao.formatoData())")
+                Text(NSLocalizedString("Data de criação: ", comment: "") + dataCriacao)
                     .font(.system(size: 12, design: .default))
                     .foregroundColor(Color("TextColor"))
                     .padding(.bottom, 4)

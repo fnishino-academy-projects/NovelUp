@@ -40,7 +40,7 @@ struct ContentView: View {
                     }
                 }
             }
-            .navigationTitle(LocalizedStringKey("Histórias"))
+            .navigationTitle("Histórias")
             .add(self.searchBar)
         }
     }

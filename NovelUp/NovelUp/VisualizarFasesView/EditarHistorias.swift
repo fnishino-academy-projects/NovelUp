@@ -15,7 +15,21 @@ struct EditarHistorias: View {
     
     var historia : History
     
-    let generos = ["","Ação", "Aventura", "Comédia", "Drama", "Fantasia", "Ficção", "Ficção Científica", "Mistério", "Poesia", "Policial", "Romance", "Suspense", "Terror", "Tragédia"]
+    let generos = ["",
+                   NSLocalizedString("Ação", comment: ""),
+                   NSLocalizedString("Aventura", comment: ""),
+                   NSLocalizedString("Comédia", comment: ""),
+                   NSLocalizedString("Drama", comment: ""),
+                   NSLocalizedString("Fantasia", comment: ""),
+                   NSLocalizedString("Ficção", comment: ""),
+                   NSLocalizedString("Ficção Científica", comment: ""),
+                   NSLocalizedString("Mistério", comment: ""),
+                   NSLocalizedString("Poesia", comment: ""),
+                   NSLocalizedString("Policial", comment: ""),
+                   NSLocalizedString("Romance", comment: ""),
+                   NSLocalizedString("Suspense", comment: ""),
+                   NSLocalizedString("Terror", comment: ""),
+                   NSLocalizedString("Tragédia", comment: "")]
     
     @State private var generosIndex = 0
     @State private var adicionarImagem:Bool = false
