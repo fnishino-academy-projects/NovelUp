@@ -15,10 +15,10 @@ struct botaoVisualizarHistoria: View {
     let titulo:String
     let temFoto:Bool
     //let numeroPalavras = "??" //Adicionar um atributo a History informado a quantidade de palavras, sendo inicializado como um opcional
-    let progresso = ["Fase1":7.0, "Fase2":9.0, "Fase3": 4.0]
+    let progresso : [String:Float]
     let dataCriacao: Date?
     let progress:String = "Blá"
-    let numPalavras:Int
+    let numPalavras:Float
     let id: UUID = UUID()
     
 
@@ -28,7 +28,9 @@ struct botaoVisualizarHistoria: View {
         //progresso = hist.historyProgress  Verificar pq Progress é do tipo String
         temFoto = false //Adicionar um atributo a History informando se tem ou não foto. default: false.
         image = Image.init(data: hist.image, placeholder: "NVerde")
-        numPalavras = botaoVisualizarHistoria.contarPalavras(hist)
+        let temp = botaoVisualizarHistoria.contarPalavras(hist)
+        numPalavras = temp["palavras"]!
+        progresso = ["Fase1":temp["Fase1"]!, "Fase2":temp["Fase2"]!, "Fase3": temp["Fase3"]!]
     }
 
     var body: some View {
@@ -46,7 +48,7 @@ struct botaoVisualizarHistoria: View {
                 Text(titulo)
                     .font(.system(size: 20, weight: .bold, design: .default))
                     .foregroundColor(Color("TextColor"))
-                Text("Nº Palavras: "+String(numPalavras))
+                Text("Nº Palavras: "+String(Int(numPalavras)))
                     .font(.system(size: 12, design: .default))
                     .foregroundColor(Color("TextColor"))
                 Text("Data de criação \(dataCriacao!.formatoData())")
@@ -71,18 +73,23 @@ struct botaoVisualizarHistoria: View {
         //.border(Color("BorderButton"), width: 1)
     }
     
-    static private func contarPalavras(_ historia:History)->Int{
+    static private func contarPalavras(_ historia:History)->[String:Float]{
         var temp = ""
-        var qtd:Int = 0
+        var qtd:Float = 0.0
+        var count:Float = 0
+        var fase:[Int:Float] = [1:0.0,2:0.0,3:0.0]
         
         for n in 1...3{
             for cell in ((historia.pages?.filter({($0 as! Page).id == n}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell]) {
                 temp = cell.content!
-                qtd = qtd + temp.split(separator: " ").count
+                count = cell.isFinished ? count + 1.0 : count
+                qtd = qtd + Float(temp.split(separator: " ").count)
             }
+            fase[n] = count
+            count = 0
         }
         
-        return qtd
+        return ["palavras":qtd, "Fase1": fase[1]!, "Fase2": fase[2]!, "Fase3": fase[3]!]
     }
 }
 
