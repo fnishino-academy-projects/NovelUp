@@ -39,6 +39,7 @@ struct EditarHistorias: View {
     @State private var titulo : String = ""
     @State private var sinopse : String = ""
     @State private var tags : String = ""
+    var function : () -> Void
     
     var body: some View {
         NavigationView{
@@ -65,10 +66,9 @@ struct EditarHistorias: View {
                         Image(systemName: "plus.circle")
                         Text(LocalizedStringKey("Alterar Imagem"))
                     })
-                }//Vstack da imagem acaba aqui
+                }
                 
                 VStack(alignment: .leading){
-                    //Título comça aqui
                     Text(LocalizedStringKey("Título:"))
                         .multilineTextAlignment(.center)
                         .padding(.bottom,5)
@@ -76,9 +76,8 @@ struct EditarHistorias: View {
                     TextField(historia.title ?? "Escreva um título", text: $titulo)
                         .frame(width: 400, height: 30)
                         .padding(.leading, 8)
-                        .border(Color.gray)//Termina aqui o título
-                    
-                    //Começa aqui a sinopse
+                        .border(Color.gray)
+    
                     Text(LocalizedStringKey("Sinopse:"))
                     TextEditor(text: $sinopse)
                         .frame(height: 60.0)
@@ -86,8 +85,8 @@ struct EditarHistorias: View {
                         .padding(.bottom, 5)
                         .padding(.leading, 8)
                         .border(Color.gray)
-                    //Sinopse acaba aqui
-                    Text(LocalizedStringKey("Gênero:"))//Genero começa aqui
+            
+                    Text(LocalizedStringKey("Gênero:"))
                     
                     Picker(selection: $generosIndex, label: Text("Selecionar gênero")) {
                         ForEach(0 ..< generos.count) {
@@ -95,8 +94,6 @@ struct EditarHistorias: View {
                         }
                     }
                     .frame(width: 400, height: 150, alignment: /*@START_MENU_TOKEN@*/.center/*@END_MENU_TOKEN@*/)
-                    //Picker termina aqui
-                    //TagLocalizada começa aqui
                     Text(LocalizedStringKey("Tags:"))
                         .padding(.bottom, 5)
                     TextField("Tag1, Tag2, Tag3, ...", text: $tags)
@@ -104,32 +101,24 @@ struct EditarHistorias: View {
                         .multilineTextAlignment(.leading)
                         .padding(.bottom, 5)
                         .border(Color.gray)
-                    //Termina aqui a tag
-                }// VStack das infos acaba aqui
+                }
                 .padding(20)
-                
-                HStack{
+
+                HStack {
                     if !editando {
                         ZStack{
                             RoundedRectangle(cornerRadius: 5.0)
                                 .frame(width: 75.0, height: 35.0)
                                 .foregroundColor(Color("Background"))
-                            Button("Anterior"){
-                                //Voltar para a fase anterior, seja lá como.
-                            }
-                            .foregroundColor(.white)
+                            Button("Anterior", action: function)
+                                .foregroundColor(.white)
                         }
                         .padding(.leading, 25.0)
                         
                         Spacer()
                     } else{
                         Button(LocalizedStringKey("Salvar Alterações")){
-                            historia.updateTitle(title: titulo)
-                            historia.updateSinopse(sinopse: sinopse)
-                            historia.updateGenre(genero: generos[generosIndex])
-                            historia.updateTags(tags: tags)
-                            historia.updateImage(imagem: inputImage)
-                            try? viewContext.save()
+                            save()
                             self.presentationMode.wrappedValue.dismiss()
                         }
                         .frame(width: 200, height: 40)
@@ -139,7 +128,9 @@ struct EditarHistorias: View {
                         .cornerRadius(5)
                     }
                 }
-                
+                .onDisappear() {
+                    save()
+                }
                 .sheet(isPresented: $adicionarImagem, onDismiss: loadImage) {
                     ImagePicker(image: self.$inputImage)
                 }
@@ -147,10 +138,13 @@ struct EditarHistorias: View {
             }
             
             //.navigationTitle("Editar História")
-            .navigationBarItems(trailing:
+            // TODO: Arranjar um jeito de esconder quando esse botao quando necessario
+            if editando {
+            self.navigationBarItems(trailing:
                                     Button("Cancelar"){
                                         presentationMode.wrappedValue.dismiss()
                                     })
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .edgesIgnoringSafeArea(.all)
@@ -160,6 +154,15 @@ struct EditarHistorias: View {
     func loadImage() {
         guard let inputImage = inputImage else { return }
         image = Image(uiImage: inputImage)
+    }
+    
+    func save() {
+        historia.updateTitle(title: titulo)
+        historia.updateSinopse(sinopse: sinopse)
+        historia.updateGenre(genero: generos[generosIndex])
+        historia.updateTags(tags: tags)
+        historia.updateImage(imagem: inputImage)
+        try? viewContext.save()
     }
     
 }

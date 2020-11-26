@@ -11,36 +11,34 @@ let sizes = [8, 9, 12]
 
 struct botaoCriarHistoria : View {
     @Environment(\.managedObjectContext) private var viewContext //Talvez isso saia daqui quando MVVM estiver integrado\
+
+    var viewModel : HistoriaViewModel
+    var function : () -> Void
     
-    @FetchRequest(
-        sortDescriptors: [NSSortDescriptor(keyPath: \History.creationDate, ascending: true)],
-        animation: .default)
-    private var historias: FetchedResults<History>
-    
-    
-    @ObservedObject var viewModel : HistoriaViewModel
-    
-    var body: some View{
+    var body: some View {
+
         HStack{
             Image(systemName: "plus")
                 .resizable()
-                .frame(width: 25, height: 25, alignment: .center)
+                .frame(width: 30, height: 30, alignment: .center)
                 .foregroundColor(Color("TextColor"))
                 .padding(20)
                 .background(Color("BackgroundPhoto"))
-                .border(Color("BorderPhoto"), width: 1)
-            
-            //Botão localizado
-            Button(LocalizedStringKey("Criar nova história")){
-                viewModel.objectWillChange.send()
-                viewModel.addItem(context: viewContext)
-            }
+                //.border(Color("BorderPhoto"), width: 1)
+   
+            Button(LocalizedStringKey("Criar nova história"), action: function)
             .font(.system(size: 25, weight: .bold, design: .default))
             .foregroundColor(Color("TextColor"))
             .padding(15)
         }
         .padding(15)
         .background(Color("BackgroundView"))
-        .border(Color("BorderButton"), width: 1)
+        //.border(Color("BorderButton"), width: 1)
     }
 }
+//
+//struct BB: PreviewProvider {
+//    static var previews: some View {
+//        botaoCriarHistoria(viewModel: HistoriaViewModel()).environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
+//    }
+//}

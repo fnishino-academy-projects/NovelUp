@@ -32,6 +32,7 @@
 		1C83E99525548CBF00E9BCBA /* botaoVisualizarHistoria.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C83E99425548CBF00E9BCBA /* botaoVisualizarHistoria.swift */; };
 		1CBE1B4F255B140300722951 /* EditarHistorias.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CBE1B4E255B140300722951 /* EditarHistorias.swift */; };
 		1CBE1B52255B183400722951 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CBE1B51255B183400722951 /* ImagePicker.swift */; };
+		E2EB642B256ECE1200F7E060 /* Bool+NumericValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2EB642A256ECE1100F7E060 /* Bool+NumericValue.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -63,6 +64,7 @@
 		1C83E99425548CBF00E9BCBA /* botaoVisualizarHistoria.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = botaoVisualizarHistoria.swift; sourceTree = "<group>"; };
 		1CBE1B4E255B140300722951 /* EditarHistorias.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditarHistorias.swift; sourceTree = "<group>"; };
 		1CBE1B51255B183400722951 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
+		E2EB642A256ECE1100F7E060 /* Bool+NumericValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bool+NumericValue.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -105,6 +107,7 @@
 				1C17C84A25474EC00034B45D /* NovelUpApp.swift */,
 				009E7BE3256C2B7F005DC586 /* Image.swift */,
 				1C17C88D2548B4370034B45D /* HistoriaView.swift */,
+				E2EB642A256ECE1100F7E060 /* Bool+NumericValue.swift */,
 				1C7801C0254B4BC100426C51 /* PopUp.swift */,
 				1C17C84C25474EC00034B45D /* ContentView.swift */,
 				1C17C84E25474EC10034B45D /* Assets.xcassets */,
@@ -258,6 +261,7 @@
 				1C7F550425531DD400FAC0C7 /* SearchBar.swift in Sources */,
 				000092CE255C7CE400FA10E8 /* Fases.swift in Sources */,
 				1C17C885254899C90034B45D /* botaoCriarHistoria.swift in Sources */,
+				E2EB642B256ECE1200F7E060 /* Bool+NumericValue.swift in Sources */,
 				000092D6255C802400FA10E8 /* ViewModel.swift in Sources */,
 				009925C9254B60350054619E /* History+CoreDataClass.swift in Sources */,
 				000092C5255C7A3C00FA10E8 /* Formatter.swift in Sources */,

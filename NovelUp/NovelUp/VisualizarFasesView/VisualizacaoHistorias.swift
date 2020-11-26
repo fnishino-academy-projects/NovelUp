@@ -11,74 +11,97 @@ import CoreData
 struct VisualizacaoHistoria : View {
     
     @State var editarTela = false
+    @State var escreverTela = false
     var historia : History
+    var viewModel : HistoriaViewModel
     
-    var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
+    var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 4)]
     let  mensagemSinopse = "A sinopse ainda não foi escrita"
     let  mensagemGenero = "Gênero ainda não definido"
     let  mensagemTag = "Nenhuma tag definida"
+                    
     var body: some View {
         
-        ZStack{
+        
+        VStack{
+            //Spacer()
             VStack{
-                Spacer()
-                VStack(alignment: .center){
-                    Text(historia.title ?? "Sem título")
-                        
-                        .font(.title2)
-                        .fontWeight(.regular)
-                        .multilineTextAlignment(.center)
-                    Image.init(data: historia.image, placeholder: "Teste")
-                        .resizable()
-                        .frame(width: 100, height: 175, alignment: .center)
-                        .padding(8)
-                }
+                Text(historia.title ?? "Sem título")
+                    
+                    .font(.title)
+                    .fontWeight(.regular)
+                    .multilineTextAlignment(.center)
+                Image.init(data: historia.image, placeholder: "Teste")
+                    .resizable()
+                    .frame(width: 200, height: 200, alignment: .center)
+                    .padding(8)
+            }
+            HStack{
                 
                 VStack(alignment: .leading){
-                    Text(LocalizedStringKey("Sinopse:")) //Label Sinopse localizada, sem modifiers
+                    Text(LocalizedStringKey("Sinopse:"))
+                        .font(.system(size: 18, weight: .bold, design: .default))
+                        .padding(.leading, 18)
                     
-                    Text(historia.synopsis ?? NSLocalizedString(mensagemSinopse, comment: ""))//Sinopse com mensagem localizada
+                    Text(historia.synopsis ?? NSLocalizedString(mensagemSinopse, comment: ""))
                         .frame(height: 80.0)
                         .multilineTextAlignment(.leading)
-                        .padding(.leading, 8)
+                        .padding(.leading, 23)
                         .padding(.bottom, 6)
-                    //Acaba aqui a sinopse
                     
-                    Text(LocalizedStringKey("Gênero:")).padding(.bottom, 8) //Gênero localizado com um padding
-                    
-                    Text(historia.genre ?? NSLocalizedString(mensagemGenero, comment: ""))//Gênero com mensagem localizada
+                    Text(LocalizedStringKey("Gênero:")).padding(.bottom, 8)
+                        .font(.system(size: 18, weight: .bold, design: .default))
+                        .padding(.leading, 18)
+                    Text(historia.genre ?? NSLocalizedString(mensagemGenero, comment: ""))
                         .multilineTextAlignment(.leading)
-                        .padding(.leading, 8)
+                        .padding(.leading, 23)
                         .padding(.bottom, 6)
-                    //Acaba aqui o gênero
-                    
-                    Text(LocalizedStringKey("Tags:")).padding(.bottom, 8) // Tag localizada com padding
-                    
-                    Text(historia.tags ?? NSLocalizedString(mensagemTag, comment: ""))//Tags com mensagem localizada
+
+                    Text(LocalizedStringKey("Tags:")).padding(.bottom, 8)
+                        .font(.system(size: 18, weight: .bold, design: .default))
+                        .padding(.leading, 18)
+                        .padding(.top, 18)
+                    Text(historia.tags ?? NSLocalizedString(mensagemTag, comment: ""))
                         .multilineTextAlignment(.leading)
                         .lineLimit(1)
-                        .padding(.leading, 8)
+                        .padding(.leading, 23)
                         .padding(.bottom, 6)
-                    //Acaba aqui a tag
                     
-                }.padding(20) //Acaba a Vstack com as infos
-                
-                List{
-                    ForEach(fases){ fase in
-                        NavigationLink(destination: Text("Fase \(fase.id)")){
-                            HStack{
-                                Text("Fase \(fase.id)")
-                                Spacer()
-                                Text("\(fase.etapas) / \(fase.etapasCompletas)")
-                                
-                            }
-                        }
+                }
+                Spacer()
+            }.padding(20)
+            
+            
+            List{
+                ForEach(fases){ fase in
+                    HStack{
+                        Text("Fase \(fase.id)")
+                            .padding(.leading,18)
+                        Spacer()
+                        //Text("\(fase.etapas) / \(fase.etapasCompletas)")
+                        ProgressView(value: (fase.etapasCompletas), total: (fase.etapas))
+                            .accentColor(Color("Background"))
+                            .frame(width:100)
+                            .padding(.trailing, 18)
+                        
                     }
-                } //Acaba a lista
-            } //Acaba a VStack superior
+                    
+                }
+            }
+            
+            Button("Teste") {
+                escreverTela = true
+            }
+            }
             .fullScreenCover(isPresented: $editarTela, content:{
-                EditarHistorias(historia: historia, editando: true)
+                // TODO: teste condicional para determinar qual das view apresentar em fullscreen
+                EditarHistorias(historia: historia, editando: true, function: {  })
             })
+//            .fullScreenCover(isPresented: $escreverTela, content:{
+//                HistoriaView(viewModel: viewModel, historia: historia)
+//            })
+//
+            .navigationBarTitleDisplayMode(.inline)
             .navigationBarItems(trailing:
                                     HStack{
                                         Button(action: {
@@ -104,33 +127,24 @@ struct VisualizacaoHistoria : View {
                                                 .foregroundColor(.gray)
                                         })
                                         
-                                        
-                                    })//Acaba o navigation
+                    
+                                    })
             
-        }//Acaba a Zstack
+            
+        }
     }
-}
-
-struct Fase: Identifiable {
-    var id: Int
-    var etapas:Int
-    var etapasCompletas: Int
-    // Colocar a fase do banco de dados salva aqui
-}
-
-struct teste:View {
-    @Environment(\.presentationMode) var presentationMode
-    var body: some View{
-        Text("Oi")
-            .onTapGesture {
-                presentationMode.wrappedValue.dismiss()
-            }
+    
+    struct Fase: Identifiable {
+        var id: Int
+        var etapas:Float
+        var etapasCompletas: Float
+        // Colocar a fase do banco de dados salva aqui
     }
-}
+
 /*
  struct VisualizacaoHistoria_Previews: PreviewProvider {
  static var previews: some View {
- VisualizacaoHistoria(historia: History).environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
+ VisualizacaoHistoria(historia:).environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
  }
  }
  */
