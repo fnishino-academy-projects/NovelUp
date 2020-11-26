@@ -54,6 +54,9 @@ struct HistoriaView : View {
     var viewModel : HistoriaViewModel
     var historia : History
     @State var fimHistoria : Bool = false
+    @State var mostrarDica = false
+    @State var tituloDica:String = "Ops :("
+    @State var mensagemDica: String = "Ainda estamos trabalhando nessa função."
     
     init(viewModel: HistoriaViewModel, historia: History) {
         self.viewModel = viewModel
@@ -77,7 +80,12 @@ struct HistoriaView : View {
                         ScrollView {
                             VStack {
                                 ForEach((historia.pages?.filter({($0 as! Page).id == historia.lastViewedPage}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell], id: \.self) { cell in
-                                    CellView(cell: cell)
+                                    CellView(cell: cell, {
+                                        //print("Oi")
+                                        tituloDica = cell.label!
+                                        mensagemDica = cell.tip!
+                                        mostrarDica.toggle()
+                                    })
                                 }
                             }
                         }
@@ -129,16 +137,22 @@ struct HistoriaView : View {
                                             presentationMode.wrappedValue.dismiss() })
             }
         }
+        .alert(isPresented: $mostrarDica) {
+            //PopUp(mostrar: $mostrarDica, Titulo: tituloDica, Mensagem: mensagemDica)
+           //                .edgesIgnoringSafeArea(.all)
+            Alert(title: Text(tituloDica), message: Text(mensagemDica).font(.title), dismissButton: .default(Text("Fechar")))
+        }
     }
 }
 
 struct CellView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @State private var cell : TextCell
-    
+    private var mostrarDica: () -> Void
     // https://stackoverflow.com/questions/56691630/swiftui-state-var-initialization-issue
-    init(cell: TextCell) {
+    init(cell: TextCell, _ dica: @escaping () -> Void) {
         _cell = State(initialValue: cell)
+        mostrarDica = dica
     }
     
     var body : some View {
@@ -146,7 +160,7 @@ struct CellView: View {
             HStack {
                 Text(cell.label!)
                 Spacer()
-                Button(action: { print("Dica \(cell.id)" )}) {
+                Button(action: mostrarDica) {
                     Image(systemName: "questionmark.circle")
                         .renderingMode(.template)
                         .foregroundColor(.black)
@@ -167,6 +181,11 @@ struct CellView: View {
             }
             
         }.padding(.bottom, 30)
+        
+//        if mostrarDica{
+//            PopUp(mostrar: $mostrarDica, Titulo: "Ops :(", Mensagem: "Ainda estamos trabalhando nessa função.")
+//                .edgesIgnoringSafeArea(.all)
+//        }
         
     }
     

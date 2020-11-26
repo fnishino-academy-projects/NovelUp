@@ -28,16 +28,16 @@ struct PopUp: View{
                     .padding(.leading)
                     .multilineTextAlignment(.leading)
                     .frame(width: 240.0, height: 35.0, alignment: .leading)
-                    .background(Color.green.opacity(0.9), alignment: .center)
+                    .background(Color("Background").opacity(0.9), alignment: .center)
                     .font(.title2)
-                    .border(Color.green.opacity(1), width: 3)
+                    .border(Color("Background").opacity(1), width: 3)
                 
                 Text(Mensagem)
                     .padding()
                     .multilineTextAlignment(.leading)
                     .frame(width: 280.0)
                     .background(Color.white.opacity(1), alignment: .center)
-                    .border(Color.gray.opacity(0.6), width: 3)
+                    //.border(Color.gray.opacity(0.6), width: 3)
                     
             }
             
@@ -49,12 +49,12 @@ struct PopUp: View{
                 Image(systemName: "xmark")
                     .frame(width: 38.0, height: 35.0, alignment: .center)
                     .foregroundColor(.black)
-                    .background(Color.green.opacity(1), alignment: .center)
+                    .background(Color("Background").opacity(1), alignment: .center)
                     .cornerRadius(5)
                 
             }
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.black.opacity(0.65).onTapGesture{
+        .background(Color("launch").opacity(0.5).onTapGesture{
             withAnimation{
                 mostrar.toggle()
             }
