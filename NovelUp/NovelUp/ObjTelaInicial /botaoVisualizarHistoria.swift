@@ -14,10 +14,11 @@ struct botaoVisualizarHistoria: View {
     var image:Image = Image("teste")
     let titulo:String
     let temFoto:Bool
-    let numeroPalavras = "??" //Adicionar um atributo a History informado a quantidade de palavras, sendo inicializado como um opcional
+    //let numeroPalavras = "??" //Adicionar um atributo a History informado a quantidade de palavras, sendo inicializado como um opcional
     let progresso = ["Fase1":7.0, "Fase2":9.0, "Fase3": 4.0]
     let dataCriacao: Date?
     let progress:String = "Blá"
+    let numPalavras:Int
     let id: UUID = UUID()
     
 
@@ -27,6 +28,7 @@ struct botaoVisualizarHistoria: View {
         //progresso = hist.historyProgress  Verificar pq Progress é do tipo String
         temFoto = false //Adicionar um atributo a History informando se tem ou não foto. default: false.
         image = Image.init(data: hist.image, placeholder: "NVerde")
+        numPalavras = botaoVisualizarHistoria.contarPalavras(hist)
     }
 
     var body: some View {
@@ -44,7 +46,7 @@ struct botaoVisualizarHistoria: View {
                 Text(titulo)
                     .font(.system(size: 20, weight: .bold, design: .default))
                     .foregroundColor(Color("TextColor"))
-                Text("Nº Palavras: "+String(numeroPalavras))
+                Text("Nº Palavras: "+String(numPalavras))
                     .font(.system(size: 12, design: .default))
                     .foregroundColor(Color("TextColor"))
                 Text("Data de criação \(dataCriacao!.formatoData())")
@@ -67,6 +69,20 @@ struct botaoVisualizarHistoria: View {
         .frame(width: 350, height: 100)
         .background(Color("BackgroundView"))
         //.border(Color("BorderButton"), width: 1)
+    }
+    
+    static private func contarPalavras(_ historia:History)->Int{
+        var temp = ""
+        var qtd:Int = 0
+        
+        for n in 1...3{
+            for cell in ((historia.pages?.filter({($0 as! Page).id == n}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell]) {
+                temp = cell.content!
+                qtd = qtd + temp.split(separator: " ").count
+            }
+        }
+        
+        return qtd
     }
 }
 
