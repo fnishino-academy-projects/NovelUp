@@ -11,28 +11,29 @@ import CoreData
 struct VisualizacaoHistoria : View {
     
     @State var editarTela = false
+    @State var escreverTela = false
     var historia : History
     var viewModel : HistoriaViewModel
     
     var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 4)]
-
+    
     var body: some View {
         
         
+        VStack{
+            //Spacer()
             VStack{
-                //Spacer()
-                VStack{
-                    Text(historia.title ?? "Sem título")
-
-                        .font(.title)
-                        .fontWeight(.regular)
-                        .multilineTextAlignment(.center)
-                    Image.init(data: historia.image, placeholder: "Teste")
-                        .resizable()
-                        .frame(width: 200, height: 200, alignment: .center)
-                        .padding(8)
-                }
-                HStack{
+                Text(historia.title ?? "Sem título")
+                    
+                    .font(.title)
+                    .fontWeight(.regular)
+                    .multilineTextAlignment(.center)
+                Image.init(data: historia.image, placeholder: "Teste")
+                    .resizable()
+                    .frame(width: 200, height: 200, alignment: .center)
+                    .padding(8)
+            }
+            HStack{
                 
                 VStack(alignment: .leading){
                     Text("Sinopse")
@@ -65,35 +66,40 @@ struct VisualizacaoHistoria : View {
                         .padding(.bottom, 6)
                     
                 }
-                    Spacer()
-                }.padding(20)
-                
-                
-                
-                List{
-                    ForEach(fases){ fase in
-                            HStack{
-                                Text("Fase \(fase.id)")
-                                    .padding(.leading,18)
-                                Spacer()
-                                //Text("\(fase.etapas) / \(fase.etapasCompletas)")
-                                ProgressView(value: (fase.etapasCompletas), total: (fase.etapas))
-                                    .accentColor(Color("Background"))
-                                    .frame(width:100)
-                                    .padding(.trailing, 18)
-                                
-
-                            }
+                Spacer()
+            }.padding(20)
+            
+            
+            
+            List{
+                ForEach(fases){ fase in
+                    HStack{
+                        Text("Fase \(fase.id)")
+                            .padding(.leading,18)
+                        Spacer()
+                        //Text("\(fase.etapas) / \(fase.etapasCompletas)")
+                        ProgressView(value: (fase.etapasCompletas), total: (fase.etapas))
+                            .accentColor(Color("Background"))
+                            .frame(width:100)
+                            .padding(.trailing, 18)
                         
                     }
-                }
-                NavigationLink(destination: HistoriaView(viewModel: viewModel, historia: historia)) {
-                Text("Teste")
+                    
                 }
             }
+            
+            Button("Teste") {
+                escreverTela = true
+            }
+            }
             .fullScreenCover(isPresented: $editarTela, content:{
-                EditarHistorias(historia: historia, editando: true)
+                // TODO: teste condicional para determinar qual das view apresentar em fullscreen
+                EditarHistorias(historia: historia, editando: true, function: {  })
             })
+//            .fullScreenCover(isPresented: $escreverTela, content:{
+//                HistoriaView(viewModel: viewModel, historia: historia)
+//            })
+//
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarItems(trailing:
                                     HStack{
@@ -120,24 +126,24 @@ struct VisualizacaoHistoria : View {
                                                 .foregroundColor(.gray)
                                         })
                                         
-
+                                        
                                     })
             
-        
+            
+        }
     }
-}
-
-struct Fase: Identifiable {
-    var id: Int
-    var etapas:Float
-    var etapasCompletas: Float
-    // Colocar a fase do banco de dados salva aqui
-}
+    
+    struct Fase: Identifiable {
+        var id: Int
+        var etapas:Float
+        var etapasCompletas: Float
+        // Colocar a fase do banco de dados salva aqui
+    }
 
 /*
-struct VisualizacaoHistoria_Previews: PreviewProvider {
-    static var previews: some View {
-        VisualizacaoHistoria(historia:).environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
-    }
-}
-*/
+ struct VisualizacaoHistoria_Previews: PreviewProvider {
+ static var previews: some View {
+ VisualizacaoHistoria(historia:).environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
+ }
+ }
+ */

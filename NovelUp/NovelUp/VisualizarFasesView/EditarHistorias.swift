@@ -25,117 +25,116 @@ struct EditarHistorias: View {
     @State private var titulo : String = ""
     @State private var sinopse : String = ""
     @State private var tags : String = ""
+    var function : () -> Void
     
     var body: some View {
         NavigationView{
-        VStack {
-            
             VStack {
                 
-                if image != nil {
-                    image?
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 175, height: 175, alignment: .center)
-                        .padding(.bottom ,3)
-                } else {
-                    Image.init(data: historia.image, placeholder: "NVerde")
-                        .resizable()
-                        .frame(width: 175, height: 175, alignment: .center)
-                        .padding(.bottom ,3)
-                }
-                Button(action: {
-                    adicionarImagem.toggle()
-                },
-                label: {
-                    Image(systemName: "plus.circle")
-                    Text("Alterar Imagem")
-                })
-            }
-            
-            VStack(alignment: .leading){
-                
-                Text("Título")
-                    .multilineTextAlignment(.center)
-                    .padding(.bottom,5)
-                
-                TextField(historia.title ?? "Escreva um título", text: $titulo)
-                    .frame(width: 400, height: 30)
-                    .padding(.leading, 8)
-                    .border(Color.gray)
-                Text("Sinopse")
-                TextEditor(text: $sinopse)
-                    .frame(height: 60.0)
-                    .multilineTextAlignment(.leading)
-                    .padding(.bottom, 5)
-                    .padding(.leading, 8)
-                    .border(Color.gray)
-                
-                Text("Gênero:")
-                
-                Picker(selection: $generosIndex, label: Text("Selecionar gênero")) {
-                    ForEach(0 ..< generos.count) {
-                        Text(self.generos[$0])
-                    }
-                }
-                .frame(width: 400, height: 150, alignment: /*@START_MENU_TOKEN@*/.center/*@END_MENU_TOKEN@*/)
-                //.pickerStyle(MenuPickerStyle())
-                
-                Text("Tags")
-                    .padding(.bottom, 5)
-                TextField("Tag1, Tag2, Tag3, ...", text: $tags)
-                    .padding(.leading, 8)
-                    .multilineTextAlignment(.leading)
-                    .padding(.bottom, 5)
-                    .border(Color.gray)
-                
-            }
-            .padding(20)
-            
-            HStack {
-                if !editando {
-                    ZStack{
-                        RoundedRectangle(cornerRadius: 5.0)
-                            .frame(width: 75.0, height: 35.0)
-                            .foregroundColor(Color("Background"))
-                        Button("Anterior"){
-                            //Voltar para a fase anterior, seja lá como.
-                        }
-                        .foregroundColor(.white)
-                    }
-                    .padding(.leading, 25.0)
+                VStack {
                     
-                    Spacer()
-                } else{
-                    Button("Salvar Alterações"){
-                        historia.updateTitle(title: titulo)
-                        historia.updateSinopse(sinopse: sinopse)
-                        historia.updateGenre(genero: generos[generosIndex])
-                        historia.updateTags(tags: tags)
-                        historia.updateImage(imagem: inputImage)
-                        try? viewContext.save()
-                        self.presentationMode.wrappedValue.dismiss()
+                    if image != nil {
+                        image?
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 175, height: 175, alignment: .center)
+                            .padding(.bottom ,3)
+                    } else {
+                        Image.init(data: historia.image, placeholder: "NVerde")
+                            .resizable()
+                            .frame(width: 175, height: 175, alignment: .center)
+                            .padding(.bottom ,3)
                     }
-                    .frame(width: 200, height: 40)
-                    .buttonStyle(PlainButtonStyle())
-                    .foregroundColor(.white)
-                    .background(Color("Background"))
-                    .cornerRadius(5)
+                    Button(action: {
+                        adicionarImagem.toggle()
+                    },
+                    label: {
+                        Image(systemName: "plus.circle")
+                        Text("Alterar Imagem")
+                    })
                 }
+                
+                VStack(alignment: .leading){
+                    
+                    Text("Título")
+                        .multilineTextAlignment(.center)
+                        .padding(.bottom,5)
+                    
+                    TextField(historia.title ?? "Escreva um título", text: $titulo)
+                        .frame(width: 400, height: 30)
+                        .padding(.leading, 8)
+                        .border(Color.gray)
+                    Text("Sinopse")
+                    TextEditor(text: $sinopse)
+                        .frame(height: 60.0)
+                        .multilineTextAlignment(.leading)
+                        .padding(.bottom, 5)
+                        .padding(.leading, 8)
+                        .border(Color.gray)
+                    
+                    Text("Gênero:")
+                    
+                    Picker(selection: $generosIndex, label: Text("Selecionar gênero")) {
+                        ForEach(0 ..< generos.count) {
+                            Text(self.generos[$0])
+                        }
+                    }
+                    .frame(width: 400, height: 150, alignment: /*@START_MENU_TOKEN@*/.center/*@END_MENU_TOKEN@*/)
+                    //.pickerStyle(MenuPickerStyle())
+                    
+                    Text("Tags")
+                        .padding(.bottom, 5)
+                    TextField("Tag1, Tag2, Tag3, ...", text: $tags)
+                        .padding(.leading, 8)
+                        .multilineTextAlignment(.leading)
+                        .padding(.bottom, 5)
+                        .border(Color.gray)
+                    
+                }
+                .padding(20)
+                
+                HStack {
+                    if !editando {
+                        ZStack{
+                            RoundedRectangle(cornerRadius: 5.0)
+                                .frame(width: 75.0, height: 35.0)
+                                .foregroundColor(Color("Background"))
+                            Button("Anterior", action: function)
+                                .foregroundColor(.white)
+                        }
+                        .padding(.leading, 25.0)
+                        
+                        Spacer()
+                    } else{
+                        Button("Salvar Alterações"){
+                            save()
+                            self.presentationMode.wrappedValue.dismiss()
+                        }
+                        .frame(width: 200, height: 40)
+                        .buttonStyle(PlainButtonStyle())
+                        .foregroundColor(.white)
+                        .background(Color("Background"))
+                        .cornerRadius(5)
+                    }
+                }
+                .onDisappear() {
+                    save()
+                }
+                .sheet(isPresented: $adicionarImagem, onDismiss: loadImage) {
+                    ImagePicker(image: self.$inputImage)
+                }
+                //Spacer()
             }
             
-            .sheet(isPresented: $adicionarImagem, onDismiss: loadImage) {
-                ImagePicker(image: self.$inputImage)
+            //.navigationTitle("Editar História")
+            // TODO: Arranjar um jeito de esconder quando esse botao quando necessario
+            if editando {
+            self.navigationBarItems(trailing:
+                                    Button("Cancelar"){
+                                        presentationMode.wrappedValue.dismiss()
+                                    })
             }
-            //Spacer()
         }
-        
-        //.navigationTitle("Editar História")
-        .navigationBarItems(trailing:
-            Button("Cancelar"){
-                presentationMode.wrappedValue.dismiss()
-            })
-    }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .edgesIgnoringSafeArea(.all)
         
@@ -144,6 +143,15 @@ struct EditarHistorias: View {
     func loadImage() {
         guard let inputImage = inputImage else { return }
         image = Image(uiImage: inputImage)
+    }
+    
+    func save() {
+        historia.updateTitle(title: titulo)
+        historia.updateSinopse(sinopse: sinopse)
+        historia.updateGenre(genero: generos[generosIndex])
+        historia.updateTags(tags: tags)
+        historia.updateImage(imagem: inputImage)
+        try? viewContext.save()
     }
     
 }

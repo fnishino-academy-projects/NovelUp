@@ -112,12 +112,12 @@ struct HistoriaView : View {
                 .frame(maxWidth: UIScreen.main.bounds.size.width, maxHeight: UIScreen.main.bounds.size.height)
                 .navigationTitle("Fase \(historia.lastViewedPage)")
                 .navigationBarTitleDisplayMode(.inline)
-                .navigationBarItems(trailing: Button("Cancelar"){
+                .navigationBarItems(trailing: Button("Sair"){
                                         viewModel.saveContext(context: viewContext)
                                         presentationMode.wrappedValue.dismiss() })
                 .padding(20)
             } else {
-                EditarHistorias(historia: historia, editando: false)
+                EditarHistorias(historia: historia, editando: false, function: { fimHistoria = false })
                     .navigationTitle("\(historia.title!)")
                     .navigationBarTitleDisplayMode(.inline)
                     .navigationBarItems(trailing: Button("Salvar"){
