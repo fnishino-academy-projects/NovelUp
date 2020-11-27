@@ -36,3 +36,98 @@
 "Suspense"            = "Suspense";
 "Terror"              = "Terror";
 "Tragédia"            = "Tragédia";
+
+
+// -------------FASE 1-----------//
+
+
+"Era uma vez…" = "Era uma vez...";
+"Introduza seu personagem e cenário. Explique sobre quem e onde a história se passa." = "Introduza seu personagem e cenário. Explique sobre quem e onde a história se passa.";
+
+"E todo dia…" = "E todo dia…";
+"Conte como é a rotina do seu personagem" = "Conte como é a rotina do seu personagem";
+
+"Até que um dia…" = "Até que um dia…";
+"Crie um acontecimento que quebre a rotina estabelecida." = "Crie um acontecimento que quebre a rotina estabelecida.";
+
+"E por causa disso…" = "E por causa disso…";
+"Quais as consequências que esse acontecimento trouxe?" = "Quais as consequências que esse acontecimento trouxe?";
+"O que seu personagem deve fazer agora?" = "O que seu personagem deve fazer agora?";
+"O objetivo foi concluído, mas e agora?" = "O objetivo foi concluído, mas e agora?";
+
+"Até que finalmente…" = "Até que finalmente…";
+"Este é o clímax da sua história, seu personagem será bem-sucedido ou falhará?" = "Este é o clímax da sua história, seu personagem será bem-sucedido ou falhará?";
+
+"E deste dia em diante…" = "E deste dia em diante…";
+"Uma nova rotina é estabelecida. Que tal dizer qual foi a moral da história?" = "Uma nova rotina é estabelecida. Que tal dizer qual foi a moral da história?";
+
+
+// -------------FASE 2-----------//
+
+
+"Introdução" = "Introdução";
+"Diga ao leitor sobre o mundo em que a história se passa." = "Diga ao leitor sobre o mundo em que a história se passa.";
+
+"Defina a cena" = "Defina a cena";
+"Mostre qual a rotina desse mundo. Não esqueça de descrever a ambientação." = "Mostre qual a rotina desse mundo. Não esqueça de descrever a ambientação.";
+
+"Introduza seu personagem" = "Introduza seu personagem";
+"Além de características físicas, fale também sobre sua personalidade, hábitos e hobbies." = "Além de características físicas, fale também sobre sua personalidade, hábitos e hobbies.";
+
+"Uma série de eventos" = "Uma série de eventos";
+"Algo deve acontecer para tirar seu personagem da rotina." = "Dica, Algo deve acontecer para tirar seu personagem da rotina.";
+
+"Conflitos e obstáculos" = "Conflitos e obstáculos";
+"Não se prenda a obstáculos físicos, trabalhe com o psicológico também. Talvez algum trauma do passado?" = "Não se prenda a obstáculos físicos, trabalhe com o psicológico também. Talvez algum trauma do passado?";
+
+"Reviravolta" = "Reviravolta";
+"Aqui seu personagem pode superar os obstáculos (sozinho ou com ajuda) ou falhar." = "Aqui seu personagem pode superar os obstáculos (sozinho ou com ajuda) ou falhar.";
+
+"Mudança no personagem" = "Mudança no personagem";
+"Como essa reviravolta afetou seu personagem? Talvez ele tenha se tornado mais confiante, ou não…" = "Como essa reviravolta afetou seu personagem? Talvez ele tenha se tornado mais confiante, ou não…";
+
+"Clímax" = "Clímax";
+"Esse é o momento mais importante na jornada do seu personagem. O acontecimento que irá definir o final da sua história." = "Esse é o momento mais importante na jornada do seu personagem. O acontecimento que irá definir o final da sua história.";
+
+"Resolução" = "Resolução";
+"Não conte apenas o final do seu personagem, mas como essa jornada afetou o mundo da sua história." = "Não conte apenas o final do seu personagem, mas como essa jornada afetou o mundo da sua história.";
+
+
+// -------------FASE 3-----------//
+
+
+"O mundo" = "O mundo";
+"Introduza onde sua história se passa. Como ele é, como funciona, em que época estamos?" = "Introduza onde sua história se passa. Como ele é, como funciona, em que época estamos?";
+
+"O personagem" = "O personagem";
+"Além da aparência e personalidade, mostre seu dia a dia, como se sente. Talvez algum dilema que ele enfrente." = "Além da aparência e personalidade, mostre seu dia a dia, como se sente. Talvez algum dilema que ele enfrente.";
+
+"A mudança/oportunidade" = "A mudança/oportunidade";
+"Algo fora do comum deve acontecer. Não precisa ser necessariamente algo ruim." = "Algo fora do comum deve acontecer. Não precisa ser necessariamente algo ruim.";
+
+"O momento de hesitação" = "O momento de hesitação";
+"Algo impede seu personagem de seguir em frente. Sua família? Seus amigos?" = "Algo impede seu personagem de seguir em frente. Sua família? Seus amigos?";
+
+"A decisão" = "A decisão"; 
+"Agora é a hora de tomar atitude para enfrentar a situação fora do comum que você criou antes." = "Agora é a hora de tomar atitude para enfrentar a situação fora do comum que você criou antes.";
+
+"Os conflitos e obstáculos" = "Os conflitos e obstáculos";
+"Nem tudo acontece como queremos. Algo inesperado que dificulte o trajeto do seu personagem. Um inimigo?" = "Nem tudo acontece como queremos. Algo inesperado que dificulte o trajeto do seu personagem. Um inimigo?";
+
+"O apoio" = "O apoio";
+"Um amigo ou um mentor que ajude o seu personagem nessa jornada. Ele não precisa aparecer na cena, talvez alguma lembrança com eles seja o suficiente." = "Um amigo ou um mentor que ajude o seu personagem nessa jornada. Ele não precisa aparecer na cena, talvez alguma lembrança com eles seja o suficiente.";
+
+"A provação" = "A provação";
+#"O momento que irá definir a “vida" ou "morte”. Hora de enfrentar os piores medos do seu personagem." = "O momento que irá definir a “vida" ou "morte”. Hora de enfrentar os piores medos do seu personagem."#
+
+"O resultado" = "O resultado";
+"Como a provação mudou seu personagem? Ele conseguiu o que queria ou falhou?" = "Como a provação mudou seu personagem? Ele conseguiu o que queria ou falhou?";
+
+"O clímax" = "O clímax";
+"Quando tudo parece decidido, vem uma reviravolta. O momento em que seu personagem está prestes a perder o que conquistou até agora." = "Quando tudo parece decidido, vem uma reviravolta. O momento em que seu personagem está prestes a perder o que conquistou até agora.";
+
+"O final da jornada" = "O final da jornada";
+"O que foi conquistado ao final? Como seu personagem está agora?" = "O que foi conquistado ao final? Como seu personagem está agora?";
+
+"As consequências" = "As consequências";
+"Aproveite para fechar todos os pontos da história que você deixou em aberto. Mostre como essa jornada afetou o mundo em volta do personagem." = "Aproveite para fechar todos os pontos da história que você deixou em aberto. Mostre como essa jornada afetou o mundo em volta do personagem.";
