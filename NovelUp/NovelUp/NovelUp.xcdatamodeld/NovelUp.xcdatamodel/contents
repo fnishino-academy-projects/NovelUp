@@ -13,6 +13,7 @@
         <relationship name="pages" toMany="YES" deletionRule="Cascade" destinationEntity="Page" inverseName="fromHistory" inverseEntity="Page"/>
     </entity>
     <entity name="Page" representedClassName="Page" syncable="YES" codeGenerationType="class">
+        <attribute name="etapasCompletas" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="id" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="size" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
         <relationship name="cells" toMany="YES" deletionRule="Cascade" destinationEntity="TextCell" inverseName="fromPage" inverseEntity="TextCell"/>
@@ -28,7 +29,7 @@
     </entity>
     <elements>
         <element name="History" positionX="-3.5" positionY="156.5" width="128" height="133"/>
-        <element name="Page" positionX="226" positionY="101" width="128" height="103"/>
+        <element name="Page" positionX="226" positionY="101" width="128" height="118"/>
         <element name="TextCell" positionX="472.5" positionY="127.5" width="128" height="133"/>
     </elements>
 </model>

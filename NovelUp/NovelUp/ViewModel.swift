@@ -46,6 +46,7 @@ class HistoriaViewModel : ObservableObject {
             let newPage = Page(context: context)
             newPage.id = Int16(i)
             newPage.size = Int16(sizes[i-1])
+            newPage.etapasCompletas = 0
             for j in 1...newPage.size {
                 let newCell = TextCell(context: context)
                 newCell.content = "TextBox \(j)"

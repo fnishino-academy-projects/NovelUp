@@ -8,59 +8,6 @@
 import SwiftUI
 
 struct HistoriaView : View {
-    enum Section : Int {
-        case description = 0
-        case write
-        case read
-        
-        init(index: Int16) {
-            switch index {
-            case 0:
-                self = .description
-            case 1:
-                self = .write
-            default:
-                self = .read
-            }
-        }
-        
-        mutating func changeSection(prev: Bool, fase: Int, showDescription: Bool) -> Bool {
-            if (self.rawValue == 0 && prev && fase == 1) || (self.rawValue == 2 && !prev && fase == 3) {
-                return false
-            }
-            var didChangePage = false
-            
-            let oldSection = self.rawValue
-            let newSection = abs((self.rawValue + powInt(num: -1, power: prev.numericValue)) %% 3)
-            
-            didChangePage = (newSection == 0 && oldSection == 2) || (newSection == 2 && oldSection == 0)
-            
-            let visibilityControl : Bool = SettingsBundle.getOrSetValue(forKey: fase + (didChangePage ? 1 : 0)) ?? true
-            if !visibilityControl {
-                didChangePage = (newSection == 0 && oldSection == 1) ? true : didChangePage
-            }
-            
-            if oldSection == 0 && visibilityControl != showDescription {
-                UserDefaults.getOrSetValue(value: showDescription, forKey: fase)
-            }
-            
-            if fase == 1 && oldSection == 1 && newSection == 0 && !visibilityControl {
-                return false
-            }
-            
-            switch newSection {
-            case 0:
-                self = visibilityControl ? .description : (oldSection == 1 ? .read : .write)
-            case 1:
-                self = .write
-            case 2:
-                self = .read
-            default:
-                print("abacaxi")
-            }
-            return didChangePage
-        }
-    }
     // TODO: Carregar os valores do dicionário assincronamente, atualmente trava a UI.
     @Environment(\.presentationMode) var presentationMode
     @Environment(\.managedObjectContext) private var viewContext
@@ -70,16 +17,18 @@ struct HistoriaView : View {
     @State var mostrarDica = false
     @State var tituloDica:String = "Ops :("
     @State var mensagemDica: String = "Ainda estamos trabalhando nessa função."
-    var viewModel : HistoriaViewModel
-    var historia : History
+    @State var etapasCompletas : Int = 0
+    private var viewModel : HistoriaViewModel
+    private var historia : History
+    private var fases: [Fase_] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
     init(viewModel: HistoriaViewModel, historia: History) {
         self.viewModel = viewModel
         self.historia = historia
         _section = State(initialValue:Section(index: 1))
+        _etapasCompletas = State(initialValue: Int(getPage().etapasCompletas))
     }
     
-    //    private var fases: [Fase_] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
     var body: some View {
         NavigationView {
@@ -96,8 +45,9 @@ struct HistoriaView : View {
                         ScrollView {
                             VStack {
                                 ForEach((historia.pages?.filter({($0 as! Page).id == historia.lastViewedPage}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell], id: \.self) { cell in
-                                    CellView(cell: cell, {
+                                    CellView(cell: cell, action: {newValue in self.etapasCompletas += newValue ? 1 : -1; cell.isFinished = newValue}, {
                                         //print("Oi")
+                                        //etapasCompletas: (historia.pages?.filter({($0 as! Page).id == historia.lastViewedPage}).first as! Page).etapasCompletas
                                         tituloDica = cell.label!
                                         mensagemDica = cell.tip!
                                         mostrarDica.toggle()
@@ -120,8 +70,10 @@ struct HistoriaView : View {
                         Button("Anterior") {
                             viewModel.saveContext(context: viewContext)
                             if section.changeSection(prev: true, fase: Int(historia.lastViewedPage), showDescription: !toggleExplicacao) {
+                                getPage().etapasCompletas = Int16(self.etapasCompletas)
                                 DispatchQueue.global(qos: .userInteractive).async {
                                     historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: false))
+                                    self.etapasCompletas = Int(getPage().etapasCompletas)
                                 }
                             }
                             toggleExplicacao = false
@@ -130,18 +82,17 @@ struct HistoriaView : View {
                         Button((historia.lastViewedPage == 3 && section == .read ? "Finalizar" : "Próxima")) {
                             viewModel.saveContext(context: viewContext)
                             fimHistoria = historia.lastViewedPage == 3 && section == .read
+                            getPage().etapasCompletas = Int16(self.etapasCompletas)
                             if section.changeSection(prev: false, fase: Int(historia.lastViewedPage), showDescription: !toggleExplicacao) {
                                 DispatchQueue.global(qos: .userInitiated).async {
                                     historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: true))
+                                    self.etapasCompletas = Int(getPage().etapasCompletas)
                                 }
                             }
                             toggleExplicacao = false
                             
-                        }.frame(width: 85.0, height: 40.0).greenify()
-                        
-                        
+                        }.frame(width: 85.0, height: 40.0).greenify().disabled(self.etapasCompletas != getPage().size)
                     }
-                    //                .edgesIgnoringSafeArea(.all)
                 }
                 
                 .frame(maxWidth: UIScreen.main.bounds.size.width, maxHeight: UIScreen.main.bounds.size.height)
@@ -166,16 +117,23 @@ struct HistoriaView : View {
             Alert(title: Text(tituloDica), message: Text(mensagemDica).font(.title), dismissButton: .default(Text("Fechar")))
         }
     }
+    
+    func getPage() -> Page {
+        (historia.pages?.filter({($0 as! Page).id == historia.lastViewedPage}).first as! Page)
+    }
 }
 
 struct CellView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @State private var cell : TextCell
     private var mostrarDica: () -> Void
+    private var changeCounter: (Bool) -> Void
+    
     // https://stackoverflow.com/questions/56691630/swiftui-state-var-initialization-issue
-    init(cell: TextCell, _ dica: @escaping () -> Void) {
+    init(cell: TextCell, action: @escaping (Bool) -> Void, _ dica: @escaping () -> Void) {
         _cell = State(initialValue: cell)
         mostrarDica = dica
+        self.changeCounter = action
     }
     
     var body : some View {
@@ -199,10 +157,8 @@ struct CellView: View {
             
             HStack {
                 Spacer()
-                Toggle("Finalizado", isOn: $cell.isFinished).onChange(of: cell.isFinished, perform: {_ in
-                    print("salvou no toggle")
-                    try? viewContext.save()
-                })
+                ToggleDemo(isFinished: cell.isFinished, action: changeCounter)
+//                Toggle("Finalizado", isOn: $cell.isFinished).onReceive(, perform: {print("a")})
             }
             
         }.padding(.bottom)
@@ -216,6 +172,34 @@ struct CellView: View {
     
     // MARK: - Drawing Constants
 }
+// https://www.iditect.com/how-to/58214478.html
+struct ToggleDemo: View {
+    @State private var isToggled : Bool
+    private var changeCounter : (Bool) -> Void
+    
+    init(isFinished: Bool, action: @escaping (Bool) -> Void) {
+        _isToggled = State(initialValue: isFinished)
+        self.changeCounter = action
+    }
+
+    var body: some View {
+        let binding = Binding(
+            get: { self.isToggled },
+            set: {
+                potentialAsyncFunction($0)
+            }
+        )
+
+        func potentialAsyncFunction(_ newState: Bool) {
+            print("Teste toggle custom")
+            changeCounter(newState)
+            self.isToggled = newState
+        }
+
+        return Toggle("Finalizado", isOn: binding)
+    }
+}
+
 // https://stackoverflow.com/questions/57021722/swiftui-optional-textfield
 func ??<T>(lhs: Binding<Optional<T>>, rhs: T) -> Binding<T> {
     Binding(

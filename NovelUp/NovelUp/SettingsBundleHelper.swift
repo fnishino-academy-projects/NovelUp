@@ -62,7 +62,7 @@ extension UserDefaults {
     static func getOrSetValue(forKey key: Int) -> Bool? {
         if inRange(value: key, range: 1...3) {
             let newKey = Keys.baseKey + String(key)
-            print("chave utilizada: \(newKey), valor: \(UserDefaults.standard.bool(forKey: newKey))")
+//            print("chave utilizada: \(newKey), valor: \(UserDefaults.standard.bool(forKey: newKey))")
             return UserDefaults.standard.bool(forKey: newKey)
         }
         
@@ -73,7 +73,7 @@ extension UserDefaults {
         inRange(value: key, range: 1...3, do: {
             let newKey = Keys.baseKey + String(key)
             UserDefaults.standard.setValue(value, forKey: newKey)
-            print("newValue: \(value), forKey: \(newKey)")
+//            print("newValue: \(value), forKey: \(newKey)")
         })
     }
     
