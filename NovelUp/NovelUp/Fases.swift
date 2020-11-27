@@ -87,7 +87,7 @@ struct Fases {
         "35" : [ NSLocalizedString("A decisão", comment: "") , NSLocalizedString("Agora é a hora de tomar atitude para enfrentar a situação fora do comum que você criou antes.", comment: "") ],
         "36" : [ NSLocalizedString("Os conflitos e obstáculos", comment: "") , NSLocalizedString("Nem tudo acontece como queremos. Algo inesperado que dificulte o trajeto do seu personagem. Um inimigo?", comment: "") ],
         "37" : [ NSLocalizedString("O apoio", comment: "") , NSLocalizedString("Um amigo ou um mentor que ajude o seu personagem nessa jornada. Ele não precisa aparecer na cena, talvez alguma lembrança com eles seja o suficiente.", comment: "") ],
-        "38" : [ NSLocalizedString("A provação", comment: "") , NSLocalizedString(#"O momento que irá definir a “vida" ou "morte”. Hora de enfrentar os piores medos do seu personagem."#, comment: "")],
+        "38" : [ NSLocalizedString("A provação", comment: "") , NSLocalizedString("O momento que irá definir viver ou morrer. Hora de enfrentar os piores medos do seu personagem.", comment: "")],
         "39" : [ NSLocalizedString("O resultado", comment: "") , NSLocalizedString("Como a provação mudou seu personagem? Ele conseguiu o que queria ou falhou?", comment: "") ],
         "310" : [ NSLocalizedString("O clímax", comment: "") , NSLocalizedString("Quando tudo parece decidido, vem uma reviravolta. O momento em que seu personagem está prestes a perder o que conquistou até agora.", comment: "") ],
         "311" : [ NSLocalizedString("O final da jornada",comment: "") , NSLocalizedString("O que foi conquistado ao final? Como seu personagem está agora?", comment: "") ],
