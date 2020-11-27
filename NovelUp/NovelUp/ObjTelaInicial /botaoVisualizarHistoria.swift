@@ -55,7 +55,7 @@ struct botaoVisualizarHistoria: View {
                     .font(.system(size: 12, design: .default))
                     .foregroundColor(Color("TextColor"))
                 HStack{
-                    ProgressView(value: progresso["Fase1"], total: 7.0)
+                    ProgressView(value: progresso["Fase1"], total: 8.0)
                         .accentColor(Color("Background"))
                     ProgressView(value: progresso["Fase2"], total: 9.0)
                         .accentColor(Color("Background"))

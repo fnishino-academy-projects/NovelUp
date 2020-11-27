@@ -178,10 +178,11 @@ struct CellView: View {
             
             HStack {
                 Spacer()
-                Toggle("Finalizado", isOn: $cell.isFinished).onChange(of: cell.isFinished, perform: {_ in
+                Text("Finalizado")
+                Toggle("", isOn: $cell.isFinished).onChange(of: cell.isFinished, perform: {_ in
                     print("salvou no toggle")
                     try? viewContext.save()
-                })
+                }).frame(minWidth: 60, idealWidth: 60, maxWidth: 60)//.padding()
             }
             
         }.padding(.bottom)
