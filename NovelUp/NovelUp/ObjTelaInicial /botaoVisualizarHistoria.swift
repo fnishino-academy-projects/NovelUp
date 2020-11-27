@@ -15,8 +15,13 @@ struct botaoVisualizarHistoria: View {
     let titulo:String
     let temFoto:Bool
     //let numeroPalavras = "??" //Adicionar um atributo a History informado a quantidade de palavras, sendo inicializado como um opcional
+
     let progresso : [String:Float]
-    let dataCriacao: Date?
+    //let dataCriacao: Date?
+
+    //let progresso = ["Fase1":7.0, "Fase2":9.0, "Fase3": 4.0]
+    let dataCriacao: String //mudou aqui
+
     let progress:String = "Blá"
     let numPalavras:Float
     let id: UUID = UUID()
@@ -24,7 +29,7 @@ struct botaoVisualizarHistoria: View {
 
     init(_ hist: History) {
         titulo = hist.title ?? "Sem título"
-        dataCriacao = hist.creationDate!
+        dataCriacao = hist.creationDate!.formatoData() // MUDOU
         //progresso = hist.historyProgress  Verificar pq Progress é do tipo String
         temFoto = false //Adicionar um atributo a History informando se tem ou não foto. default: false.
         image = Image.init(data: hist.image, placeholder: "NVerde")
@@ -32,9 +37,10 @@ struct botaoVisualizarHistoria: View {
         numPalavras = temp["palavras"]!
         progresso = ["Fase1":temp["Fase1"]!, "Fase2":temp["Fase2"]!, "Fase3": temp["Fase3"]!]
     }
-
+    
     var body: some View {
         HStack{
+            
             image
                 .resizable()
                 .frame(width: 60, height: 60, alignment: .center)
@@ -43,15 +49,14 @@ struct botaoVisualizarHistoria: View {
                 .background(Color("BackgroundPhoto"))
                 //.border(Color("BorderPhoto"), width: 1)
                 
-            
             VStack(alignment: .leading){
                 Text(titulo)
                     .font(.system(size: 20, weight: .bold, design: .default))
                     .foregroundColor(Color("TextColor"))
-                Text("Nº Palavras: "+String(Int(numPalavras)))
+                Text(NSLocalizedString("Nº Palavras: ", comment: "") + String(Int(numPalavras)))
                     .font(.system(size: 12, design: .default))
                     .foregroundColor(Color("TextColor"))
-                Text("Data de criação \(dataCriacao!.formatoData())")
+                Text(NSLocalizedString("Data de criação: ", comment: "") + dataCriacao)
                     .font(.system(size: 12, design: .default))
                     .foregroundColor(Color("TextColor"))
                 HStack{
@@ -91,7 +96,9 @@ struct botaoVisualizarHistoria: View {
         
         return ["palavras":qtd, "Fase1": fase[1]!, "Fase2": fase[2]!, "Fase3": fase[3]!]
     }
+
 }
+
 
 /*
 struct botaoVisualizarHistoria_Previews: PreviewProvider {
@@ -102,3 +109,4 @@ struct botaoVisualizarHistoria_Previews: PreviewProvider {
     }
 }
 */
+
