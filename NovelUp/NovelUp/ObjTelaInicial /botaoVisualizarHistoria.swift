@@ -53,10 +53,7 @@ struct botaoVisualizarHistoria: View {
                 Text(titulo)
                     .font(.system(size: 20, weight: .bold, design: .default))
                     .foregroundColor(Color("TextColor"))
-                Text("Nº Palavras: "+String(Int(numPalavras)))
-
-                //Text(LocalizedStringKey("Nº Palavras: ")/*+String(numeroPalavras)*/) LOCALIZAÇÃO
-
+                Text(NSLocalizedString("Nº Palavras: ", comment: "") + String(Int(numPalavras)))
                     .font(.system(size: 12, design: .default))
                     .foregroundColor(Color("TextColor"))
                 Text(NSLocalizedString("Data de criação: ", comment: "") + dataCriacao)

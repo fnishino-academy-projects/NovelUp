@@ -29,7 +29,7 @@ struct VisualizacaoHistoria : View {
     let  mensagemSinopse = "A sinopse ainda não foi escrita"
     let  mensagemGenero = "Gênero ainda não definido"
     let  mensagemTag = "Nenhuma tag definida"
-                    
+    let  labelFase = "Fase"
 
     var body: some View {
         
@@ -86,7 +86,8 @@ struct VisualizacaoHistoria : View {
             List{
                 ForEach(fases){ fase in
                     HStack{
-                        Text("Fase \(fase.id)")
+                        Text(NSLocalizedString("Fase ",comment: "") + String(Int(fase.id)))
+                        //Text(NSLocalizedString("Nº Palavras: ", comment: "") + String(Int(numPalavras)))
                             .padding(.leading,18)
                         Spacer()
                         //Text("\(fase.etapas) / \(fase.etapasCompletas)")
