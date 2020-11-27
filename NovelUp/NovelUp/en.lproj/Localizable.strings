@@ -37,7 +37,11 @@
 "Terror"              = "Horror";
 "Tragédia"            = "Tragedy";
 
-
+"Anterior" = "Previous";
+"Próxima" = "Next";
+"Finalizado" = "Finished";
+"Finalizar" = "Finish";
+"Sair" = "Exit";
 // -------------FASE 1-----------//
 
 
