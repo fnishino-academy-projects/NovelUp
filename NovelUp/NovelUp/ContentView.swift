@@ -21,6 +21,12 @@ struct ContentView: View {
     @ObservedObject var searchBar : SearchBar = SearchBar()
     @State var escrever : Bool = false
     
+    init() {
+        if !SettingsBundle.didAlreadyLaunch {
+            SettingsBundle.setApplicationDefault()
+        }
+    }
+    
     var body: some View {
         NavigationView{
             List {

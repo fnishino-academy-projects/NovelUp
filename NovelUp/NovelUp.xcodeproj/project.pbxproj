@@ -31,6 +31,9 @@
 		1C83E99525548CBF00E9BCBA /* botaoVisualizarHistoria.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C83E99425548CBF00E9BCBA /* botaoVisualizarHistoria.swift */; };
 		1CBE1B4F255B140300722951 /* EditarHistorias.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CBE1B4E255B140300722951 /* EditarHistorias.swift */; };
 		1CBE1B52255B183400722951 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CBE1B51255B183400722951 /* ImagePicker.swift */; };
+		E23A0D122570FE3900AB5057 /* Section.swift in Sources */ = {isa = PBXBuildFile; fileRef = E23A0D112570FE3900AB5057 /* Section.swift */; };
+		E2B2962E256FB48E004A54FD /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = E2B2962D256FB48E004A54FD /* Settings.bundle */; };
+		E2B29632256FB676004A54FD /* SettingsBundleHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2B29631256FB676004A54FD /* SettingsBundleHelper.swift */; };
 		E2D599BF256FBE7D00C93E51 /* Greenify.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2D599BE256FBE7D00C93E51 /* Greenify.swift */; };
 		E2EB642B256ECE1200F7E060 /* Bool+NumericValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2EB642A256ECE1100F7E060 /* Bool+NumericValue.swift */; };
 /* End PBXBuildFile section */
@@ -62,6 +65,9 @@
 		1C83E99425548CBF00E9BCBA /* botaoVisualizarHistoria.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = botaoVisualizarHistoria.swift; sourceTree = "<group>"; };
 		1CBE1B4E255B140300722951 /* EditarHistorias.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditarHistorias.swift; sourceTree = "<group>"; };
 		1CBE1B51255B183400722951 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
+		E23A0D112570FE3900AB5057 /* Section.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Section.swift; sourceTree = "<group>"; };
+		E2B2962D256FB48E004A54FD /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
+		E2B29631256FB676004A54FD /* SettingsBundleHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsBundleHelper.swift; sourceTree = "<group>"; };
 		E2D599BE256FBE7D00C93E51 /* Greenify.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Greenify.swift; path = LaunchScreen/Greenify.swift; sourceTree = "<group>"; };
 		E2EB642A256ECE1100F7E060 /* Bool+NumericValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bool+NumericValue.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -97,6 +103,7 @@
 			isa = PBXGroup;
 			children = (
 				E2D599BE256FBE7D00C93E51 /* Greenify.swift */,
+				E2B2962D256FB48E004A54FD /* Settings.bundle */,
 				000092D5255C802400FA10E8 /* ViewModel.swift */,
 				000092D2255C7FCF00FA10E8 /* HistoriaModel.swift */,
 				1CBE1B4D255B127200722951 /* VisualizarFasesView */,
@@ -104,8 +111,10 @@
 				1C7F550E255341B600FAC0C7 /* LaunchScreen */,
 				1C7F550225531D6800FAC0C7 /* BarraDePesquisa */,
 				E2F2C4C3254A0B5000FC32F5 /* Entities */,
+				E2B29631256FB676004A54FD /* SettingsBundleHelper.swift */,
 				1C17C84A25474EC00034B45D /* NovelUpApp.swift */,
 				009E7BE3256C2B7F005DC586 /* Image.swift */,
+				E23A0D112570FE3900AB5057 /* Section.swift */,
 				1C17C88D2548B4370034B45D /* HistoriaView.swift */,
 				E2EB642A256ECE1100F7E060 /* Bool+NumericValue.swift */,
 				1C7801C0254B4BC100426C51 /* PopUp.swift */,
@@ -234,6 +243,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1C17C85225474EC10034B45D /* Preview Assets.xcassets in Resources */,
+				E2B2962E256FB48E004A54FD /* Settings.bundle in Resources */,
 				1C17C84F25474EC10034B45D /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -252,6 +262,7 @@
 				1CBE1B52255B183400722951 /* ImagePicker.swift in Sources */,
 				1C17C85725474EC10034B45D /* NovelUp.xcdatamodeld in Sources */,
 				1C83E99525548CBF00E9BCBA /* botaoVisualizarHistoria.swift in Sources */,
+				E23A0D122570FE3900AB5057 /* Section.swift in Sources */,
 				000092D3255C7FCF00FA10E8 /* HistoriaModel.swift in Sources */,
 				1C1C5F082551E062008523CB /* compartilharHistoria.swift in Sources */,
 				1C7801C1254B4BC100426C51 /* PopUp.swift in Sources */,
@@ -262,6 +273,7 @@
 				1C17C885254899C90034B45D /* botaoCriarHistoria.swift in Sources */,
 				E2EB642B256ECE1200F7E060 /* Bool+NumericValue.swift in Sources */,
 				000092D6255C802400FA10E8 /* ViewModel.swift in Sources */,
+				E2B29632256FB676004A54FD /* SettingsBundleHelper.swift in Sources */,
 				009925C9254B60350054619E /* History+CoreDataClass.swift in Sources */,
 				000092C5255C7A3C00FA10E8 /* Formatter.swift in Sources */,
 				009925CA254B60350054619E /* History+CoreDataProperties.swift in Sources */,
