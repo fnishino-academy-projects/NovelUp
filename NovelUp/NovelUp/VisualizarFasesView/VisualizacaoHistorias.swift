@@ -11,7 +11,7 @@ import CoreData
 struct VisualizacaoHistoria : View {
     
     @State var trocarTela = false
-    @State var selecionaTela:Bool = false //False = Editar & True = História
+    //@State var selecionaTela:Bool = false //False = Editar & True = História
     var historia : History
     var viewModel : HistoriaViewModel
     var fases: [Fase]
@@ -160,7 +160,7 @@ struct VisualizacaoHistoria : View {
     }
     
     }
-    
+    var selecionaTela:Bool = false
     struct Fase: Identifiable {
         var id: Int
         var etapas:Float
