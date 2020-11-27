@@ -59,7 +59,7 @@ struct botaoVisualizarHistoria: View {
                         .accentColor(Color("Background"))
                     ProgressView(value: progresso["Fase2"], total: 9.0)
                         .accentColor(Color("Background"))
-                    ProgressView(value: progresso["Fase3"], total: 13.0)
+                    ProgressView(value: progresso["Fase3"], total: 12.0)
                         .padding(.trailing)
                         .accentColor(Color("Background"))
                 }

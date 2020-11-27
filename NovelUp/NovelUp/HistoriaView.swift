@@ -95,7 +95,18 @@ struct HistoriaView : View {
                         ScrollView {
                             VStack {
                                 ForEach((historia.pages?.filter({($0 as! Page).id == historia.lastViewedPage}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell], id: \.self) { cell in
-                                    Text(cell.content!)
+                                    if (historia.lastViewedPage == 1 ){
+                                        HStack{
+                                            Text("    " + cell.label! + cell.content!).multilineTextAlignment(.leading)
+                                            Spacer()
+                                        }
+                                    }else{
+                                        HStack{
+                                            Text("    " + cell.content!).multilineTextAlignment(.leading)
+                                            Spacer()
+                                        }
+                                    }
+                                    
                                 }
                             }
                         }

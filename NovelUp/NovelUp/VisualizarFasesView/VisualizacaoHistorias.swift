@@ -20,7 +20,7 @@ struct VisualizacaoHistoria : View {
         self.historia = historia
         self.viewModel = viewModel
         let temp = VisualizacaoHistoria.verificarProgresso(historia)
-        fases = [.init(id: 1, etapas: 7, etapasCompletas: temp["Fase1"]!), .init(id: 2, etapas: 9, etapasCompletas: temp["Fase2"]!), .init(id: 3, etapas: 13, etapasCompletas: temp["Fase3"]!)]
+        fases = [.init(id: 1, etapas: 8, etapasCompletas: temp["Fase1"]!), .init(id: 2, etapas: 9, etapasCompletas: temp["Fase2"]!), .init(id: 3, etapas: 12, etapasCompletas: temp["Fase3"]!)]
     }
     
     var body: some View {
