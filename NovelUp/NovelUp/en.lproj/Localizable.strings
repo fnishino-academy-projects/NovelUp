@@ -5,7 +5,8 @@
   Created by Rodrigo Carvalho on 25/11/20.
   
 */
-"Histórias"           = "Storys";
+"Histórias"           = "Stories";
+"História"            = "Story";
 "Criar nova história" = "  Create new story";
 "Nº Palavras: "       = "Number of words: ";
 "Data de criação: "   = "Creation date: ";
