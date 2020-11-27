@@ -16,7 +16,6 @@ struct botaoCriarHistoria : View {
     var function : () -> Void
     
     var body: some View {
-
         HStack{
             Image(systemName: "plus")
                 .resizable()
@@ -25,12 +24,15 @@ struct botaoCriarHistoria : View {
                 .padding(20)
                 .background(Color("BackgroundPhoto"))
                 //.border(Color("BorderPhoto"), width: 1)
-   
-            Button(LocalizedStringKey("Criar nova história"), action: function)
+                
+
+            
+            Button("Criar nova história", action: function)
             .font(.system(size: 25, weight: .bold, design: .default))
             .foregroundColor(Color("TextColor"))
             .padding(15)
         }
+        
         .padding(15)
         .background(Color("BackgroundView"))
         //.border(Color("BorderButton"), width: 1)
