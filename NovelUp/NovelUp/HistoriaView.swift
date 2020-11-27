@@ -86,6 +86,8 @@ struct HistoriaView : View {
                                         mensagemDica = cell.tip!
                                         mostrarDica.toggle()
                                     })
+                                    .padding(.leading,1)
+                                    .padding(.trailing,2)
                                 }
                             }
                         }
@@ -168,8 +170,10 @@ struct CellView: View {
             }
             
             ZStack {
-                RoundedRectangle(cornerRadius: 25.0).stroke(Color.black, lineWidth: 1.0)
+                RoundedRectangle(cornerRadius: 1.0).stroke(Color.black.opacity(0.2), lineWidth: 1.0)
                 TextEditor(text: $cell.content ?? "default value")
+                    .frame(height: 50)
+                    .multilineTextAlignment(.leading)
             }
             
             HStack {
@@ -180,7 +184,7 @@ struct CellView: View {
                 })
             }
             
-        }.padding(.bottom, 30)
+        }.padding(.bottom)
         
 //        if mostrarDica{
 //            PopUp(mostrar: $mostrarDica, Titulo: "Ops :(", Mensagem: "Ainda estamos trabalhando nessa função.")
