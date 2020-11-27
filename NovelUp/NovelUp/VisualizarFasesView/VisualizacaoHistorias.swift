@@ -10,8 +10,8 @@ import CoreData
 
 struct VisualizacaoHistoria : View {
     
-    @State var editarTela = false
-    @State var escreverTela = false
+    @State var trocarTela = false
+    @State var selecionaTela:Bool = false //False = Editar & True = História
     var historia : History
     var viewModel : HistoriaViewModel
     var fases: [Fase]
@@ -94,13 +94,18 @@ struct VisualizacaoHistoria : View {
                 }
             }
             
-            Button("Teste") {
-                escreverTela = true
+            Button("Escrever História") {
+                selecionaTela = true
+                trocarTela = true
+            }.frame(width: 200, height: 40).greenify()
             }
-            }
-            .fullScreenCover(isPresented: $editarTela, content:{
-                // TODO: teste condicional para determinar qual das view apresentar em fullscreen
-                EditarHistorias(historia: historia, editando: true, function: {  })
+            .fullScreenCover(isPresented: $trocarTela, content:{
+                if selecionaTela {
+                    HistoriaView(viewModel: viewModel, historia: historia)
+                }else{
+                    EditarHistorias(historia: historia, editando: true, function: {  })
+                }
+                
             })
 //            .fullScreenCover(isPresented: $escreverTela, content:{
 //                HistoriaView(viewModel: viewModel, historia: historia)
@@ -125,7 +130,8 @@ struct VisualizacaoHistoria : View {
                                         })
                                         .padding(12)
                                         Button(action: {
-                                            editarTela.toggle()
+                                            selecionaTela = false
+                                            trocarTela = true
                                             
                                         }, label: {
                                             Image(systemName: "square.and.pencil")
