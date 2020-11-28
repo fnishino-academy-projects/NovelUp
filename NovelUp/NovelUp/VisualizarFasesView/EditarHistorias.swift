@@ -108,6 +108,11 @@ struct EditarHistorias: View {
                         }
                         .frame(width: 200, height: 40)
                         .greenify()
+                        .navigationBarItems(trailing:
+                                                Button("Cancelar"){
+                                                    presentationMode.wrappedValue.dismiss()
+                                                })
+                        .navigationBarTitleDisplayMode(.inline)
                     }
                 }
                 .onDisappear() {
@@ -117,15 +122,7 @@ struct EditarHistorias: View {
                     ImagePicker(image: self.$inputImage)
                 }
             }
-            
             //.navigationTitle("Editar História")
-            // TODO: Arranjar um jeito de esconder quando esse botao quando necessario
-            if editando {
-                self.navigationBarItems(trailing:
-                                            Button("Cancelar"){
-                                                presentationMode.wrappedValue.dismiss()
-                                            })
-            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .edgesIgnoringSafeArea(.all)

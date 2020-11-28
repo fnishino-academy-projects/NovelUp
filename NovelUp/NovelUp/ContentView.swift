@@ -40,8 +40,6 @@ struct ContentView: View {
                     }.disabled(true)
                 }
                 
-                
-                /*.environment(\.managedObjectContext, viewContext)*/
                 ForEach(historias.filter {
                     searchBar.text.isEmpty || $0.title!.localizedStandardContains(searchBar.text)
                 }) { historia in

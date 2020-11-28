@@ -119,12 +119,12 @@
 				E2EB642A256ECE1100F7E060 /* Bool+NumericValue.swift */,
 				1C7801C0254B4BC100426C51 /* PopUp.swift */,
 				1C17C84C25474EC00034B45D /* ContentView.swift */,
-				1C17C84E25474EC10034B45D /* Assets.xcassets */,
 				1C17C85325474EC10034B45D /* Persistence.swift */,
 				000092CD255C7CE400FA10E8 /* Fases.swift */,
 				000092C4255C7A3C00FA10E8 /* Formatter.swift */,
 				1C17C85825474EC10034B45D /* Info.plist */,
 				1C17C85525474EC10034B45D /* NovelUp.xcdatamodeld */,
+				1C17C84E25474EC10034B45D /* Assets.xcassets */,
 				1C17C85025474EC10034B45D /* Preview Content */,
 			);
 			path = NovelUp;

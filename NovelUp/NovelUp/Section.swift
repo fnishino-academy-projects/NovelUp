@@ -14,7 +14,7 @@ enum Section : Int {
     init(index: Int16) {
         switch index {
         case 0:
-            self = .description
+            self = SettingsBundle.showPhase1 ? .description : .write
         case 1:
             self = .write
         default:
@@ -22,7 +22,7 @@ enum Section : Int {
         }
     }
     
-    mutating func changeSection(prev: Bool, fase: Int, showDescription: Bool) -> Bool {
+    mutating func changeSection(prev: Bool, fase: Int, showDescription: Bool, visibilityControls: [String:Bool]) -> Bool {
         if (self.rawValue == 0 && prev && fase == 1) || (self.rawValue == 2 && !prev && fase == 3) {
             return false
         }
@@ -33,13 +33,15 @@ enum Section : Int {
         
         didChangePage = (newSection == 0 && oldSection == 2) || (newSection == 2 && oldSection == 0)
         
-        let visibilityControl : Bool = SettingsBundle.getOrSetValue(forKey: fase + (didChangePage ? 1 : 0)) ?? true
+        let visibilityControl : Bool = visibilityControls[String(fase + Int(didChangePage ? 1 : 0))] ?? true
         if !visibilityControl {
             didChangePage = (newSection == 0 && oldSection == 1) ? true : didChangePage
         }
         
         if oldSection == 0 && visibilityControl != showDescription {
-            UserDefaults.getOrSetValue(value: showDescription, forKey: fase)
+            DispatchQueue.global(qos: .utility).async {
+                UserDefaults.getOrSetValue(value: showDescription, forKey: fase)
+            }
         }
         
         if fase == 1 && oldSection == 1 && newSection == 0 && !visibilityControl {

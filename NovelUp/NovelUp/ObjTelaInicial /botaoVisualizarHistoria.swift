@@ -7,9 +7,6 @@
 
 import SwiftUI
 
-//MARK:#Passar um History para fazer um init com os dados da história#
-
-
 struct botaoVisualizarHistoria: View {
     var image:Image = Image("teste")
     let titulo:String
@@ -63,7 +60,6 @@ struct botaoVisualizarHistoria: View {
                         .padding(.trailing)
                         .accentColor(Color("Background"))
                 }
-                
             }
             .padding(15)
         }
@@ -95,10 +91,8 @@ struct botaoVisualizarHistoria: View {
 
 /*
 struct botaoVisualizarHistoria_Previews: PreviewProvider {
-    
     static var previews: some View {
         botaoVisualizarHistoria(titulo: "Oi", temFoto: true, dataCriacao: Date())
-        
     }
 }
 */

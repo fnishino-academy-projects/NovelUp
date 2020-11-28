@@ -38,7 +38,7 @@ struct botaoCriarHistoria : View {
         //.border(Color("BorderButton"), width: 1)
     }
 }
-//
+
 //struct BB: PreviewProvider {
 //    static var previews: some View {
 //        botaoCriarHistoria(viewModel: HistoriaViewModel()).environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)

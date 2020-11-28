@@ -10,8 +10,7 @@ import CoreData
 
 class HistoriaViewModel : ObservableObject {
     
-    @Environment(\.managedObjectContext) private var viewContext //Talvez isso saia daqui quando MVVM estiver integrado\
-    
+    @Environment(\.managedObjectContext) private var viewContext
     @Published private(set) var historiaModel : [History] = HistoriaViewModel.fetch()
     
     private static func fetch () -> [History]{
@@ -75,34 +74,24 @@ class HistoriaViewModel : ObservableObject {
         return celula
     }
     
-//    func getPage(paginaAtual: Int) {
-//        self.paginaAtual = self.paginas.first(where: {page in page.id == paginaAtual})!
-//    }
     
     func changePage(paginaAtual: Int16, next: Bool) -> Int {
         var novaPagina : Int = 0
         
-//        print("id antes da execução: \(paginaAtual)")
         if next && paginaAtual <= 2 {
             DispatchQueue.main.sync { [self] in
                 objectWillChange.send()
                 novaPagina = Int(paginaAtual + 1)
             }
-            
-//            print("proxima pagina", novaPagina)
             return novaPagina
         }
         if !next && paginaAtual >= 2 {
             DispatchQueue.main.sync { [self] in
                 objectWillChange.send()
                 novaPagina = Int(paginaAtual - 1)
-//                print("id na main thread: \(paginaAtual)")
             }
-//            print("pagina anterior", paginaAtual)
-            
             return novaPagina
         }
-//        print("sem mudança", paginaAtual)
         return Int(paginaAtual)
     }
     
@@ -110,7 +99,6 @@ class HistoriaViewModel : ObservableObject {
         let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Page")
         fetchRequest.sortDescriptors = [NSSortDescriptor(keyPath: \Page.id, ascending: true)]
 //        fetchRequest.predicate = NSPredicate(format: "fromHistory.id == %@", predicate as CVarArg)
-//        print("fetching with predicate: \(predicate)")
         fetchRequest.predicate = NSPredicate(format: "%K.id == %@", #keyPath(Page.fromHistory), predicate as CVarArg)
         do {
             let coreDataItems = try PersistenceController.shared.container.viewContext.fetch(fetchRequest) as? [Page]
@@ -153,7 +141,6 @@ class HistoriaViewModel : ObservableObject {
         historiaModel.remove(at: index)
         saveContext(context: context)
         //historiaModel = HistoriaViewModel.fetch()
-        //print(historiaModel.description)
     }
     
 }

@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct HistoriaView : View {
-    // TODO: Carregar os valores do dicionário assincronamente, atualmente trava a UI.
+    // TODO: (Rever) Carregar os valores do dicionário assincronamente, atualmente trava a UI.
     @Environment(\.presentationMode) var presentationMode
     @Environment(\.managedObjectContext) private var viewContext
     @State var section : Section
@@ -18,17 +18,24 @@ struct HistoriaView : View {
     @State var tituloDica:String = "Ops :("
     @State var mensagemDica: String = "Ainda estamos trabalhando nessa função."
     @State var etapasCompletas : Int = 0
+    @State var hidePrevButton = true
+    @State private var visibilityControlsFromBundle : [String:Bool]
     private var viewModel : HistoriaViewModel
     private var historia : History
     private var fases: [Fase_] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 13)]
     
     init(viewModel: HistoriaViewModel, historia: History) {
+        _visibilityControlsFromBundle = State(initialValue:
+                                                [
+                                                    "1" : SettingsBundle.showPhase1,
+                                                    "2" : SettingsBundle.showPhase2,
+                                                    "3" : SettingsBundle.showPhase3
+                                                ])
         self.viewModel = viewModel
         self.historia = historia
-        _section = State(initialValue:Section(index: 1))
+        _section = State(initialValue:Section(index: 0))
         _etapasCompletas = State(initialValue: Int(getPage().etapasCompletas))
     }
-    
     
     var body: some View {
         NavigationView {
@@ -46,8 +53,6 @@ struct HistoriaView : View {
                             VStack {
                                 ForEach((historia.pages?.filter({($0 as! Page).id == historia.lastViewedPage}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell], id: \.self) { cell in
                                     CellView(cell: cell, action: {newValue in self.etapasCompletas += newValue ? 1 : -1; cell.isFinished = newValue}, {
-                                        //print("Oi")
-                                        //etapasCompletas: (historia.pages?.filter({($0 as! Page).id == historia.lastViewedPage}).first as! Page).etapasCompletas
                                         tituloDica = cell.label!
                                         mensagemDica = cell.tip!
                                         mostrarDica.toggle()
@@ -78,31 +83,56 @@ struct HistoriaView : View {
                         }
                     }
                     HStack {
-                        Button("Anterior") {
-                            viewModel.saveContext(context: viewContext)
-                            if section.changeSection(prev: true, fase: Int(historia.lastViewedPage), showDescription: !toggleExplicacao) {
-                                getPage().etapasCompletas = Int16(self.etapasCompletas)
-                                DispatchQueue.global(qos: .userInteractive).async {
-                                    historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: false))
-                                    self.etapasCompletas = Int(getPage().etapasCompletas)
+                        if !hidePrevButton {
+                            Button("Anterior") {
+                                if section == .description {
+                                    visibilityControlsFromBundle[String(getPage().id)]! = !toggleExplicacao
                                 }
-                            }
-                            toggleExplicacao = false
-                        }.frame(width: 85.0, height:40.0).greenify()
+                                viewModel.saveContext(context: viewContext)
+                                if section.changeSection(prev: true, fase: Int(historia.lastViewedPage), showDescription: !toggleExplicacao, visibilityControls: visibilityControlsFromBundle) {
+                                    
+                                    getPage().etapasCompletas = Int16(self.etapasCompletas)
+                                    DispatchQueue.global(qos: .userInteractive).async {
+                                        historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: false))
+                                        self.etapasCompletas = Int(getPage().etapasCompletas)
+                                    }
+                                    hidePrevButton = false
+                                } else {
+                                    print(getPage().id, section.rawValue, visibilityControlsFromBundle["1"]!)
+                                    if ((getPage().id == 1 && section == .description) || (getPage().id == 1 && section == .write && !visibilityControlsFromBundle["1"]!)) {
+                                        hidePrevButton = true
+                                    }
+                                }
+                                if !((getPage().id == 1 && section == .description) || (getPage().id == 1 && section == .write && !visibilityControlsFromBundle["1"]!)) {
+                                    hidePrevButton = false
+                                }
+                                toggleExplicacao = false
+                            }.frame(width: 85.0, height:40.0).greenify()
+                        }
                         Spacer()
                         Button((historia.lastViewedPage == 3 && section == .read ? "Finalizar" : "Próxima")) {
+                            if section == .description {
+                                visibilityControlsFromBundle[String(getPage().id)]! = !toggleExplicacao
+                            }
                             viewModel.saveContext(context: viewContext)
                             fimHistoria = historia.lastViewedPage == 3 && section == .read
                             getPage().etapasCompletas = Int16(self.etapasCompletas)
-                            if section.changeSection(prev: false, fase: Int(historia.lastViewedPage), showDescription: !toggleExplicacao) {
+                            if section.changeSection(prev: false, fase: Int(historia.lastViewedPage), showDescription: !toggleExplicacao, visibilityControls: visibilityControlsFromBundle) {
                                 DispatchQueue.global(qos: .userInitiated).async {
                                     historia.lastViewedPage = Int16(viewModel.changePage(paginaAtual: historia.lastViewedPage, next: true))
                                     self.etapasCompletas = Int(getPage().etapasCompletas)
                                 }
+                                hidePrevButton = false
+                            } else {
+                                if ((getPage().id == 1 && section == .description) || (getPage().id == 1 && section == .write && !visibilityControlsFromBundle["1"]!)) {
+                                    hidePrevButton = true
+                                }
+                            }
+                            if !((getPage().id == 1 && section == .description) || (getPage().id == 1 && section == .write && !visibilityControlsFromBundle["1"]!)) {
+                                hidePrevButton = false
                             }
                             toggleExplicacao = false
-                            
-                        }.frame(width: 85.0, height: 40.0).greenify().disabled(self.etapasCompletas != getPage().size)
+                        }.frame(width: 85.0, height: 40.0).greenify().disabled(self.etapasCompletas != getPage().size && section == .write)
                     }
                 }
                 
@@ -123,8 +153,6 @@ struct HistoriaView : View {
             }
         }
         .alert(isPresented: $mostrarDica) {
-            //PopUp(mostrar: $mostrarDica, Titulo: tituloDica, Mensagem: mensagemDica)
-            //                .edgesIgnoringSafeArea(.all)
             Alert(title: Text(tituloDica), message: Text(mensagemDica).font(.title), dismissButton: .default(Text("Fechar")))
         }
     }
@@ -170,20 +198,20 @@ struct CellView: View {
                 Spacer()
                 Text("Finalizado").padding(.trailing, 0)
                 ToggleDemo(isFinished: cell.isFinished, action: changeCounter)
-                .frame(minWidth: 57, idealWidth: 57, maxWidth: 57, alignment: .leading)
+
+//                .frame(minWidth: 57, idealWidth: 57, maxWidth: 57, alignment: .leading)
 //                Toggle("Finalizado", isOn: $cell.isFinished).onReceive(, perform: {print("a")})
+                //                Toggle("Finalizado", isOn: $cell.isFinished).onReceive(, perform: {print("a")})
             }
             
         }.padding(.bottom)
         
-        //        if mostrarDica{
+        //        if mostrarDica {
         //            PopUp(mostrar: $mostrarDica, Titulo: "Ops :(", Mensagem: "Ainda estamos trabalhando nessa função.")
         //                .edgesIgnoringSafeArea(.all)
         //        }
         
     }
-    
-    // MARK: - Drawing Constants
 }
 // https://www.iditect.com/how-to/58214478.html
 struct ToggleDemo: View {
@@ -194,7 +222,7 @@ struct ToggleDemo: View {
         _isToggled = State(initialValue: isFinished)
         self.changeCounter = action
     }
-
+    
     var body: some View {
         let binding = Binding(
             get: { self.isToggled },
@@ -202,14 +230,15 @@ struct ToggleDemo: View {
                 potentialAsyncFunction($0)
             }
         )
-
+        
         func potentialAsyncFunction(_ newState: Bool) {
             print("Teste toggle custom")
             changeCounter(newState)
             self.isToggled = newState
         }
-
-        return Toggle("", isOn: binding)
+//        return Toggle("", isOn: binding)
+        
+        return Toggle("Finalizado", isOn: binding)
     }
 }
 

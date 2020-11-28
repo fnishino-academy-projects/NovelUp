@@ -18,12 +18,11 @@ struct PopUp: View{
     var Titulo: String
     var Mensagem: String
     
-    
     var body: some View{
         ZStack(alignment: Alignment(horizontal: .trailing, vertical: .top)){
             
             VStack(alignment:.leading ,spacing: 1){
-            
+                
                 Text(Titulo)
                     .padding(.leading)
                     .multilineTextAlignment(.leading)
@@ -37,8 +36,8 @@ struct PopUp: View{
                     .multilineTextAlignment(.leading)
                     .frame(width: 280.0)
                     .background(Color.white.opacity(1), alignment: .center)
-                    //.border(Color.gray.opacity(0.6), width: 3)
-                    
+                //.border(Color.gray.opacity(0.6), width: 3)
+                
             }
             
             Button(action: {
@@ -61,5 +60,5 @@ struct PopUp: View{
         })
         
     }
-        
+    
 }
