@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="17192" systemVersion="19H2" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="History" representedClassName="History" syncable="YES">
+        <attribute name="creationDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="genre" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="image" optional="YES" attributeType="Binary"/>
+        <attribute name="lastViewedPage" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="progress" optional="YES" attributeType="String"/>
+        <attribute name="synopsis" optional="YES" attributeType="String"/>
+        <attribute name="tags" optional="YES" attributeType="String"/>
+        <attribute name="title" optional="YES" attributeType="String"/>
+        <relationship name="pages" toMany="YES" deletionRule="Cascade" destinationEntity="Page" inverseName="fromHistory" inverseEntity="Page"/>
+    </entity>
+    <entity name="Page" representedClassName="Page" syncable="YES" codeGenerationType="class">
+        <attribute name="etapasCompletas" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="id" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="size" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="cells" toMany="YES" deletionRule="Cascade" destinationEntity="TextCell" inverseName="fromPage" inverseEntity="TextCell"/>
+        <relationship name="fromHistory" maxCount="1" deletionRule="Nullify" destinationEntity="History" inverseName="pages" inverseEntity="History"/>
+    </entity>
+    <entity name="TextCell" representedClassName="TextCell" syncable="YES" codeGenerationType="class">
+        <attribute name="content" attributeType="String" defaultValueString=""/>
+        <attribute name="id" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="isFinished" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="label" attributeType="String"/>
+        <attribute name="tip" attributeType="String"/>
+        <relationship name="fromPage" maxCount="1" deletionRule="Nullify" destinationEntity="Page" inverseName="cells" inverseEntity="Page"/>
+    </entity>
+    <elements>
+        <element name="History" positionX="-3.5" positionY="156.5" width="128" height="133"/>
+        <element name="Page" positionX="226" positionY="101" width="128" height="118"/>
+        <element name="TextCell" positionX="472.5" positionY="127.5" width="128" height="133"/>
+    </elements>
+</model>
