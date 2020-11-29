@@ -29,11 +29,12 @@ class HistoriaViewModel : ObservableObject {
     }
     
     func addItem(context: NSManagedObjectContext) {
+        let title : String = NSLocalizedString("História", comment: "")
         let imageData = UIImage.pngData(UIImage(named: "NPreto")!)
         let newHistory = History(context: context)
         newHistory.id = UUID()
         newHistory.creationDate = Date()
-        newHistory.title = "História \(historiaModel.count)"
+        newHistory.title = "\(title)\(historiaModel.count)"
         newHistory.historyProgress = .phaseOne
         newHistory.synopsis = nil
         newHistory.genre = nil
@@ -48,7 +49,7 @@ class HistoriaViewModel : ObservableObject {
             newPage.etapasCompletas = 0
             for j in 1...newPage.size {
                 let newCell = TextCell(context: context)
-                newCell.content = "TextBox \(j)"
+                newCell.content = ""
                 newCell.isFinished = false
                 newCell.id = j
                 newCell.label = getDictValue(fase: newPage.id, cell: j, info: .descricao)

@@ -137,7 +137,8 @@ struct HistoriaView : View {
                 }
                 
                 .frame(maxWidth: UIScreen.main.bounds.size.width, maxHeight: UIScreen.main.bounds.size.height)
-                .navigationTitle("Fase \(historia.lastViewedPage)")
+                .navigationTitle(NSLocalizedString("Fase ", comment: "") + String(Int(historia.lastViewedPage)))
+                //Text(NSLocalizedString("Nº Palavras: ", comment: "") + String(Int(numPalavras)))
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationBarItems(trailing: Button("Sair"){
                                         viewModel.saveContext(context: viewContext)
@@ -194,15 +195,11 @@ struct CellView: View {
                     .multilineTextAlignment(.leading)
             }
             
-            HStack {
-                Spacer()
-                Text("Finalizado").padding(.trailing, 0)
                 ToggleDemo(isFinished: cell.isFinished, action: changeCounter)
 
 //                .frame(minWidth: 57, idealWidth: 57, maxWidth: 57, alignment: .leading)
 //                Toggle("Finalizado", isOn: $cell.isFinished).onReceive(, perform: {print("a")})
                 //                Toggle("Finalizado", isOn: $cell.isFinished).onReceive(, perform: {print("a")})
-            }
             
         }.padding(.bottom)
         
@@ -232,13 +229,16 @@ struct ToggleDemo: View {
         )
         
         func potentialAsyncFunction(_ newState: Bool) {
-            print("Teste toggle custom")
             changeCounter(newState)
             self.isToggled = newState
         }
-//        return Toggle("", isOn: binding)
         
-        return Toggle("Finalizado", isOn: binding)
+        return Toggle(isOn: binding) {
+            HStack{
+                Spacer()
+                Text("Finalizado")
+            }
+        }
     }
 }
 
