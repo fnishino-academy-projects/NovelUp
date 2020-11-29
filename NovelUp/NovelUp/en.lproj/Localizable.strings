@@ -1,0 +1,164 @@
+/* 
+  Localizable.strings
+  NovelUp
+
+  Created by Rodrigo Carvalho on 25/11/20.
+  
+*/
+"Histórias"           = "Stories";
+"História"            = "Story";
+"Criar nova história" = "  Create new story";
+"Nº Palavras: "       = "Number of words: ";
+"Data de criação: "   = "Creation date: ";
+"Sinopse:"            = "Synopsis:";
+"Gênero:"             = "Genre:";
+"A sinopse ainda não foi escrita" = "The synopsis has not been written yet";
+"Gênero ainda não definido" = "Gender not defined yet";
+"Nenhuma tag definida" = "No tags defined";
+"Fase "               = "Phase ";
+"Escrever História"   = "Write Story";
+"Não mostrar novamente" = "Don't show again";
+"Cancelar"            = "Cancel";
+"Título:"             = "Title:";
+"Tags:"               = "Tags:";
+"Alterar Imagem"      = "Change Image";
+"Salvar Alterações"   = "Save Changes";
+"Ação"                = "Action";
+"Aventura"            = "Adventure";
+"Comédia"             = "Comedy";
+"Drama"               = "Drama";
+"Fantasia"            = "Fantasy";
+"Ficção"              = "Fiction";
+"Ficção Científica"   = "Science fiction";
+"Mistério"            = "Mystery";
+"Poesia"              = "Poetry";
+"Policial"            = "Criminal";
+"Romance"             = "Romance";
+"Suspense"            = "Thriller";
+"Terror"              = "Horror";
+"Tragédia"            = "Tragedy";
+
+"Anterior" = "Previous";
+"Próxima" = "Next";
+"Finalizado" = "Finished";
+"Finalizar" = "Finish";
+"Sair" = "Exit";
+// -------------FASE 1-----------//
+
+
+"Era uma vez…" = "Once upon a time...";
+"Introduza seu personagem e cenário. Explique sobre quem e onde a história se passa." = "Introduce your character and scenario. Explain about who and where the story takes place.";
+
+"E todo dia…" = "And every day…";
+"Conte como é a rotina do seu personagem" = "Talk about you character routine.";
+
+"Até que um dia…" = "Until one day…";
+"Crie um acontecimento que quebre a rotina estabelecida." = "Create an event that breaks the established routine.";
+
+"E por causa disso…" = "And because of this…";
+"Quais as consequências que esse acontecimento trouxe?" = "What are the consequences of this event?";
+"O que seu personagem deve fazer agora?" = "What your character should do now?";
+"O objetivo foi concluído, mas e agora?" = "The goal has been completed, but now what?";
+
+"Até que finalmente…" = "Until finally…";
+"Este é o clímax da sua história, seu personagem será bem-sucedido ou falhará?" = "This is your story climax, will your character succeed or fail?";
+
+"E deste dia em diante…" = "And ever since that day…";
+"Uma nova rotina é estabelecida. Que tal dizer qual foi a moral da história?" = "A new routine is established. How about saying the moral of the story?"; 
+
+
+// -------------FASE 2-----------//
+
+
+"Introdução" = "Introduction";
+"Diga ao leitor sobre o mundo em que a história se passa." = "Tell the reader about the world where the story takes place.";
+
+"Defina a cena" = "Set the scene"; 
+"Mostre qual a rotina desse mundo. Não esqueça de descrever a ambientação." = "Show what is the routine of this world. Don't forget to describe the setting.";
+
+"Introduza seu personagem" = "Introduce your character";
+"Além de características físicas, fale também sobre sua personalidade, hábitos e hobbies." = "In addition to physical characteristics, also talk about your personality, habits and hobbies.";
+
+"Uma série de eventos" = "A series of events";
+"Algo deve acontecer para tirar seu personagem da rotina." = "Something must happen to get your character out of the routine";
+
+"Conflitos e obstáculos" = "Conflicts and obstacles";
+"Não se prenda a obstáculos físicos, trabalhe com o psicológico também. Talvez algum trauma do passado?" = "Don't stick to physical obstacles, work with the psychological as well. Maybe some trauma from the past?";
+
+"Reviravolta" = "Turning point";
+"Aqui seu personagem pode superar os obstáculos (sozinho ou com ajuda) ou falhar." = "Here your character can overcome obstacles (alone or with help) or fail.";
+
+"Mudança no personagem" = "Character change";
+"Como essa reviravolta afetou seu personagem? Talvez ele tenha se tornado mais confiante, ou não…" = "How did this turning point affected your character? Perhaps he has become more confident, or not ...";
+
+"Clímax" = "Climax";
+"Esse é o momento mais importante na jornada do seu personagem. O acontecimento que irá definir o final da sua história." = "This is the most important moment in your character's journey. The event that will define the end of your story.";
+
+"Resolução" = "Resolution";
+"Não conte apenas o final do seu personagem, mas como essa jornada afetou o mundo da sua história." = "Don't tell just the end of your character, but how this journey affected the world of your story.";
+
+
+// -------------FASE 3-----------//
+
+
+"O mundo" = "The world";
+"Introduza onde sua história se passa. Como ele é, como funciona, em que época estamos?" = "Introduce where your story takes place. How is it, how does it work, what time are we in?";
+
+"O personagem" = "The character";
+"Além da aparência e personalidade, mostre seu dia a dia, como se sente. Talvez algum dilema que ele enfrente." = "Besides looks and personality, show their daily life, how they feel. Perhaps some dilemma they faces.";
+
+"A mudança/oportunidade" = "The change/opportunity";
+"Algo fora do comum deve acontecer. Não precisa ser necessariamente algo ruim." = "Something out of the ordinary must happen. It doesn't necessarily have to be a bad thing.";
+
+"O momento de hesitação" = "The moment of hesitation";
+"Algo impede seu personagem de seguir em frente. Sua família? Seus amigos?" = "Something prevents your character from moving forward. Their family? Their friends?";
+
+"A decisão" = "The decision";
+"Agora é a hora de tomar atitude para enfrentar a situação fora do comum que você criou antes." = "Now is the time to take action to face the unusual situation that you created before.";
+
+"Os conflitos e obstáculos" = "The Conflicts and obstacles";
+"Nem tudo acontece como queremos. Algo inesperado que dificulte o trajeto do seu personagem. Um inimigo?" = "Not everything happens as we want. Something unexpected that will hinder your character's path. An enemy?";
+
+"O apoio" = "The support";
+"Um amigo ou um mentor que ajude o seu personagem nessa jornada. Ele não precisa aparecer na cena, talvez alguma lembrança com eles seja o suficiente." = "A friend or mentor that help your character on this journey. He doesn't need to appear on the scene, maybe a memory with them will be enough.";
+
+"A provação" = "The ordeal";
+"O momento que irá definir viver ou morrer. Hora de enfrentar os piores medos do seu personagem." = "The moment that will define life or death. Time to face your character's worst fears.";
+
+"O resultado" = "The result";
+"Como a provação mudou seu personagem? Ele conseguiu o que queria ou falhou?" = "How did the ordeal change your character? They got what they wanted or failed?";
+
+"O clímax" = "The climax";
+"Quando tudo parece decidido, vem uma reviravolta. O momento em que seu personagem está prestes a perder o que conquistou até agora." = "When everything seems decided, a twist comes. The moment when your character is about to lose what he has achieved so far.";
+
+"O final da jornada" = "The end of the journey";
+"O que foi conquistado ao final? Como seu personagem está agora?" = "What has been achieved at the end? How is your character now?";
+
+"As consequências" = "The consequences";
+"Aproveite para fechar todos os pontos da história que você deixou em aberto. Mostre como essa jornada afetou o mundo em volta do personagem." = "Take the opportunity to close all the points of the story that you left open. Show how this journey affected the world around the character.";
+
+
+// Explicações
+
+"Explicação1" ="This phase is based on the Story Spine method, widely used by Pixar.It was created by Kenn Adams and allows you to create a complete story with a few sentences.
+
+It's a great first step for you to create and visualize key points in your narrative.
+
+Let's try?";
+
+
+"Explicação2" = "Awesome! You have reached phase 2!! Very good!!
+
+Now you will develop a little more the story narrative that you created in phase 1. This stage was designed so that you can take the key elements of your story and improve them a little more.
+
+This story will be amazing!!
+";
+
+
+"Explicação3" = "Yey!! It's almost finishing! This is going to be the best story ever! You write very well, you know? Congratulations on reaching stage 3.
+
+We are in the final stretch. Now it's time to bring to life this wonderful universe that you have created. It is in this phase that you will describe in details your main character, the world they live in, their friends, as well as how they found and solved all the problems and challenges that you've created in the previous phases. This is the final version of your story.
+
+I can already feel a good story on the way!! Go for it!!!";
+
+

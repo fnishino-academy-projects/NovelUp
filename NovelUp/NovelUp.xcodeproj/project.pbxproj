@@ -11,6 +11,7 @@
 		000092CE255C7CE400FA10E8 /* Fases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000092CD255C7CE400FA10E8 /* Fases.swift */; };
 		000092D3255C7FCF00FA10E8 /* HistoriaModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000092D2255C7FCF00FA10E8 /* HistoriaModel.swift */; };
 		000092D6255C802400FA10E8 /* ViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000092D5255C802400FA10E8 /* ViewModel.swift */; };
+		007570AC256EEEBA0087AA95 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 007570AE256EEEBA0087AA95 /* Localizable.strings */; };
 		009925C9254B60350054619E /* History+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009925C7254B60350054619E /* History+CoreDataClass.swift */; };
 		009925CA254B60350054619E /* History+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009925C8254B60350054619E /* History+CoreDataProperties.swift */; };
 		009E7BE4256C2B7F005DC586 /* Image.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009E7BE3256C2B7F005DC586 /* Image.swift */; };
@@ -43,6 +44,8 @@
 		000092CD255C7CE400FA10E8 /* Fases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fases.swift; sourceTree = "<group>"; };
 		000092D2255C7FCF00FA10E8 /* HistoriaModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoriaModel.swift; sourceTree = "<group>"; };
 		000092D5255C802400FA10E8 /* ViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModel.swift; sourceTree = "<group>"; };
+		007570B0256EEEBF0087AA95 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		007570B4256EFB920087AA95 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		009925C7254B60350054619E /* History+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "History+CoreDataClass.swift"; sourceTree = "<group>"; };
 		009925C8254B60350054619E /* History+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "History+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		009E7BE3256C2B7F005DC586 /* Image.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Image.swift; sourceTree = "<group>"; };
@@ -121,6 +124,7 @@
 				1C17C84C25474EC00034B45D /* ContentView.swift */,
 				1C17C85325474EC10034B45D /* Persistence.swift */,
 				000092CD255C7CE400FA10E8 /* Fases.swift */,
+				007570AE256EEEBA0087AA95 /* Localizable.strings */,
 				000092C4255C7A3C00FA10E8 /* Formatter.swift */,
 				1C17C85825474EC10034B45D /* Info.plist */,
 				1C17C85525474EC10034B45D /* NovelUp.xcdatamodeld */,
@@ -243,7 +247,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				1C17C85225474EC10034B45D /* Preview Assets.xcassets in Resources */,
+
 				E2B2962E256FB48E004A54FD /* Settings.bundle in Resources */,
+
+				007570AC256EEEBA0087AA95 /* Localizable.strings in Resources */,
+
 				1C17C84F25474EC10034B45D /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -285,6 +293,18 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		007570AE256EEEBA0087AA95 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				007570B0256EEEBF0087AA95 /* en */,
+				007570B4256EFB920087AA95 /* pt-BR */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		1C17C85925474EC10034B45D /* Debug */ = {

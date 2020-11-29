@@ -137,7 +137,8 @@ struct HistoriaView : View {
                 }
                 
                 .frame(maxWidth: UIScreen.main.bounds.size.width, maxHeight: UIScreen.main.bounds.size.height)
-                .navigationTitle("Fase \(historia.lastViewedPage)")
+                .navigationTitle(NSLocalizedString("Fase ", comment: "") + String(Int(historia.lastViewedPage)))
+                //Text(NSLocalizedString("Nº Palavras: ", comment: "") + String(Int(numPalavras)))
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationBarItems(trailing: Button("Sair"){
                                         viewModel.saveContext(context: viewContext)

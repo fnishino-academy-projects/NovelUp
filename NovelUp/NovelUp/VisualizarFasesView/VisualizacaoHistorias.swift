@@ -16,6 +16,7 @@ struct VisualizacaoHistoria : View {
     var viewModel : HistoriaViewModel
     var fases: [Fase]
     
+
     init(historia: History, viewModel: HistoriaViewModel) {
         self.historia = historia
         self.viewModel = viewModel
@@ -23,6 +24,13 @@ struct VisualizacaoHistoria : View {
         fases = [.init(id: 1, etapas: 8, etapasCompletas: temp["Fase1"]!), .init(id: 2, etapas: 9, etapasCompletas: temp["Fase2"]!), .init(id: 3, etapas: 12, etapasCompletas: temp["Fase3"]!)]
     }
     
+
+    //var fases: [Fase] = [.init(id: 1, etapas: 7, etapasCompletas: 7), .init(id: 2, etapas: 9, etapasCompletas: 9), .init(id: 3, etapas: 13, etapasCompletas: 4)]
+    let  mensagemSinopse = "A sinopse ainda não foi escrita"
+    let  mensagemGenero = "Gênero ainda não definido"
+    let  mensagemTag = "Nenhuma tag definida"
+    let  labelFase = "Fase"
+
     var body: some View {
         
         
@@ -42,30 +50,29 @@ struct VisualizacaoHistoria : View {
             HStack{
                 
                 VStack(alignment: .leading){
-                    Text("Sinopse")
+                    Text(LocalizedStringKey("Sinopse:"))
                         .font(.system(size: 18, weight: .bold, design: .default))
                         .padding(.leading, 18)
                     
-                    Text(historia.synopsis ?? "A sinopse ainda não foi escrita")
-                        
+                    Text(historia.synopsis ?? NSLocalizedString(mensagemSinopse, comment: ""))
                         .frame(height: 80.0)
                         .multilineTextAlignment(.leading)
                         .padding(.leading, 23)
                         .padding(.bottom, 6)
                     
-                    Text("Gênero").padding(.bottom, 8)
+                    Text(LocalizedStringKey("Gênero:")).padding(.bottom, 8)
                         .font(.system(size: 18, weight: .bold, design: .default))
                         .padding(.leading, 18)
-                    Text(historia.genre ?? "Gênero ainda não definido")
+                    Text(historia.genre ?? NSLocalizedString(mensagemGenero, comment: ""))
                         .multilineTextAlignment(.leading)
                         .padding(.leading, 23)
                         .padding(.bottom, 6)
-                    
-                    Text("Tags").padding(.bottom, 8)
+
+                    Text(LocalizedStringKey("Tags:")).padding(.bottom, 8)
                         .font(.system(size: 18, weight: .bold, design: .default))
                         .padding(.leading, 18)
                         .padding(.top, 18)
-                    Text(historia.tags ?? "Nenhuma tag definida")
+                    Text(historia.tags ?? NSLocalizedString(mensagemTag, comment: ""))
                         .multilineTextAlignment(.leading)
                         .lineLimit(1)
                         .padding(.leading, 23)
@@ -76,11 +83,11 @@ struct VisualizacaoHistoria : View {
             }.padding(20)
             
             
-            
             List{
                 ForEach(fases){ fase in
                     HStack{
-                        Text("Fase \(fase.id)")
+                        Text(NSLocalizedString("Fase ",comment: "") + String(Int(fase.id)))
+                        //Text(NSLocalizedString("Nº Palavras: ", comment: "") + String(Int(numPalavras)))
                             .padding(.leading,18)
                         Spacer()
                         //Text("\(fase.etapas) / \(fase.etapasCompletas)")
@@ -139,7 +146,7 @@ struct VisualizacaoHistoria : View {
                                                 .foregroundColor(.gray)
                                         })
                                         
-                                        
+                    
                                     })
             
             
