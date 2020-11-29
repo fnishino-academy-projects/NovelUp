@@ -10,7 +10,10 @@ import Foundation
 extension Date { 
     func formatoData () -> String {
         let formatador = DateFormatter()
-        formatador.dateFormat = "dd/MM/yyyy"
+        formatador.timeZone = .current
+        formatador.locale = .current
+        let template = "MM/dd/yyyy"
+        formatador.dateFormat = DateFormatter.dateFormat(fromTemplate: template, options: 0, locale: formatador.locale)!
         return formatador.string(from: self)
     }
 }
