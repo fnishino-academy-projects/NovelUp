@@ -49,7 +49,7 @@ class HistoriaViewModel : ObservableObject {
             newPage.etapasCompletas = 0
             for j in 1...newPage.size {
                 let newCell = TextCell(context: context)
-                newCell.content = "TextBox \(j)"
+                newCell.content = ""
                 newCell.isFinished = false
                 newCell.id = j
                 newCell.label = getDictValue(fase: newPage.id, cell: j, info: .descricao)
