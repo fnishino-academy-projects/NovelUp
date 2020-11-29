@@ -7,7 +7,6 @@
 
 import SwiftUI
 
-// TODO: Trocar o nome disso pelamor
 struct Greenify : ViewModifier {
     func body(content: Content) -> some View {
         content
@@ -22,6 +21,7 @@ struct Greenify : ViewModifier {
 }
 
 extension View {
+    /// Modificador para aplicar a identidade visual dos botões (Ex. Próximo)
     func greenify() -> some View {
         modifier(Greenify())
     }

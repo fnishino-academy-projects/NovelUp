@@ -7,8 +7,7 @@
 
 import Foundation
 
-extension Date {
-    
+extension Date { 
     func formatoData () -> String {
         let formatador = DateFormatter()
         formatador.dateFormat = "dd/MM/yyyy"
