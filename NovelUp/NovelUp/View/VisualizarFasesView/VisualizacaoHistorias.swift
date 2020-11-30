@@ -127,7 +127,8 @@ struct VisualizacaoHistoria : View {
                                             var compartilhaHistoria:[Any] = []
                                             compartilhaHistoria.removeAll()
                                             compartilhaHistoria.append(historia.title ?? "Sem título :(")
-                                            compartilhaHistoria.append(UIImage(named: "Teste")!)
+                                            compartilhaHistoria.append(UIImage(data: historia.image!) ?? UIImage(named: "NPreto")!)
+                                            compartilhaHistoria.append(parte3(historia))
                                             NovelUp.compartilharHistoria(compartilhaHistoria)
                                             
                                         }, label: {
@@ -164,6 +165,14 @@ struct VisualizacaoHistoria : View {
         }
         
         return ["Fase1": fase[1]!, "Fase2": fase[2]!, "Fase3": fase[3]!]
+    }
+    
+    private func parte3(_ historia:History)->String{
+        var hist:String = ""
+        for cell in ((historia.pages?.filter({($0 as! Page).id == 3}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell]) {
+            hist = hist + cell.content! + "\n"
+        }
+        return hist
     }
     
     }
