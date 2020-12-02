@@ -41,7 +41,7 @@ struct ContentView: View {
                 }
                 
                 ForEach(historias.filter {
-                    searchBar.text.isEmpty || $0.title!.localizedStandardContains(searchBar.text)
+                    searchBar.text.isEmpty || $0.title!.localizedStandardContains(searchBar.text) || $0.tags!.localizedStandardContains(searchBar.text)
                 }) { historia in
                     ZStack {
                         botaoVisualizarHistoria(historia)
