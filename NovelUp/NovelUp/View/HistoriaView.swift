@@ -140,6 +140,9 @@ struct HistoriaView : View {
                 .navigationTitle(NSLocalizedString("Fase ", comment: "") + String(Int(historia.lastViewedPage)))
                 //Text(NSLocalizedString("Nº Palavras: ", comment: "") + String(Int(numPalavras)))
                 .navigationBarTitleDisplayMode(.inline)
+                .onTapGesture {
+                    self.hideKeyboard()
+                }
                 .navigationBarItems(trailing: Button("Sair"){
                                         viewModel.saveContext(context: viewContext)
                                         presentationMode.wrappedValue.dismiss() })

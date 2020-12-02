@@ -142,6 +142,9 @@ struct EditarHistorias: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .edgesIgnoringSafeArea(.all)
+        .onTapGesture {
+            self.hideKeyboard()
+        }
         
     }
     
