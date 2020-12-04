@@ -89,17 +89,33 @@ struct VisualizacaoHistoria : View {
             
             //List{
                 ForEach(fases){ fase in
-                    HStack{
-                        Text(NSLocalizedString("Fase ",comment: "") + String(Int(fase.id)))
-                            .padding(.leading,18)
-                        Spacer()
-                        //Text("\(fase.etapas) / \(fase.etapasCompletas)")
-                        ProgressView(value: (fase.etapasCompletas), total: (fase.etapas))
-                            .accentColor(Color("Background"))
-                            .frame(width:100)
-                            .padding(.trailing, 18)
-                        
+                    if fase.id == 3 {
+                        HStack{
+                            Text(NSLocalizedString("Fase ",comment: "") + String(Int(fase.id)))
+                                .padding(.leading,18)
+                            Spacer()
+                            //Text("\(fase.etapas) / \(fase.etapasCompletas)")
+                            ProgressView(value: (fase.etapasCompletas), total: (fase.etapas))
+                                .accentColor(Color("Background"))
+                                .frame(width:100)
+                                .padding(.trailing, 18)
+                            
+                        }
+                    } else {
+                        HStack{
+                            Text(NSLocalizedString("Fase ",comment: "") + String(Int(fase.id)))
+                                .padding(.leading,18)
+                            Spacer()
+                            //Text("\(fase.etapas) / \(fase.etapasCompletas)")
+                            ProgressView(value: (fase.etapasCompletas), total: (fase.etapas))
+                                .accentColor(Color("Background"))
+                                .frame(width:100)
+                                .padding(.trailing, 18)
+                            
+                        }
+                        Divider()
                     }
+                    
                 }
             //}
             
