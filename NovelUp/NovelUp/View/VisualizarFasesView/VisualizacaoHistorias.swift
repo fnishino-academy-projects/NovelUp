@@ -33,15 +33,15 @@ struct VisualizacaoHistoria : View {
 
     var body: some View {
         
-        
+        ScrollView {
         VStack{
             //Spacer()
             VStack{
                 Text(historia.title ?? "Sem título")
-                    
                     .font(.title)
                     .fontWeight(.regular)
                     .multilineTextAlignment(.center)
+                
                 Image.init(data: historia.image, placeholder: "Teste")
                     .resizable()
                     .frame(width: 200, height: 200, alignment: .center)
@@ -55,8 +55,11 @@ struct VisualizacaoHistoria : View {
                         .padding(.leading, 18)
                     
                     Text(historia.synopsis ?? NSLocalizedString(mensagemSinopse, comment: ""))
-                        .frame(height: 80.0)
+                        //.frame(height: 80.0)
+                        //.lineLimit(20)
+                        .fixedSize(horizontal: false, vertical: true)
                         .multilineTextAlignment(.leading)
+                        .padding(.top, 18)
                         .padding(.leading, 23)
                         .padding(.bottom, 6)
                     
@@ -74,20 +77,20 @@ struct VisualizacaoHistoria : View {
                         .padding(.top, 18)
                     Text(historia.tags ?? NSLocalizedString(mensagemTag, comment: ""))
                         .multilineTextAlignment(.leading)
-                        .lineLimit(1)
+                        .lineLimit(nil)
                         .padding(.leading, 23)
                         .padding(.bottom, 6)
+                        
+                        
                     
                 }
-                Spacer()
+                //Spacer()
             }.padding(20)
             
-            
-            List{
+            //List{
                 ForEach(fases){ fase in
                     HStack{
                         Text(NSLocalizedString("Fase ",comment: "") + String(Int(fase.id)))
-                        //Text(NSLocalizedString("Nº Palavras: ", comment: "") + String(Int(numPalavras)))
                             .padding(.leading,18)
                         Spacer()
                         //Text("\(fase.etapas) / \(fase.etapasCompletas)")
@@ -97,15 +100,15 @@ struct VisualizacaoHistoria : View {
                             .padding(.trailing, 18)
                         
                     }
-                    
                 }
-            }
+            //}
             
             Button("Escrever História") {
                 selecionaTela = true
                 trocarTela = true
             }.frame(width: 200, height: 40).greenify()
             }
+    }
             .fullScreenCover(isPresented: $trocarTela, content:{
                 if selecionaTela {
                     HistoriaView(viewModel: viewModel, historia: historia)
@@ -150,7 +153,7 @@ struct VisualizacaoHistoria : View {
                     
                                     })
             
-            
+        
         }
     static private func verificarProgresso(_ historia:History)->[String:Float]{
         var count:Float = 0
