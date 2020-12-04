@@ -61,6 +61,7 @@ struct ContentView: View {
         .fullScreenCover(isPresented: $escrever, content:{
             HistoriaView(viewModel: viewModel, historia: viewModel.historiaModel.last!)
         })
+        .accentColor(.init("Background"))
     }
 }
 

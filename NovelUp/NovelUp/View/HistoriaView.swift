@@ -47,7 +47,7 @@ struct HistoriaView : View {
                             .multilineTextAlignment(.leading)
                             .padding(.top, 20)
                         Spacer()
-                        Toggle("Não mostrar novamente", isOn: $toggleExplicacao)
+                        Toggle("Não mostrar novamente", isOn: $toggleExplicacao).toggleStyle(SwitchToggleStyle(tint: Color.init("Background")))
                     case .write:
                         ScrollView {
                             VStack {
@@ -159,6 +159,7 @@ struct HistoriaView : View {
         .alert(isPresented: $mostrarDica) {
             Alert(title: Text(tituloDica), message: Text(mensagemDica).font(.title), dismissButton: .default(Text("Fechar")))
         }
+        .accentColor(.init("Background"))
     }
     
     func getPage() -> Page {
@@ -241,7 +242,7 @@ struct ToggleDemo: View {
                 Spacer()
                 Text("Finalizado")
             }
-        }
+        }.toggleStyle(SwitchToggleStyle(tint: Color.init("Background")))
     }
 }
 

@@ -145,7 +145,7 @@ struct EditarHistorias: View {
         .onTapGesture {
             self.hideKeyboard()
         }
-        
+        .accentColor(.init("Background"))
     }
     
     func loadImage() {
