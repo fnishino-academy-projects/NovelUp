@@ -46,8 +46,10 @@ struct HistoriaView : View {
                         Text(Fases.explicacaoFase[Int(historia.lastViewedPage) - 1])
                             .multilineTextAlignment(.leading)
                             .padding(.top, 20)
+                            .padding(20)
                         Spacer()
                         Toggle("Não mostrar novamente", isOn: $toggleExplicacao)
+                            .padding(20)
                     case .write:
                         ScrollView {
                             VStack {
@@ -60,7 +62,7 @@ struct HistoriaView : View {
                                     .padding(.leading,1)
                                     .padding(.trailing,2)
                                 }
-                            }
+                            }.padding(20)
                         }
                     case .read:
                         ScrollView {
@@ -79,7 +81,7 @@ struct HistoriaView : View {
                                     }
                                     
                                 }
-                            }
+                            }.padding(20)
                         }
                     }
                     HStack {
@@ -108,6 +110,8 @@ struct HistoriaView : View {
                                 }
                                 toggleExplicacao = false
                             }.frame(width: 85.0, height:40.0).greenify()
+                            .padding(.leading, 20)
+                            .padding(.vertical, 20)
                         }
                         Spacer()
                         Button((historia.lastViewedPage == 3 && section == .read ? "Finalizar" : "Próxima")) {
@@ -133,6 +137,8 @@ struct HistoriaView : View {
                             }
                             toggleExplicacao = false
                         }.frame(width: 85.0, height: 40.0).greenify().disabled(self.etapasCompletas != getPage().size && section == .write)
+                        .padding(.trailing, 20)
+                        .padding(.vertical, 20)
                     }
                 }
                 
@@ -146,7 +152,7 @@ struct HistoriaView : View {
                 .navigationBarItems(trailing: Button("Sair"){
                                         viewModel.saveContext(context: viewContext)
                                         presentationMode.wrappedValue.dismiss() })
-                .padding(20)
+                //.padding(20)
             } else {
                 EditarHistorias(historia: historia, editando: false, function: { fimHistoria = false })
                     .navigationTitle("\(historia.title!)")
