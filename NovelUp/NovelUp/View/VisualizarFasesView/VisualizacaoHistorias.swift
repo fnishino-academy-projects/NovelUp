@@ -33,78 +33,99 @@ struct VisualizacaoHistoria : View {
     
     var body: some View {
         
-        
-        VStack{
-            //Spacer()
+        ScrollView {
             VStack{
-                Text(historia.title ?? "Sem título")
+                //Spacer()
+                VStack{
+                    Text(historia.title ?? "Sem título")
+                        .font(.title)
+                        .fontWeight(.regular)
+                        .multilineTextAlignment(.center)
                     
-                    .font(.title)
-                    .fontWeight(.regular)
-                    .multilineTextAlignment(.center)
-                Image.init(data: historia.image, placeholder: "Teste")
-                    .resizable()
-                    .frame(width: 200, height: 200, alignment: .center)
-                    .padding(8)
-            }
-            HStack{
-                
-                VStack(alignment: .leading){
-                    Text(LocalizedStringKey("Sinopse:"))
-                        .font(.system(size: 18, weight: .bold, design: .default))
-                        .padding(.leading, 18)
-                    
-                    Text(historia.synopsis ?? NSLocalizedString(mensagemSinopse, comment: ""))
-                        .frame(height: 80.0)
-                        .multilineTextAlignment(.leading)
-                        .padding(.leading, 23)
-                        .padding(.bottom, 6)
-                    
-                    Text(LocalizedStringKey("Gênero:")).padding(.bottom, 8)
-                        .font(.system(size: 18, weight: .bold, design: .default))
-                        .padding(.leading, 18)
-                    Text(historia.genre ?? NSLocalizedString(mensagemGenero, comment: ""))
-                        .multilineTextAlignment(.leading)
-                        .padding(.leading, 23)
-                        .padding(.bottom, 6)
-                    
-                    Text(LocalizedStringKey("Tags:")).padding(.bottom, 8)
-                        .font(.system(size: 18, weight: .bold, design: .default))
-                        .padding(.leading, 18)
-                        .padding(.top, 18)
-                    Text(historia.tags ?? NSLocalizedString(mensagemTag, comment: ""))
-                        .multilineTextAlignment(.leading)
-                        .lineLimit(1)
-                        .padding(.leading, 23)
-                        .padding(.bottom, 6)
-                    
+                    Image.init(data: historia.image, placeholder: "Teste")
+                        .resizable()
+                        .frame(width: 200, height: 200, alignment: .center)
+                        .padding(8)
                 }
-                Spacer()
-            }.padding(20)
-            
-            
-            List{
+                HStack{
+                    
+                    VStack(alignment: .leading){
+                        Text(LocalizedStringKey("Sinopse:"))
+                            .font(.system(size: 18, weight: .bold, design: .default))
+                            .padding(.leading, 18)
+                        
+                        Text(historia.synopsis ?? NSLocalizedString(mensagemSinopse, comment: ""))
+                            //.frame(height: 80.0)
+                            //.lineLimit(20)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .multilineTextAlignment(.leading)
+                            .padding(.top, 18)
+                            .padding(.leading, 23)
+                            .padding(.bottom, 6)
+                        
+                        Text(LocalizedStringKey("Gênero:")).padding(.bottom, 8)
+                            .font(.system(size: 18, weight: .bold, design: .default))
+                            .padding(.leading, 18)
+                        Text(historia.genre ?? NSLocalizedString(mensagemGenero, comment: ""))
+                            .multilineTextAlignment(.leading)
+                            .padding(.leading, 23)
+                            .padding(.bottom, 6)
+                        
+                        Text(LocalizedStringKey("Tags:")).padding(.bottom, 8)
+                            .font(.system(size: 18, weight: .bold, design: .default))
+                            .padding(.leading, 18)
+                            .padding(.top, 18)
+                        Text(historia.tags ?? NSLocalizedString(mensagemTag, comment: ""))
+                            .multilineTextAlignment(.leading)
+                            .lineLimit(nil)
+                            .padding(.leading, 23)
+                            .padding(.bottom, 6)
+                        
+                        
+                        
+                    }
+                    //Spacer()
+                }.padding(20)
+                
+                //List{
                 ForEach(fases){ fase in
-                    HStack{
-                        Text(NSLocalizedString("Fase ",comment: "") + String(Int(fase.id)))
-                            //Text(NSLocalizedString("Nº Palavras: ", comment: "") + String(Int(numPalavras)))
-                            .padding(.leading,18)
-                        Spacer()
-                        //Text("\(fase.etapas) / \(fase.etapasCompletas)")
-                        ProgressView(value: (fase.etapasCompletas), total: (fase.etapas))
-                            .accentColor(Color("Background"))
-                            .frame(width:100)
-                            .padding(.trailing, 18)
+                    
+                    if fase.id == 3 {
+                        HStack{
+                            Text(NSLocalizedString("Fase ",comment: "") + String(Int(fase.id)))
+                                .padding(.leading,18)
+                            Spacer()
+                            //Text("\(fase.etapas) / \(fase.etapasCompletas)")
+                            ProgressView(value: (fase.etapasCompletas), total: (fase.etapas))
+                                .accentColor(Color("Background"))
+                                .frame(width:100)
+                                .padding(.trailing, 18)
+                            
+                        }
+                    } else {
+                        HStack{
+                            Text(NSLocalizedString("Fase ",comment: "") + String(Int(fase.id)))
+                                .padding(.leading,18)
+                            Spacer()
+                            //Text("\(fase.etapas) / \(fase.etapasCompletas)")
+                            ProgressView(value: (fase.etapasCompletas), total: (fase.etapas))
+                                .accentColor(Color("Background"))
+                                .frame(width:100)
+                                .padding(.trailing, 18)
+                            
+                        }
+                        Divider()
                         
                     }
                     
                 }
+                //}
+                
+                Button("Escrever História") {
+                    selecionaTela = true
+                    trocarTela = true
+                }.frame(width: 200, height: 40).greenify()
             }
-            
-            Button("Escrever História") {
-                selecionaTela = true
-                trocarTela = true
-            }.frame(width: 200, height: 40).greenify()
         }
         .fullScreenCover(isPresented: $trocarTela, content:{
             if selecionaTela {
@@ -112,77 +133,73 @@ struct VisualizacaoHistoria : View {
             }else{
                 EditarHistorias(historia: historia, editando: true, function: {  })
             }
-            
         })
-        //            .fullScreenCover(isPresented: $escreverTela, content:{
-        //                HistoriaView(viewModel: viewModel, historia: historia)
-        //            })
-        //
-        .padding(.top, 15)
-        .navigationBarTitleDisplayMode(.inline)
-        .navigationBarItems(trailing:
-                                HStack{
-                                    Button(action: {
-                                        //TODO: Colocar a fase três da *história* aqui
-                                        var compartilhaHistoria:[Any] = []
-                                        compartilhaHistoria.removeAll()
-                                        compartilhaHistoria.append(historia.title ?? "Sem título :(")
-                                        compartilhaHistoria.append(UIImage(data: historia.image!) ?? UIImage(named: "NPreto")!)
-                                        compartilhaHistoria.append(parte3(historia))
-                                        NovelUp.compartilharHistoria(compartilhaHistoria)
-                                        
-                                    }, label: {
-                                        Image(systemName: "square.and.arrow.up")
-                                            .renderingMode(.template)
-                                            .foregroundColor(.gray)
-                                    })
-                                    .padding(12)
-                                    Button(action: {
-                                        selecionaTela = false
-                                        trocarTela = true
-                                        
-                                    }, label: {
-                                        Image(systemName: "square.and.pencil")
-                                            .renderingMode(.template)
-                                            .foregroundColor(.gray)
-                                    })
-                                    
-                                    
-                                })
-    }
-    
-    
-    static private func verificarProgresso(_ historia:History)->[String:Float]{
-        var count:Float = 0
-        var fase:[Int:Float] = [1:0.0,2:0.0,3:0.0]
+            .padding(.top, 15)
+                .navigationBarTitleDisplayMode(.inline)
+                .navigationBarItems(trailing:
+                                        HStack{
+                                            Button(action: {
+                                                //TODO: Colocar a fase três da *história* aqui
+                                                var compartilhaHistoria:[Any] = []
+                                                compartilhaHistoria.removeAll()
+                                                compartilhaHistoria.append(historia.title ?? "Sem título :(")
+                                                compartilhaHistoria.append(UIImage(data: historia.image!) ?? UIImage(named: "NPreto")!)
+                                                compartilhaHistoria.append(parte3(historia))
+                                                NovelUp.compartilharHistoria(compartilhaHistoria)
+                                                
+                                            }, label: {
+                                                Image(systemName: "square.and.arrow.up")
+                                                    .renderingMode(.template)
+                                                    .foregroundColor(.gray)
+                                            })
+                                            
+                                            .padding(12)
+                                            Button(action: {
+                                                selecionaTela = false
+                                                trocarTela = true
+                                                
+                                            }, label: {
+                                                Image(systemName: "square.and.pencil")
+                                                    .renderingMode(.template)
+                                                    .foregroundColor(.gray)
+                                            })
+                                            
+                                            
+                                        })
+        }
         
-        for n in 1...3{
-            for cell in ((historia.pages?.filter({($0 as! Page).id == n}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell]) {
-                count = cell.isFinished ? count + 1.0 : count
+        
+        static private func verificarProgresso(_ historia:History)->[String:Float]{
+            var count:Float = 0
+            var fase:[Int:Float] = [1:0.0,2:0.0,3:0.0]
+            
+            for n in 1...3{
+                for cell in ((historia.pages?.filter({($0 as! Page).id == n}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell]) {
+                    count = cell.isFinished ? count + 1.0 : count
+                }
+                fase[n] = count
+                count = 0
             }
-            fase[n] = count
-            count = 0
+            
+            return ["Fase1": fase[1]!, "Fase2": fase[2]!, "Fase3": fase[3]!]
         }
         
-        return ["Fase1": fase[1]!, "Fase2": fase[2]!, "Fase3": fase[3]!]
-    }
-    
-    private func parte3(_ historia:History)->String{
-        var hist:String = ""
-        for cell in ((historia.pages?.filter({($0 as! Page).id == 3}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell]) {
-            hist = hist + cell.content! + "\n"
+        private func parte3(_ historia:History)->String{
+            var hist:String = ""
+            for cell in ((historia.pages?.filter({($0 as! Page).id == 3}).first as! Page).cells!.sortedArray(using: [NSSortDescriptor(key: "id", ascending: true)]) as! [TextCell]) {
+                hist = hist + cell.content! + "\n"
+            }
+            return hist
         }
-        return hist
+        
     }
-    
-}
-var selecionaTela:Bool = false
-struct Fase: Identifiable {
-    var id: Int
-    var etapas:Float
-    var etapasCompletas: Float
-    // Colocar a fase do banco de dados salva aqui
-}
+    var selecionaTela:Bool = false
+    struct Fase: Identifiable {
+        var id: Int
+        var etapas:Float
+        var etapasCompletas: Float
+        // Colocar a fase do banco de dados salva aqui
+    }
 
 /*
  struct VisualizacaoHistoria_Previews: PreviewProvider {
