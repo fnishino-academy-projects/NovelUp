@@ -196,6 +196,7 @@ struct CellView: View {
                 TextEditor(text: $cell.content ?? "default value")
                     .frame(height: 50)
                     .multilineTextAlignment(.leading)
+                    .border(Color("BorderTextEditor"), width: 0.5)
             }
             
                 ToggleDemo(isFinished: cell.isFinished, action: changeCounter)
