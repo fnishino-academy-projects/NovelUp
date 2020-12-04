@@ -47,8 +47,11 @@ struct HistoriaView : View {
                         Text(Fases.explicacaoFase[Int(historia.lastViewedPage) - 1])
                             .multilineTextAlignment(.leading)
                             .padding(.top, 20)
+                            .padding(20)
                         Spacer()
                         Toggle("Não mostrar novamente", isOn: $toggleExplicacao).toggleStyle(SwitchToggleStyle(tint: Color.init("Background")))
+                            .padding(20)
+
                     case .write:
                         ScrollView {
                             VStack {
@@ -57,11 +60,11 @@ struct HistoriaView : View {
                                         tituloDica = cell.label!
                                         mensagemDica = cell.tip!
                                         mostrarDica.toggle()
-                                    })
+                                    }, historia.lastViewedPage == 1)
                                     .padding(.leading,1)
                                     .padding(.trailing,2)
                                 }
-                            }
+                            }.padding(20)
                         }
                     case .read:
                         ScrollView {
@@ -80,7 +83,7 @@ struct HistoriaView : View {
                                     }
                                     
                                 }
-                            }
+                            }.padding(20)
                         }
                     }
                     HStack {
@@ -109,6 +112,8 @@ struct HistoriaView : View {
                                 }
                                 toggleExplicacao = false
                             }.frame(width: 85.0, height:40.0).greenify()
+                            .padding(.leading, 20)
+                            .padding(.vertical, 20)
                         }
                         Spacer()
                         Button((historia.lastViewedPage == 3 && section == .read ? "Finalizar" : "Próxima")) {
@@ -134,6 +139,8 @@ struct HistoriaView : View {
                             }
                             toggleExplicacao = false
                         }.frame(width: 85.0, height: 40.0).greenify().disabled(self.etapasCompletas != getPage().size && section == .write)
+                        .padding(.trailing, 20)
+                        .padding(.vertical, 20)
                     }
                 }
                 
@@ -147,7 +154,7 @@ struct HistoriaView : View {
                 .navigationBarItems(trailing: Button("Sair"){
                                         viewModel.saveContext(context: viewContext)
                                         presentationMode.wrappedValue.dismiss() })
-                .padding(20)
+                //.padding(20)
             } else {
                 EditarHistorias(historia: historia, editando: false, function: { fimHistoria = false })
                     .navigationTitle("\(historia.title!)")
@@ -172,12 +179,14 @@ struct CellView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @State private var cell : TextCell
     private var mostrarDica: () -> Void
+    private var tamanhoCaixaDeTexto: Bool
     private var changeCounter: (Bool) -> Void
     
     // https://stackoverflow.com/questions/56691630/swiftui-state-var-initialization-issue
-    init(cell: TextCell, action: @escaping (Bool) -> Void, _ dica: @escaping () -> Void) {
+    init(cell: TextCell, action: @escaping (Bool) -> Void, _ dica: @escaping () -> Void, _ tamanho: Bool) {
         _cell = State(initialValue: cell)
         mostrarDica = dica
+        tamanhoCaixaDeTexto = tamanho
         self.changeCounter = action
     }
     
@@ -195,9 +204,19 @@ struct CellView: View {
             
             ZStack {
                 RoundedRectangle(cornerRadius: 1.0).stroke(Color.black.opacity(0.2), lineWidth: 1.0)
-                TextEditor(text: $cell.content ?? "default value")
-                    .frame(height: 50)
-                    .multilineTextAlignment(.leading)
+                
+                    if tamanhoCaixaDeTexto{
+                        TextEditor(text: $cell.content ?? "default value")
+                            .frame(height: 50)
+                            .multilineTextAlignment(.leading)
+                            .border(Color("BorderTextEditor"), width: 0.5)
+                    }else{
+                        TextEditor(text: $cell.content ?? "default value")
+                            .frame(height: 75)
+                            .multilineTextAlignment(.leading)
+                            .border(Color("BorderTextEditor"), width: 0.5)
+                    }
+                    
             }
             
                 ToggleDemo(isFinished: cell.isFinished, action: changeCounter)
