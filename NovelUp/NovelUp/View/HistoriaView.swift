@@ -18,7 +18,7 @@ struct HistoriaView : View {
     @State var tituloDica:String = "Ops :("
     @State var mensagemDica: String = "Ainda estamos trabalhando nessa função."
     @State var etapasCompletas : Int = 0
-    @State var hidePrevButton = true
+    @State var hidePrevButton : Bool
     @State private var visibilityControlsFromBundle : [String:Bool]
     private var viewModel : HistoriaViewModel
     private var historia : History
@@ -33,6 +33,7 @@ struct HistoriaView : View {
                                                 ])
         self.viewModel = viewModel
         self.historia = historia
+        self._hidePrevButton = State(initialValue: historia.lastViewedPage == 1)
         _section = State(initialValue:Section(index: 0))
         _etapasCompletas = State(initialValue: Int(getPage().etapasCompletas))
     }
