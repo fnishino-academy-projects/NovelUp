@@ -56,7 +56,7 @@ struct HistoriaView : View {
                                         tituloDica = cell.label!
                                         mensagemDica = cell.tip!
                                         mostrarDica.toggle()
-                                    })
+                                    }, historia.lastViewedPage == 1)
                                     .padding(.leading,1)
                                     .padding(.trailing,2)
                                 }
@@ -170,12 +170,14 @@ struct CellView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @State private var cell : TextCell
     private var mostrarDica: () -> Void
+    private var tamanhoCaixaDeTexto: Bool
     private var changeCounter: (Bool) -> Void
     
     // https://stackoverflow.com/questions/56691630/swiftui-state-var-initialization-issue
-    init(cell: TextCell, action: @escaping (Bool) -> Void, _ dica: @escaping () -> Void) {
+    init(cell: TextCell, action: @escaping (Bool) -> Void, _ dica: @escaping () -> Void, _ tamanho: Bool) {
         _cell = State(initialValue: cell)
         mostrarDica = dica
+        tamanhoCaixaDeTexto = tamanho
         self.changeCounter = action
     }
     
@@ -193,10 +195,19 @@ struct CellView: View {
             
             ZStack {
                 RoundedRectangle(cornerRadius: 1.0).stroke(Color.black.opacity(0.2), lineWidth: 1.0)
-                TextEditor(text: $cell.content ?? "default value")
-                    .frame(height: 50)
-                    .multilineTextAlignment(.leading)
-                    .border(Color("BorderTextEditor"), width: 0.5)
+                
+                    if tamanhoCaixaDeTexto{
+                        TextEditor(text: $cell.content ?? "default value")
+                            .frame(height: 50)
+                            .multilineTextAlignment(.leading)
+                            .border(Color("BorderTextEditor"), width: 0.5)
+                    }else{
+                        TextEditor(text: $cell.content ?? "default value")
+                            .frame(height: 75)
+                            .multilineTextAlignment(.leading)
+                            .border(Color("BorderTextEditor"), width: 0.5)
+                    }
+                    
             }
             
                 ToggleDemo(isFinished: cell.isFinished, action: changeCounter)
