@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct botaoVisualizarHistoria: View {
-    var image:Image = Image("teste")
+    var image:Image
     let titulo:String
     let temFoto:Bool
     //let numeroPalavras = "??" //Adicionar um atributo a History informado a quantidade de palavras, sendo inicializado como um opcional
