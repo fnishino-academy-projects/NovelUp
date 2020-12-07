@@ -12,7 +12,6 @@ struct EditarHistorias: View {
     @Environment(\.presentationMode) var presentationMode
     @Environment(\.managedObjectContext) private var viewContext
     
-    
     var historia : History
     
     let generos = ["",
@@ -39,10 +38,13 @@ struct EditarHistorias: View {
     @State private var titulo : String = ""
     @State private var sinopse : String = ""
     @State private var tags : String = ""
+    @State private var synopsisOpacity = 0.25
+    
     var function : () -> Void
     
     var body: some View {
         NavigationView{
+            ScrollView {
             VStack {
                 
                 VStack {
@@ -77,15 +79,38 @@ struct EditarHistorias: View {
                         .frame(width: 400, height: 30)
                         .padding(.leading, 8)
                         .border(Color.gray)
-    
+                        
                     Text(LocalizedStringKey("Sinopse:"))
-                    TextEditor(text: $sinopse)
-                        .frame(height: 60.0)
-                        .multilineTextAlignment(.leading)
-                        .padding(.bottom, 5)
-                        .padding(.leading, 8)
-                        .border(Color.gray)
-            
+                    // https://stackoverflow.com/questions/62741851/how-to-add-placeholder-text-to-texteditor-in-swiftui
+                    ZStack {
+                        if sinopse.isEmpty {
+                            Group {
+                                HStack{
+                                    Text(historia.synopsis ?? "Escreva uma sinopse")
+                                        
+                                        .multilineTextAlignment(.leading)
+                                        .padding(.top, 6)
+                                        .padding(.bottom, 5)
+                                        .padding(.leading, 12)
+                                        .lineLimit(nil)
+                                        .foregroundColor(Color.init(synopsisOpacity > 0.25 ? UIColor.lightGray : UIColor.darkGray))
+                                    Spacer()
+                                }
+                            }.frame(height: 60, alignment: .topLeading)
+                        }
+                        TextEditor(text: $sinopse)
+                            .frame(height: 60.0)
+                            .multilineTextAlignment(.leading)
+                            .padding(.bottom, 5)
+                            .padding(.leading, 8)
+                            .opacity(sinopse.isEmpty ? synopsisOpacity : 1)
+                            .border(Color.gray)
+
+//                            .onTapGesture {
+//                                synopsisOpacity += synopsisOpacity>0.25 ? -0.5 : 0.5
+//                            }
+                    }
+                    
                     Text(LocalizedStringKey("Gênero:"))
                     
                     Picker(selection: $generosIndex, label: Text("Selecionar gênero")) {
@@ -96,14 +121,14 @@ struct EditarHistorias: View {
                     .frame(width: 400, height: 150, alignment: /*@START_MENU_TOKEN@*/.center/*@END_MENU_TOKEN@*/)
                     Text(LocalizedStringKey("Tags:"))
                         .padding(.bottom, 5)
-                    TextField("Tag1, Tag2, Tag3, ...", text: $tags)
+                    TextField(historia.tags ?? "Insira tags na sua história", text: $tags)
                         .padding(.leading, 8)
                         .multilineTextAlignment(.leading)
                         .padding(.bottom, 5)
                         .border(Color.gray)
                 }
                 .padding(20)
-
+                
                 HStack {
                     if !editando {
                         Button("Anterior", action: function)
@@ -112,13 +137,13 @@ struct EditarHistorias: View {
                             .padding(.leading, 25.0)
                         
                         Spacer()
-/*<<<<<<< HEAD
-                    } else {
-                        Button("Salvar Alterações"){
-=======*/
+                        /*<<<<<<< HEAD
+                         } else {
+                         Button("Salvar Alterações"){
+                         =======*/
                     } else{
                         Button(LocalizedStringKey("Salvar Alterações")){
-//>>>>>>> acessibilidade
+                            //>>>>>>> acessibilidade
                             save()
                             self.presentationMode.wrappedValue.dismiss()
                         }
@@ -132,17 +157,25 @@ struct EditarHistorias: View {
                     }
                 }
                 .onDisappear() {
-                    save()
+                    if !editando{
+                        save()
+                    }
+                    
                 }
                 .sheet(isPresented: $adicionarImagem, onDismiss: loadImage) {
                     ImagePicker(image: self.$inputImage)
                 }
             }
+            .navigationBarHidden(!editando)
             //.navigationTitle("Editar História")
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .edgesIgnoringSafeArea(.all)
-        
+            .frame(maxWidth: UIScreen.main.bounds.width, maxHeight: UIScreen.main.bounds.height)
+            .padding(.top, 20)
+        .onTapGesture {
+            self.hideKeyboard()
+        }
+        }
+        .accentColor(.init("Background"))
     }
     
     func loadImage() {

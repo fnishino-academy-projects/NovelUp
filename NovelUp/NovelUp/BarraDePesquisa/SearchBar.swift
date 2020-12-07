@@ -17,7 +17,7 @@ class SearchBar: NSObject, ObservableObject {
         super.init()
         self.searchController.searchBar.placeholder = NSLocalizedString("Buscar suas histórias", comment: "")
         self.searchController.obscuresBackgroundDuringPresentation = false
-        self.searchController.searchBar.setValue("Cancelar", forKey: "cancelButtonText")
+        self.searchController.searchBar.setValue(NSLocalizedString("Cancelar", comment: ""), forKey: "cancelButtonText")
         self.searchController.searchResultsUpdater = self
     }
 }
