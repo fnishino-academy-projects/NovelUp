@@ -44,6 +44,7 @@ struct EditarHistorias: View {
     
     var body: some View {
         NavigationView{
+            ScrollView {
             VStack {
                 
                 VStack {
@@ -168,10 +169,11 @@ struct EditarHistorias: View {
             .navigationBarHidden(!editando)
             //.navigationTitle("Editar História")
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .edgesIgnoringSafeArea(.all)
+            .frame(maxWidth: UIScreen.main.bounds.width, maxHeight: UIScreen.main.bounds.height)
+            .padding(.top, 20)
         .onTapGesture {
             self.hideKeyboard()
+        }
         }
         .accentColor(.init("Background"))
     }
