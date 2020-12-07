@@ -132,7 +132,7 @@ struct EditarHistorias: View {
                     }
                 }
                 .onDisappear() {
-                    save()
+                    //save()
                 }
                 .sheet(isPresented: $adicionarImagem, onDismiss: loadImage) {
                     ImagePicker(image: self.$inputImage)
