@@ -198,7 +198,7 @@ struct CellView: View {
                 Button(action: mostrarDica) {
                     Image(systemName: "questionmark.circle")
                         .renderingMode(.template)
-                        .foregroundColor(.black)
+                        .foregroundColor(Color("tipColor"))
                 }
             }
             
