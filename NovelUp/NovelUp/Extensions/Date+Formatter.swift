@@ -13,6 +13,7 @@ func formatoData (data:Date) -> String {
     formatador.locale = .current
     let template = "MM/dd/yyyy"
     formatador.dateFormat = DateFormatter.dateFormat(fromTemplate: template, options: 0, locale: formatador.locale)!
+    print(formatador.string(from: data))
     return formatador.string(from: data)
 }
 
