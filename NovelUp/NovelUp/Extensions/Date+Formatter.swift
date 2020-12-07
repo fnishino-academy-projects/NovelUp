@@ -7,13 +7,13 @@
 
 import Foundation
 
-extension Date { 
-    func formatoData () -> String {
-        let formatador = DateFormatter()
-        formatador.timeZone = .current
-        formatador.locale = .current
-        let template = "MM/dd/yyyy"
-        formatador.dateFormat = DateFormatter.dateFormat(fromTemplate: template, options: 0, locale: formatador.locale)!
-        return formatador.string(from: self)
-    }
+func formatoData (data:Date) -> String {
+    let formatador = DateFormatter()
+    formatador.dateStyle = .short
+    formatador.locale = .current
+    let template = "MM/dd/yyyy"
+    formatador.dateFormat = DateFormatter.dateFormat(fromTemplate: template, options: 0, locale: formatador.locale)!
+    print(formatador.string(from: data))
+    return formatador.string(from: data)
 }
+
