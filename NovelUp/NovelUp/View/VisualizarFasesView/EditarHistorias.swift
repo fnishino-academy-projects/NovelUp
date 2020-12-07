@@ -138,6 +138,7 @@ struct EditarHistorias: View {
                     ImagePicker(image: self.$inputImage)
                 }
             }
+            .navigationBarHidden(!editando)
             //.navigationTitle("Editar História")
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
