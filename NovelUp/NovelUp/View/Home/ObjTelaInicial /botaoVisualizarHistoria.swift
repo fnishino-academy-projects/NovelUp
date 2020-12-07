@@ -22,11 +22,12 @@ struct botaoVisualizarHistoria: View {
     let progress:String = "Blá"
     let numPalavras:Float
     let id: UUID = UUID()
-    
+
 
     init(_ hist: History) {
         titulo = hist.title ?? "Sem título"
-        dataCriacao = hist.creationDate!.formatoData() // MUDOU
+        dataCriacao = formatoData(data: hist.creationDate!)
+        //Text("Item at \(item.timestamp!, formatter: itemFormatter)")
         //progresso = hist.historyProgress  Verificar pq Progress é do tipo String
         temFoto = false //Adicionar um atributo a History informando se tem ou não foto. default: false.
         image = Image.init(data: hist.image, placeholder: "NVerde")
