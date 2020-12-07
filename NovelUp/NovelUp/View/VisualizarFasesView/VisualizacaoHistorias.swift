@@ -142,9 +142,11 @@ struct VisualizacaoHistoria : View {
                                                 //TODO: Colocar a fase três da *história* aqui
                                                 var compartilhaHistoria:[Any] = []
                                                 compartilhaHistoria.removeAll()
-                                                compartilhaHistoria.append(historia.title ?? "Sem título :(")
                                                 compartilhaHistoria.append(UIImage(data: historia.image!) ?? UIImage(named: "NPreto")!)
-                                                compartilhaHistoria.append(parte3(historia))
+                                                var str = historia.title ?? "Sem título :("
+                                                str += "\n"
+                                                str += parte3(historia)
+                                                compartilhaHistoria.append(str)
                                                 NovelUp.compartilharHistoria(compartilhaHistoria)
                                                 
                                             }, label: {
